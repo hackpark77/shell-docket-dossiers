@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shell Docket #01 — The $46B Stock Pledge &amp; Buy, Borrow, Die Forensic Dossier</title>
+<style>
+  :root {
+    --bg: #F6F2E9;
+    --paper: #FFFDF8;
+    --ink: #11151C;
+    --muted: #525B69;
+    --border: #D8D0C0;
+    --dark: #11161F;
+    --dark-card: #18202C;
+    --gold: #C88A14;
+    --gold-bright: #FACC15;
+    --red: #C81E1E;
+    --red-soft: #FEF2F2;
+    --green: #047857;
+    --green-soft: #ECFDF5;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --hl: #FFE600;
+    --mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Masthead */
+  .masthead {
+    background: var(--dark);
+    color: #F8FAFC;
+    border-bottom: 4px solid var(--gold-bright);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .masthead-inner {
+    max-width: 1220px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand-stamp {
+    background: var(--gold-bright); color: var(--dark);
+    font-family: var(--mono); font-weight: 800; font-size: 12px; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 3px; text-transform: uppercase;
+  }
+  .brand-title {
+    font-weight: 800; font-size: 17px; letter-spacing: 0.4px;
+  }
+  .nav-links {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .nav-links a { color: #CBD5E1; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--gold-bright); text-decoration: none; }
+
+  /* Container & Hero */
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 32px 24px 80px; }
+  .hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--dark);
+    padding: 34px 36px;
+    box-shadow: 0 12px 30px rgba(17, 21, 28, 0.06);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1.8px;
+    color: var(--red); text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+  }
+  .pill-t1 { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+  .pill-t2 { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .pill-red { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .pill-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+
+  h1 {
+    font-family: var(--serif); font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 14px;
+  }
+  .hero-lead {
+    font-size: 17px; color: var(--muted); max-width: 920px; margin-bottom: 24px;
+  }
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px;
+  }
+  .kpi-card {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--dark);
+    padding: 14px 16px;
+  }
+  .kpi-card.crimson { border-left-color: var(--red); }
+  .kpi-card.gold { border-left-color: var(--gold); }
+  .kpi-card.green { border-left-color: var(--green); }
+  .kpi-label {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1;
+  }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+  /* Sections */
+  section.block {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 30px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(17, 21, 28, 0.04);
+  }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--dark); padding-bottom: 12px; margin-bottom: 22px;
+  }
+  .sec-num {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--gold);
+    letter-spacing: 1.4px; text-transform: uppercase;
+  }
+  h2 { font-family: var(--serif); font-size: 26px; line-height: 1.2; margin-top: 2px; }
+  .sec-desc { font-size: 14px; color: var(--muted); max-width: 700px; }
+
+  /* Simulator */
+  .sim-presets {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .btn {
+    border: 1px solid var(--dark); background: var(--paper); color: var(--dark);
+    padding: 8px 14px; font-family: var(--mono); font-size: 12px; font-weight: 700;
+    cursor: pointer; border-radius: 3px; transition: all 0.15s;
+  }
+  .btn:hover { background: #EFEADF; }
+  .btn.active { background: var(--dark); color: var(--gold-bright); }
+  .btn.danger.active { background: var(--red); border-color: var(--red); color: #FFF; }
+
+  .sim-grid {
+    display: grid; grid-template-columns: 360px 1fr; gap: 26px; align-items: start;
+  }
+  @media (max-width: 920px) { .sim-grid { grid-template-columns: 1fr; } }
+
+  .controls-box {
+    background: var(--dark); color: #F1F5F9; padding: 22px; border-radius: 4px;
+  }
+  .ctrl-row { margin-bottom: 16px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-top {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .ctrl-name { color: #CBD5E1; font-weight: 600; }
+  .ctrl-val { font-family: var(--mono); font-weight: 700; color: var(--gold-bright); font-size: 14px; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--gold-bright); cursor: pointer;
+  }
+  .ctrl-hint { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+
+  .sim-output {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .verdict-banner {
+    padding: 16px 20px; border-radius: 4px; border: 2px solid var(--dark);
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .verdict-banner.warn { background: var(--red-soft); border-color: var(--red); }
+  .verdict-banner.ok { background: var(--green-soft); border-color: var(--green); }
+  .verdict-title { font-weight: 800; font-size: 18px; }
+  .verdict-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .verdict-delta { font-family: var(--mono); font-size: 24px; font-weight: 800; }
+
+  .metrics-4 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+  }
+  .m-card {
+    background: var(--bg); border: 1px solid var(--border); padding: 12px 14px; border-radius: 3px;
+  }
+  .m-card .lbl { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+  .m-card .num { font-family: var(--mono); font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .m-card .note { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .chart-frame {
+    background: #10151E; border: 1px solid #2A3446; border-radius: 4px; padding: 16px;
+  }
+  .chart-legend {
+    display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px;
+    color: #CBD5E1; margin-bottom: 8px;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+  /* Redline Diff Comparator */
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .redline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 780px) { .redline-grid { grid-template-columns: 1fr; } }
+  .doc-panel {
+    background: var(--bg); border: 1px solid var(--border); padding: 20px;
+    border-top: 4px solid var(--dark);
+  }
+  .doc-panel.exception { border-top-color: var(--red); background: #FFFBF4; }
+  .doc-cite { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .doc-quote {
+    font-family: var(--serif); font-size: 16px; line-height: 1.65;
+    background: var(--paper); border: 1px solid var(--border); padding: 14px 16px; margin: 10px 0;
+  }
+  .hl-mark { background: var(--hl); padding: 1px 4px; font-weight: 700; }
+  .redact {
+    background: #11151C; color: #11151C; padding: 1px 8px; border-radius: 2px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 1px; user-select: none;
+  }
+  .redact-label {
+    display: inline-block; background: #11151C; color: #FACC15; padding: 2px 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; margin: 2px 4px 2px 0;
+  }
+
+  /* Flow Map */
+  .flow-wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .flow-wrap { grid-template-columns: 1fr; } }
+  .flow-stage {
+    background: #10151E; border-radius: 4px; padding: 18px; border: 1px solid #263042;
+  }
+  .flow-detail {
+    background: var(--bg); border: 1px solid var(--border); padding: 20px; min-height: 280px;
+  }
+  .flow-node { cursor: pointer; transition: opacity 0.15s; }
+  .flow-node:hover rect { stroke: #FACC15; stroke-width: 3; }
+
+  /* Peer Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+  th {
+    text-align: left; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.8px; padding: 10px 12px; background: var(--dark); color: #F8FAFC;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: #FBF8F0; }
+
+  /* Evidence Ledger */
+  .ledger-list { display: flex; flex-direction: column; gap: 10px; }
+  .ledger-item {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 3px; overflow: hidden;
+  }
+  .ledger-head {
+    padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; cursor: pointer; background: var(--paper);
+  }
+  .ledger-head:hover { background: #FAF6EC; }
+  .ledger-body {
+    padding: 14px 18px; border-top: 1px solid var(--border); display: none; font-size: 14px;
+  }
+  .ledger-item.open .ledger-body { display: block; }
+  .quote-box {
+    font-family: var(--serif); font-style: italic; background: var(--paper);
+    border-left: 4px solid var(--gold); padding: 10px 14px; margin: 10px 0;
+  }
+
+  /* Defense & Legal Footer */
+  .defense-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .def-card {
+    background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--blue); padding: 18px;
+  }
+  .def-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .def-card p { font-size: 13.5px; color: #334155; }
+  footer.disclaimer {
+    background: var(--dark); color: #94A3B8; padding: 28px 24px; font-size: 12.5px;
+    border-top: 3px solid var(--gold);
+  }
+  footer.disclaimer .inner { max-width: 1220px; margin: 0 auto; }
+  footer.disclaimer strong { color: #F8FAFC; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-stamp">Shell Docket · #01</span>
+      <span class="brand-title">The $46B Stock Pledge &amp; "Buy, Borrow, Die" Forensic Dossier</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#simulator">Simulator</a>
+      <a href="#redline">Redline Diff</a>
+      <a href="#flow">3-Gear Map</a>
+      <a href="#ledger">Evidence Ledger</a>
+      <a href="#defense">Fair Balance</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO SUMMARY -->
+  <div class="hero">
+    <div class="eyebrow">
+      <span>Public Records Investigation · Verified December 2026</span>
+      <span class="pill pill-t1">Tier 1: SEC EDGAR · U.S.C. · JCT · SCOTUS</span>
+      <span class="pill pill-t2">Tier 2 News Explicitly Quarantined</span>
+    </div>
+    <h1>How Billionaires Turn $46B in Pledged Stock Into Tax-Free Cash—And When the Math Breaks</h1>
+    <p class="hero-lead">
+      Oracle's corporate governance handbook prohibits all ~141,000 employees and directors from pledging company stock as loan collateral—with one named exception: co-founder Larry Ellison. This zero-backend dossier audits every SEC filing, statutory clause, interest-rate stress test, and corporate defense cited in Episode 01.
+    </p>
+    <div class="kpi-strip">
+      <div class="kpi-card gold">
+        <div class="kpi-label">Pledged Collateral (SEC DEF 14A)</div>
+        <div class="kpi-val">413,000,000</div>
+        <div class="kpi-sub">Oracle shares (~$46B early Dec 2026; 35.7% of Ellison's stake; loan balance undisclosed)</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Sell vs. Borrow Federal Rate</div>
+        <div class="kpi-val">23.8% vs 0%</div>
+        <div class="kpi-sub">Top federal LTCG + NIIT under §§ 1(h), 1411 vs. 0% income tax on loan proceeds (§ 1001)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">§ 1014 5-Year Treasury Cost</div>
+        <div class="kpi-val">$336.1B</div>
+        <div class="kpi-sub">Joint Committee on Taxation (Dec 2026) estimate for stepped-up basis FY2026–2030</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">2026 Live Stress Test (ORCL)</div>
+        <div class="kpi-val">-70.4%</div>
+        <div class="kpi-sub">$328.33 peak close (Sep 10, 2025) → $97.18 (Dec 11, 2026); Schwab PAL rate 6.28%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. INTERACTIVE BUY, BORROW, DIE STRESS-TEST SIMULATOR -->
+  <section class="block" id="simulator">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 01 · Interactive Stress-Test Calculator</div>
+        <h2>"Buy, Borrow, Die" Rate &amp; Margin-Call Simulator</h2>
+      </div>
+      <p class="sec-desc">Drag interest rates, stock returns, and crash shocks to see when borrowing beats the 23.8% federal capital gains tax—and when high rates or a 70% stock drop detonate the playbook.</p>
+    </div>
+
+    <div class="sim-presets">
+      <button class="btn active" onclick="applyPreset('schwab2026', this)">Nov 2026 Schwab 6.28% (Flat Stock)</button>
+      <button class="btn" onclick="applyPreset('zeroRate2021', this)">2021 Low-Rate Boom (2.5% / +10% CAGR)</button>
+      <button class="btn danger" onclick="applyPreset('oracleCrash', this)">Dec 2026 -70% Crash Stress Test</button>
+      <button class="btn" onclick="applyPreset('founderLong', this)">20-Year Compounding (+8% / 5.5%)</button>
+    </div>
+
+    <div class="sim-grid">
+      <div class="controls-box">
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Starting Stock Collateral</span><span class="ctrl-val" id="v_port">$10.0M</span></div>
+          <input type="range" id="s_port" min="2" max="100" step="1" value="10" oninput="recalc()" />
+          <div class="ctrl-hint">Low-basis equity portfolio ($2M – $100M)</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Annual Net Spendable Cash Need</span><span class="ctrl-val" id="v_draw">$400K / yr</span></div>
+          <input type="range" id="s_draw" min="100" max="4000" step="50" value="400" oninput="recalc()" />
+          <div class="ctrl-hint">Equal after-tax cash: Sell path grosses up to $509K/yr to net $400K after 23.8% tax</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Original Cost Basis</span><span class="ctrl-val" id="v_basis">10%</span></div>
+          <input type="range" id="s_basis" min="0" max="70" step="5" value="10" oninput="recalc()" />
+          <div class="ctrl-hint">10% default low basis (founder shares often sit near 0–10%)</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Bank Loan Rate (APR)</span><span class="ctrl-val" id="v_rate">6.28%</span></div>
+          <input type="range" id="s_rate" min="1.5" max="9.5" step="0.02" value="6.28" oninput="recalc()" />
+          <div class="ctrl-hint">Schwab Nov 2026 published PAL rate ($2.5M+): 6.28%</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Annual Stock Growth (CAGR)</span><span class="ctrl-val" id="v_growth">0.0%</span></div>
+          <input type="range" id="s_growth" min="-15" max="18" step="0.5" value="0" oninput="recalc()" />
+          <div class="ctrl-hint">Compound return on retained equity</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Peak-to-Trough Crash Shock</span><span class="ctrl-val" id="v_crash">0%</span></div>
+          <input type="range" id="s_crash" min="0" max="75" step="5" value="0" oninput="recalc()" />
+          <div class="ctrl-hint">Simulates sudden drawdown (Oracle Dec 2026: -70%)</div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-top"><span class="ctrl-name">Horizon / Maintenance LTV Cap</span><span class="ctrl-val" id="v_years">10 yrs · 50% LTV</span></div>
+          <input type="range" id="s_years" min="5" max="25" step="1" value="10" oninput="recalc()" />
+          <div class="ctrl-hint">If Loan / Collateral exceeds 50%, bank demands collateral or forces liquidation (§ 1.1001-2)</div>
+        </div>
+        <div class="ctrl-row" style="padding-top:4px;border-top:1px solid var(--border);">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;">
+            <input type="checkbox" id="s_compound" onchange="recalc()" />
+            Capitalize Interest onto Loan Balance (Compounded: $1.68M / -$587K @ 6.28%)
+          </label>
+          <div class="ctrl-hint" id="v_comp_hint">Unchecked = Simple cash interest paid annually ($1.38M / -$291K @ 6.28%).</div>
+        </div>
+      </div>
+
+      <div class="sim-output">
+        <div class="verdict-banner warn" id="verdict_box">
+          <div>
+            <div class="verdict-title" id="verdict_title">BORROWING BURNS $291.2K MORE THAN PAYING TAX</div>
+            <div class="verdict-sub" id="verdict_sub">Equal $400K/yr net spendable cash (10% basis): 6.28% non-deductible interest (§163(h)) exceeds 23.8% tax unless rates drop below 4.96%.</div>
+          </div>
+          <div class="verdict-delta" id="verdict_delta">-$291.2K</div>
+        </div>
+
+        <div class="metrics-4">
+          <div class="m-card">
+            <div class="lbl">Sell Path: Federal Tax</div>
+            <div class="num" id="m_tax">$1.09M</div>
+            <div class="note" id="m_tax_note">Gross-up $509K/yr to net $400K @ 23.8%</div>
+          </div>
+          <div class="m-card">
+            <div class="lbl">Borrow Path: Total Interest</div>
+            <div class="num" id="m_int">$1.38M</div>
+            <div class="note" id="m_int_note">Simple cash interest (capitalized: $1.67M)</div>
+          </div>
+          <div class="m-card">
+            <div class="lbl">Flat-Stock Break-Even Rate</div>
+            <div class="num" id="m_be">4.96%</div>
+            <div class="note">Borrowing needs rates below this if flat</div>
+          </div>
+          <div class="m-card">
+            <div class="lbl">Ending Stress LTV</div>
+            <div class="num" id="m_ltv">40.0%</div>
+            <div class="note" id="m_ltv_note">Under 50% maintenance trigger</div>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#38BDF8"></i>Cumulative Federal Tax Paid (Gross-Up Sell @ 23.8%)</span>
+            <span><i class="dot" style="background:#F87171"></i>Cumulative Interest Cost (Borrowing @ Selected APR)</span>
+          </div>
+          <svg id="sim_svg" viewBox="0 0 740 245" width="100%" height="245"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REDLINE DIFF COMPARATOR -->
+  <section class="block" id="redline">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 02 · Verbatim Primary Text Audit</div>
+        <h2>Statutory &amp; Corporate Policy Redline Comparator</h2>
+      </div>
+      <p class="sec-desc">Inspect the exact wording inside SEC filings and Title 26 of the U.S. Code that separates everyday taxpayers from founder collateral lines.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="btn active" onclick="showRedline('policy', this)">1. Oracle Staff Ban vs. "Except Mr. Ellison"</button>
+      <button class="btn" onclick="showRedline('tax', this)">2. § 1001 Realization vs. § 1014 14-Word Eraser</button>
+      <button class="btn" onclick="showRedline('sec', this)">3. SEC Item 403(b): Public vs. Redacted</button>
+    </div>
+
+    <div id="redline_content"></div>
+  </section>
+
+  <!-- 3. 3-GEAR FLOW MAP & 2026 PEER BENCHMARK -->
+  <section class="block" id="flow">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 03 · Legal Machinery &amp; 2026 SEC Peer Disclosures</div>
+        <h2>The Three-Gear Engine &amp; Corporate Pledging Landscape</h2>
+      </div>
+      <p class="sec-desc">Click any legal node in the diagram below to trace how federal statutes interlock—then compare Oracle's 413M pledged shares against 2026 SEC proxy peers.</p>
+    </div>
+
+    <div class="flow-wrap">
+      <div class="flow-stage">
+        <svg viewBox="0 0 640 310" width="100%" height="310">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444" />
+            </marker>
+          </defs>
+          <!-- Edges -->
+          <line x1="175" y1="68" x2="225" y2="68" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)" />
+          <line x1="395" y1="68" x2="445" y2="68" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)" />
+          <line x1="530" y1="108" x2="530" y2="178" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow)" />
+          <line x1="310" y1="108" x2="310" y2="178" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)" />
+
+          <!-- Node 1 -->
+          <g class="flow-node" onclick="selectNode('gear1')">
+            <rect x="15" y="24" width="160" height="84" rx="5" fill="#1E293B" stroke="#FACC15" stroke-width="2.5" />
+            <text x="28" y="47" fill="#FACC15" font-family="monospace" font-size="11" font-weight="700">GEAR 01 · § 1001(a)</text>
+            <text x="28" y="69" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="700">No Sale = 0% Tax</text>
+            <text x="28" y="90" fill="#94A3B8" font-family="sans-serif" font-size="11">Pledge keeps legal title</text>
+          </g>
+          <!-- Node 2 -->
+          <g class="flow-node" onclick="selectNode('gear2')">
+            <rect x="230" y="24" width="165" height="84" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2" />
+            <text x="243" y="47" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700">GEAR 02 · REG U</text>
+            <text x="243" y="69" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="700">Non-Purpose Line</text>
+            <text x="243" y="90" fill="#94A3B8" font-family="sans-serif" font-size="11">Bypasses 50% margin cap</text>
+          </g>
+          <!-- Node 3 -->
+          <g class="flow-node" onclick="selectNode('blindspot')">
+            <rect x="450" y="24" width="175" height="84" rx="5" fill="#1E293B" stroke="#F59E0B" stroke-width="2" />
+            <text x="463" y="47" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="700">SEC ITEM 403(b)</text>
+            <text x="463" y="69" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="700">4 Hidden Numbers</text>
+            <text x="463" y="90" fill="#94A3B8" font-family="sans-serif" font-size="11">Debt, APR, Bank, Trigger</text>
+          </g>
+          <!-- Node 4 (Death Reset) -->
+          <g class="flow-node" onclick="selectNode('gear3')">
+            <rect x="435" y="185" width="190" height="92" rx="5" fill="#064E3B" stroke="#34D399" stroke-width="2" />
+            <text x="448" y="208" fill="#6EE7B7" font-family="monospace" font-size="11" font-weight="700">GEAR 03 · § 1014(a)(1)</text>
+            <text x="448" y="230" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">Stepped-Up Basis</text>
+            <text x="448" y="250" fill="#A7F3D0" font-family="sans-serif" font-size="11">Erases lifetime cap gains</text>
+            <text x="448" y="266" fill="#A7F3D0" font-family="sans-serif" font-size="10.5">(40% estate tax &gt;$15M stays)</text>
+          </g>
+          <!-- Node 5 (Crash Trap) -->
+          <g class="flow-node" onclick="selectNode('trap')">
+            <rect x="200" y="185" width="210" height="92" rx="5" fill="#450A0A" stroke="#EF4444" stroke-width="2" />
+            <text x="213" y="208" fill="#FCA5A5" font-family="monospace" font-size="11" font-weight="700">STRESS TRAP · § 1.1001-2</text>
+            <text x="213" y="230" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">Forced-Sale Tax Bomb</text>
+            <text x="213" y="250" fill="#FECACA" font-family="sans-serif" font-size="11">Crash → Call → Taxable Sale</text>
+            <text x="213" y="266" fill="#FECACA" font-family="sans-serif" font-size="10.5">+ § 1259 blocks quiet hedges</text>
+          </g>
+          <!-- Node 0 (Helper caption) -->
+          <rect x="15" y="195" width="160" height="72" rx="4" fill="#141C28" stroke="#334155" />
+          <text x="27" y="218" fill="#94A3B8" font-family="monospace" font-size="10.5">INTERACTIVE MAP</text>
+          <text x="27" y="238" fill="#E2E8F0" font-family="sans-serif" font-size="12">Click any box to read</text>
+          <text x="27" y="254" fill="#E2E8F0" font-family="sans-serif" font-size="12">the statutory citation.</text>
+        </svg>
+      </div>
+      <div class="flow-detail" id="flow_detail"></div>
+    </div>
+
+    <h3 style="margin-top:26px; font-family:var(--serif); font-size:20px;">2026 SEC Proxy Benchmark: Pledged Executive Shares Across Major Public Companies</h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Executive / Holder</th>
+            <th>Pledged Shares (2026 DEF 14A)</th>
+            <th>% of Holder's Stake</th>
+            <th>Board Policy / Guardrail</th>
+            <th>Loan Balance Disclosed?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Oracle (ORCL)</strong></td>
+            <td>Lawrence J. Ellison</td>
+            <td><strong>413,000,000</strong></td>
+            <td>35.7%</td>
+            <td>Banned for all 141,000 staff &amp; directors <em>except Mr. Ellison</em>; quarterly Governance review; no margin accounts</td>
+            <td><span class="pill pill-red">BLANK</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tesla (TSLA)</strong></td>
+            <td>Elon Musk</td>
+            <td>207,498,721</td>
+            <td>29.7%</td>
+            <td>Capped at lesser of $3.5B or 25% of pledged value; aggregate officer/director loans &lt;1% of pledged value at FY25 end</td>
+            <td><span class="pill pill-t2">UNDER 1% CAP NOTE</span></td>
+          </tr>
+          <tr>
+            <td><strong>Palantir (PLTR)</strong></td>
+            <td>Peter Thiel / Alex Karp</td>
+            <td>10,635,784 / 3,000,000</td>
+            <td>15.4% / 46.6%</td>
+            <td>Anti-pledging policy with limited exceptions for Board &amp; CEO</td>
+            <td><span class="pill pill-red">BLANK</span></td>
+          </tr>
+          <tr>
+            <td><strong>Molson Coors (TAP)</strong></td>
+            <td>Adolph Coors Co. LLC</td>
+            <td>14,600,000</td>
+            <td>67.8%</td>
+            <td>Audit Committee oversight; collateral enforcement notice required</td>
+            <td><span class="pill pill-red">BLANK</span></td>
+          </tr>
+          <tr>
+            <td><strong>Morningstar (MORN)</strong></td>
+            <td>Joe Mansueto</td>
+            <td>2,000,000</td>
+            <td>13.5%</td>
+            <td>Hard board cap at 15% of beneficially owned shares</td>
+            <td><span class="pill pill-red">BLANK</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 2-TIER FILTERABLE EVIDENCE LEDGER -->
+  <section class="block" id="ledger">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 04 · Two-Tier Evidence Firewall</div>
+        <h2>Primary Public Records &amp; Quarantined Secondary Ledger</h2>
+      </div>
+      <p class="sec-desc">Click any entry to inspect exact verbatim filing language, SEC EDGAR accession numbers, U.S. Code citations, and strict Tier-2 news quarantine boundaries.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="btn active" onclick="filterLedger('ALL', this)">All Exhibits (11)</button>
+      <button class="btn" onclick="filterLedger('T1', this)">Tier 1 · Primary Public Records (8)</button>
+      <button class="btn" onclick="filterLedger('T2', this)">Tier 2 · Quarantined News Reporting (3)</button>
+    </div>
+
+    <div class="ledger-list" id="ledger_list"></div>
+  </section>
+
+  <!-- 5. FAIR BALANCE & 2026 LEGAL STATUS -->
+  <section class="block" id="defense">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 05 · Fair Report Balance &amp; Current Law (December 2026)</div>
+        <h2>Subject Defenses, Tax Caveats &amp; The Constitutional Wall</h2>
+      </div>
+      <p class="sec-desc">Investigative rigor requires presenting the strongest legal, corporate, and economic counterarguments alongside every structural critique.</p>
+    </div>
+
+    <div class="defense-grid">
+      <div class="def-card">
+        <h3>1. Oracle Board's Official Defense</h3>
+        <p>Oracle's 2026 DEF 14A states that its Governance Committee reviews Ellison's pledges quarterly with outside advisors, confirms <strong>zero shares sit in brokerage margin accounts</strong> (only private term loans for outside ventures), confirms no hedging, cites ample independent assets to repay loans without selling stock, and concludes the pledges pose <em>"no material risk to Oracle or its stockholders."</em></p>
+      </div>
+      <div class="def-card">
+        <h3>2. Collateral Ceiling ≠ Loan Drawn</h3>
+        <p>SEC Item 403(b) reports pledged share counts, not debt balances. A $46B collateral pool does not mean $46B was borrowed; executives frequently pledge large buffers to keep loan-to-value ratios ultra-low (e.g., Tesla disclosed aggregate executive borrowing sat below 1% of pledged share value).</p>
+      </div>
+      <div class="def-card">
+        <h3>3. Estate Tax &amp; Effective-Rate Disputes</h3>
+        <p>§ 1014 eliminates capital gains tax at death, <strong>not</strong> the 40% federal estate tax above the $15M individual exemption (made permanent in July 2025). Furthermore, the widely cited 8.2% White House CEA billionaire tax rate includes unsold paper appreciation; on <em>realized taxable income</em>, IRS Statistics of Income records show top-400 households paid effective federal rates above 20%.</p>
+      </div>
+      <div class="def-card">
+        <h3>4. Congressional Gridlock &amp; <em>Moore v. U.S.</em></h3>
+        <p>Sen. Ron Wyden's <em>Billionaires Income Tax Act</em> (S. 2845) and Treasury's death-realization proposals remain stalled. In <em>Moore v. United States</em>, 602 U.S. 572 (2024), the Supreme Court expressly left open whether the 16th Amendment requires realization—with four justices signaling deep constitutional skepticism toward taxing unsold stock appreciation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="disclaimer">
+  <div class="inner">
+    <p><strong>Fair Report &amp; Educational Notice (Shell Docket):</strong> This interactive public dossier is published solely for journalism, public-records research, and financial education. It does not constitute legal, tax, or investment advice, nor does it allege unlawful conduct by Oracle Corporation, Lawrence J. Ellison, Tesla, Inc., or any other named individual or entity. Every tax and securities mechanism analyzed here operates under enacted federal statutes (Title 26 U.S.C., 12 C.F.R. Part 221, 17 C.F.R. § 229.403(b)) as of December 2026. Secondary press reports (Wall Street Journal, Forbes, Boardroom Alpha) are quarantined explicitly from Tier-1 SEC and statutory records.</p>
+  </div>
+</footer>
+
+<script>
+// === 1. INTERACTIVE SIMULATOR LOGIC ===
+const PRESETS = {
+  schwab2026:   { port: 10, draw: 400, basis: 10, rate: 6.28, growth: 0.0,  crash: 0,  years: 10 },
+  zeroRate2021: { port: 10, draw: 400, basis: 10, rate: 2.50, growth: 10.0, crash: 0,  years: 10 },
+  oracleCrash:  { port: 10, draw: 400, basis: 10, rate: 6.28, growth: 0.0,  crash: 70, years: 10 },
+  founderLong:  { port: 25, draw: 800, basis: 5,  rate: 5.50, growth: 8.0,  crash: 0,  years: 20 }
+};
+
+function fmtMoney(v) {
+  const sign = v < 0 ? '-' : '';
+  const a = Math.abs(v);
+  if (a >= 1e9) return sign + '$' + (a / 1e9).toFixed(2) + 'B';
+  if (a >= 1e6) return sign + '$' + (a / 1e6).toFixed(2) + 'M';
+  if (a >= 1e3) return sign + '$' + (a / 1e3).toFixed(1) + 'K';
+  return sign + '$' + a.toFixed(0);
+}
+
+function applyPreset(name, btn) {
+  const p = PRESETS[name];
+  document.getElementById('s_port').value = p.port;
+  document.getElementById('s_draw').value = p.draw;
+  document.getElementById('s_basis').value = p.basis;
+  document.getElementById('s_rate').value = p.rate;
+  document.getElementById('s_growth').value = p.growth;
+  document.getElementById('s_crash').value = p.crash;
+  document.getElementById('s_years').value = p.years;
+  document.querySelectorAll('.sim-presets .btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  recalc();
+}
+
+function recalc() {
+  const port0 = parseFloat(document.getElementById('s_port').value) * 1e6;
+  const draw  = parseFloat(document.getElementById('s_draw').value) * 1e3;
+  const basisPct = parseFloat(document.getElementById('s_basis').value) / 100.0;
+  const apr   = parseFloat(document.getElementById('s_rate').value) / 100.0;
+  const g     = parseFloat(document.getElementById('s_growth').value) / 100.0;
+  const crash = parseFloat(document.getElementById('s_crash').value) / 100.0;
+  const yrs   = parseInt(document.getElementById('s_years').value, 10);
+  const compoundInt = document.getElementById('s_compound').checked;
+  const taxRate = 0.238; // 20% LTCG + 3.8% NIIT
+  const ltvCap = 0.50;
+
+  document.getElementById('v_port').textContent = '$' + (port0 / 1e6).toFixed(1) + 'M';
+  document.getElementById('v_draw').textContent = fmtMoney(draw) + ' / yr';
+  document.getElementById('v_basis').textContent = Math.round(basisPct * 100) + '%';
+  document.getElementById('v_rate').textContent = (apr * 100).toFixed(2) + '%';
+  document.getElementById('v_growth').textContent = (g >= 0 ? '+' : '') + (g * 100).toFixed(1) + '%';
+  document.getElementById('v_crash').textContent = crash > 0 ? '-' + Math.round(crash * 100) + '%' : '0%';
+  document.getElementById('v_years').textContent = yrs + ' yrs · 50% LTV';
+
+  // Track year-by-year Equal Spendable Cash: Sell Path (Gross-Up) vs Borrow Path
+  let sellPort = port0;
+  let sellBasis = port0 * basisPct;
+  let cumTax = 0;
+  let grossSellYr1 = draw;
+
+  let borPort = port0;
+  let debt = 0;
+  let cumInt = 0;
+  let marginCalledYear = null;
+
+  const taxPts = [0], intPts = [0], advPts = [0];
+  const crashYear = Math.max(2, Math.round(yrs * 0.7));
+
+  for (let y = 1; y <= yrs; y++) {
+    let shockMult = (crash > 0 && y === crashYear) ? (1 - crash) : 1.0;
+    sellPort = sellPort * (1 + g) * shockMult;
+    borPort  = borPort  * (1 + g) * shockMult;
+
+    // SELL PATH: gross up annual sale so net after-tax proceeds == exact `draw` spendable cash
+    const gainFrac = sellPort > 0 ? Math.max(0, 1 - (sellBasis / sellPort)) : 0;
+    const effTax = gainFrac * taxRate;
+    const grossSell = draw / Math.max(0.05, 1 - effTax);
+    if (y === 1) grossSellYr1 = grossSell;
+    const yrTax = grossSell - draw;
+    const fracSold = sellPort > 0 ? Math.min(1, grossSell / sellPort) : 1;
+    sellPort = sellPort - grossSell;
+    sellBasis = Math.max(0, sellBasis * (1 - fracSold));
+    cumTax += yrTax;
+
+    // BORROW PATH: draw identical spendable cash `draw` at start of year
+    debt += draw;
+    const yrInt = debt * apr;
+    cumInt += yrInt;
+    if (compoundInt) {
+      debt += yrInt;
+    }
+    const ltv = borPort > 0 ? debt / borPort : 9.99;
+    if (ltv > ltvCap && marginCalledYear === null) {
+      marginCalledYear = y;
+    }
+
+    taxPts.push(cumTax);
+    intPts.push(cumInt);
+    const sellNet = sellPort;
+    const borNet  = compoundInt ? (borPort - debt) : (borPort - debt - cumInt);
+    advPts.push(borNet - sellNet);
+  }
+
+  const endLtv = borPort > 0 ? (debt / borPort) : 9.99;
+  const netAdv = advPts[yrs]; // At g=0, strictly equals (cumTax - cumInt)!
+  const avgPrincipalYears = draw * (yrs * (yrs + 1) / 2);
+  // Exact flat-stock break-even APR (simple interest; or bisected when capitalized)
+  let flatBreakEven = (cumTax / avgPrincipalYears) * 100;
+  if (compoundInt) {
+    let lo = 0.0, hi = 0.25;
+    for (let it = 0; it < 32; it++) {
+      const mid = 0.5 * (lo + hi);
+      let dTest = 0, ci = 0;
+      for (let y = 1; y <= yrs; y++) { dTest += draw; const yi = dTest * mid; ci += yi; dTest += yi; }
+      if (ci < cumTax) lo = mid; else hi = mid;
+    }
+    flatBreakEven = 0.5 * (lo + hi) * 100;
+  }
+
+  // Also compute capitalized reference for note
+  let refDebt = 0, refCompInt = 0;
+  for (let y = 1; y <= yrs; y++) { refDebt += draw; const yi = refDebt * apr; refCompInt += yi; refDebt += yi; }
+
+  document.getElementById('m_tax').textContent = fmtMoney(cumTax);
+  document.getElementById('m_tax_note').textContent = `Gross-up ${fmtMoney(grossSellYr1)}/yr to net ${fmtMoney(draw)} @ 23.8%`;
+  document.getElementById('m_int').textContent = fmtMoney(cumInt);
+  document.getElementById('m_int_note').textContent = compoundInt
+    ? `Capitalized onto loan (simple cash: ${fmtMoney(avgPrincipalYears * apr)})`
+    : `Simple cash interest (capitalized: ${fmtMoney(refCompInt)})`;
+  document.getElementById('m_be').textContent = flatBreakEven.toFixed(2) + '%';
+  document.getElementById('m_ltv').textContent = (Math.min(endLtv, 9.99) * 100).toFixed(1) + '%';
+
+  const vBox = document.getElementById('verdict_box');
+  const vTitle = document.getElementById('verdict_title');
+  const vSub = document.getElementById('verdict_sub');
+  const vDelta = document.getElementById('verdict_delta');
+  const ltvNote = document.getElementById('m_ltv_note');
+
+  if (marginCalledYear !== null) {
+    vBox.className = 'verdict-banner warn';
+    vTitle.textContent = `COLLATERAL CALL TRIGGERED IN YEAR ${marginCalledYear} (FORCED-SALE TAX BOMB)`;
+    vSub.textContent = `LTV breached 50% after the -${Math.round(crash*100)}% shock. Forced liquidation under Treas. Reg. § 1.1001-2 triggers immediate capital gains tax at the market trough.`;
+    vDelta.style.color = '#C81E1E';
+    vDelta.textContent = (endLtv * 100).toFixed(0) + '% LTV';
+    ltvNote.textContent = `BREACHED 50% trigger (Year ${marginCalledYear})`;
+    ltvNote.style.color = '#C81E1E';
+  } else {
+    ltvNote.textContent = 'Under 50% maintenance trigger';
+    ltvNote.style.color = '#047857';
+    if (netAdv < 0) {
+      vBox.className = 'verdict-banner warn';
+      vTitle.textContent = `BORROWING BURNS ${fmtMoney(Math.abs(netAdv))} MORE THAN PAYING TAX`;
+      vSub.textContent = g === 0
+        ? `At ${(apr*100).toFixed(2)}% on a flat stock (equal ${fmtMoney(draw)}/yr net cash), non-deductible interest (§163(h)) loses unless rates fall below ${flatBreakEven.toFixed(2)}%.`
+        : `Interest drag (${(apr*100).toFixed(2)}%) outpaces stock growth (${(g*100).toFixed(1)}%), leaving ${fmtMoney(Math.abs(netAdv))} less net estate wealth.`;
+      vDelta.style.color = '#C81E1E';
+      vDelta.textContent = fmtMoney(netAdv);
+    } else {
+      vBox.className = 'verdict-banner ok';
+      vTitle.textContent = `BORROWING WINS BY ${fmtMoney(netAdv)} (ASSUMING § 1014 STEP-UP)`;
+      vSub.textContent = g === 0
+        ? `At ${(apr*100).toFixed(2)}% (below ${flatBreakEven.toFixed(2)}% break-even), borrowing beats selling for equal ${fmtMoney(draw)}/yr cash—assuming zero margin calls.`
+        : `Equity compounding (+${(g*100).toFixed(1)}%) outpaces ${(apr*100).toFixed(2)}% interest—subject to 40% estate tax above $15M and zero forced liquidations.`;
+      vDelta.style.color = '#047857';
+      vDelta.textContent = '+' + fmtMoney(netAdv);
+    }
+  }
+
+  window.__lastSimResult = { cumTax, cumInt, netAdv, cashCostDiff: cumTax - cumInt, flatBreakEven, endLtv, marginCalledYear, grossSellYr1 };
+  renderChart(yrs, taxPts, intPts, marginCalledYear);
+}
+
+function renderChart(yrs, taxPts, intPts, callYr) {
+  const svg = document.getElementById('sim_svg');
+  const W = 740, H = 245, padL = 68, padR = 24, padT = 18, padB = 34;
+  const maxY = Math.max(100000, ...taxPts, ...intPts) * 1.18;
+  const xOf = y => padL + (y / yrs) * (W - padL - padR);
+  const yOf = v => H - padB - (v / maxY) * (H - padT - padB);
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxY * i) / 4;
+    const yy = yOf(val);
+    grid += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="#243044" stroke-width="1" />`;
+    grid += `<text x="${padL-8}" y="${(yy+4).toFixed(1)}" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11">${fmtMoney(val)}</text>`;
+  }
+  for (let y = 0; y <= yrs; y += Math.max(1, Math.round(yrs / 5))) {
+    const xx = xOf(y);
+    grid += `<text x="${xx.toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">Yr ${y}</text>`;
+  }
+
+  const poly = arr => arr.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  let callLine = '';
+  if (callYr !== null) {
+    const cx = xOf(callYr);
+    callLine = `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H-padB}" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4" />
+      <rect x="${Math.min(cx-78, W-170)}" y="${padT+4}" width="156" height="22" rx="3" fill="#991B1B" />
+      <text x="${Math.min(cx, W-92)}" y="${padT+19}" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">MARGIN CALL (YR ${callYr})</text>`;
+  }
+
+  const yTaxEnd = yOf(taxPts[yrs]);
+  const yIntEnd = yOf(intPts[yrs]);
+  const taxLblY = Math.abs(yTaxEnd - yIntEnd) < 18 ? (yTaxEnd <= yIntEnd ? yTaxEnd - 12 : yTaxEnd + 18) : yTaxEnd - 10;
+  const intLblY = Math.abs(yTaxEnd - yIntEnd) < 18 ? (yIntEnd < yTaxEnd ? yIntEnd - 12 : yIntEnd + 18) : yIntEnd - 10;
+
+  svg.innerHTML = `
+    ${grid}
+    ${callLine}
+    <polyline fill="none" stroke="#38BDF8" stroke-width="3.5" points="${poly(taxPts)}" />
+    <polyline fill="none" stroke="#F87171" stroke-width="3.5" points="${poly(intPts)}" />
+    <circle cx="${xOf(yrs)}" cy="${yTaxEnd}" r="5" fill="#38BDF8" />
+    <circle cx="${xOf(yrs)}" cy="${yIntEnd}" r="5" fill="#F87171" />
+    <text x="${xOf(yrs)-8}" y="${taxLblY}" text-anchor="end" fill="#7DD3FC" font-family="monospace" font-size="12" font-weight="700">Tax: ${fmtMoney(taxPts[yrs])}</text>
+    <text x="${xOf(yrs)-8}" y="${intLblY}" text-anchor="end" fill="#FCA5A5" font-family="monospace" font-size="12" font-weight="700">Interest: ${fmtMoney(intPts[yrs])}</text>
+  `;
+}
+
+// === 2. REDLINE DIFF COMPARATOR ===
+const REDLINES = {
+  policy: `
+    <div class="redline-grid">
+      <div class="doc-panel">
+        <div class="doc-cite">ORACLE CORP. FY2026 10-K &amp; 2026 DEF 14A · STANDARD WORKFORCE RULE</div>
+        <h3>141,000 Employees &amp; Non-Founder Directors</h3>
+        <div class="doc-quote">
+          "Anti-pledging policy applicable to <span class="hl-mark">all employees and directors</span>..."
+        </div>
+        <p style="font-size:13.5px;color:#475569;">Strictly prohibits holding Oracle stock in margin accounts or pledging any Oracle shares as loan collateral—protecting shareholders against forced insider liquidations.</p>
+      </div>
+      <div class="doc-panel exception">
+        <div class="doc-cite">ORACLE CORP. 2026 DEF 14A (ACCESSION 0001193125-26-402816, PP. 28 &amp; 38)</div>
+        <h3>Solitary Named Carve-Out (1 Individual)</h3>
+        <div class="doc-quote">
+          "Anti-pledging policy applicable to all employees and directors <span class="hl-mark">except Mr. Ellison</span> (whose pledging activities are carefully monitored by our Governance Committee (as defined below)) ... <span class="hl-mark">413,000,000 shares pledged as collateral</span> to secure certain personal indebtedness, including various lines of credit."
+        </div>
+        <p style="font-size:13.5px;color:#475569;">Represents 35.7% of Ellison's stake (13.6% of all Oracle shares outstanding), up 19.4% YoY from 346M in Sept 2025.</p>
+      </div>
+    </div>`,
+  tax: `
+    <div class="redline-grid">
+      <div class="doc-panel">
+        <div class="doc-cite">26 U.S.C. § 1001(a) · REALIZATION TRIGGER</div>
+        <h3>Selling Stock vs. Pledging Collateral</h3>
+        <div class="doc-quote">
+          "The gain from the <span class="hl-mark">sale or other disposition of property</span> shall be the excess of the amount realized therefrom over the adjusted basis..."
+        </div>
+        <p style="font-size:13.5px;color:#475569;">Pledging stock transfers a security lien, not ownership. No "sale or other disposition" occurs → 0% capital gains tax. Loan cash carries an offsetting repayment obligation → 0% income tax.</p>
+      </div>
+      <div class="doc-panel exception">
+        <div class="doc-cite">26 U.S.C. § 1014(a)(1) · THE 14-WORD BASIS RESET</div>
+        <h3>Lifetime Gains Wiped Out at Death</h3>
+        <div class="doc-quote">
+          "...the basis of property in the hands of a person acquiring the property from a decedent ... shall be— (1) <span class="hl-mark">the fair market value of the property at the date of the decedent's death</span>,"
+        </div>
+        <p style="font-size:13.5px;color:#475569;">Exactly 14 words wipe out decades of untaxed appreciation for income-tax purposes. JCT (Dec 2026) estimates FY2026–2030 federal revenue cost at <strong>$336.1B</strong>. (Note: 40% estate tax above $15M remains separate.)</p>
+      </div>
+    </div>`,
+  sec: `
+    <div class="redline-grid">
+      <div class="doc-panel">
+        <div class="doc-cite">17 C.F.R. § 229.403(b) · WHAT INVESTORS SEE</div>
+        <h3>Mandatory SEC Proxy Disclosure</h3>
+        <div class="doc-quote">
+          "Of the number of shares shown in column (3), indicate, by footnote or otherwise, <span class="hl-mark">the amount of shares that are pledged as security</span>."
+        </div>
+        <p style="font-size:13.5px;color:#475569;">Result: Investors know Oracle's founder pledged <strong>413,000,000 shares</strong> (~$46B early Dec 2026)—and nothing about the debt structure behind them.</p>
+      </div>
+      <div class="doc-panel exception">
+        <div class="doc-cite">OUTSIDE SEC ITEM 403(b) · WHAT REMAINS INVISIBLE</div>
+        <h3>Four Critical Redacted Terms</h3>
+        <div style="margin:12px 0;">
+          <span class="redact-label">REDACTED #1: DOLLAR LOAN BALANCE</span>
+          <span class="redact-label">REDACTED #2: INTEREST RATE / SPREAD</span>
+          <span class="redact-label">REDACTED #3: PRIVATE BANK LENDERS</span>
+          <span class="redact-label">REDACTED #4: FORCED-SALE TRIGGER PRICE</span>
+        </div>
+        <p style="font-size:13.5px;color:#475569;">When a stock plunges 70%, outside stockholders cannot calculate how close a pledged collateral block is to a private-bank forced liquidation.</p>
+      </div>
+    </div>`
+};
+
+function showRedline(key, btn) {
+  document.getElementById('redline_content').innerHTML = REDLINES[key];
+  document.querySelectorAll('#redline .tab-bar .btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// === 3. FLOW MAP INTERACTIVE INSPECTOR ===
+const NODES = {
+  gear1: {
+    tag: 'GEAR 01 · 26 U.S.C. § 1001(a)',
+    title: 'Realization Rule: No Disposition, No Income Tax',
+    body: 'Under Internal Revenue Code § 1001(a), capital gains tax applies only upon a "sale or other disposition." Pledging stock leaves legal title and voting power with the founder. Under long-standing tax doctrine, loan proceeds are not taxable income because they carry an unconditional repayment obligation.'
+  },
+  gear2: {
+    tag: 'GEAR 02 · 12 C.F.R. PART 221 (FED REG U)',
+    title: 'Non-Purpose Credit Escapes the 50% Margin Cap',
+    body: 'Federal Reserve Regulation U caps bank loans at 50% of stock value ONLY for "purpose credit" (borrowing to buy more margin stock). Non-purpose securities-backed credit lines and private term loans used for real estate, outside ventures, or personal liquidity sit outside Reg U\'s 50% cap; collateral covenants are negotiated privately.'
+  },
+  blindspot: {
+    tag: 'BLIND SPOT · 17 C.F.R. § 229.403(b)',
+    title: 'SEC Item 403(b) Requires Share Counts—Not Loan Balances',
+    body: 'Public companies must footnote the number of shares pledged as security by named executives and directors, but SEC rules do NOT require disclosing the actual dollar loan balance, interest rate, lending banks, or collateral-call trigger price.'
+  },
+  gear3: {
+    tag: 'GEAR 03 · 26 U.S.C. § 1014(a)(1)',
+    title: 'Stepped-Up Basis at Death ($336.1B 5-Yr JCT Estimate)',
+    body: 'If appreciated stock is held until death, heirs receive a new tax basis equal to fair market value on the date of death—permanently erasing decades of unrealized capital gains tax. Heirs can sell immediately at 0% capital gains tax to pay off estate loans. (Federal estate tax of 40% above $15M still applies separately.)'
+  },
+  trap: {
+    tag: 'STRESS TRAP · 26 C.F.R. § 1.1001-2 & 26 U.S.C. § 1259',
+    title: 'Forced Liquidation Tax Bomb & Constructive-Sale Trap',
+    body: 'If a stock crashes and banks liquidate pledged shares to satisfy debt, Treasury Reg. § 1.1001-2 treats the forced foreclosure as a taxable disposition—triggering decades of capital gains tax at the market trough. Attempting to hedge downside via short sales or prepaid forwards triggers immediate deemed-sale taxation under IRC § 1259.'
+  }
+};
+
+function selectNode(k) {
+  const n = NODES[k];
+  document.getElementById('flow_detail').innerHTML = `
+    <div style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--gold);margin-bottom:6px;">${n.tag}</div>
+    <h3 style="font-family:var(--serif);font-size:21px;margin-bottom:10px;">${n.title}</h3>
+    <p style="font-size:14.5px;color:#334155;line-height:1.65;">${n.body}</p>
+  `;
+}
+
+// === 4. TWO-TIER EVIDENCE LEDGER ===
+const LEDGER = [
+  { tier: 'T1', title: 'Oracle Corp. 2026 Definitive Proxy Statement (Form DEF 14A)', cite: 'SEC Accession 0001193125-26-402816 · Filed Sept 25, 2026 · Record Date Sept 21, 2026 · p. 38 Footnote 2', quote: '"413,000,000 shares pledged as collateral to secure certain personal indebtedness, including various lines of credit."', note: 'Up 19.4% YoY from 346M pledged shares in Sept 2025 (307M in 2022–2023; 277M in 2024). Represents 35.7% of Ellison\'s 1,158,375,174 shares and 13.6% of Oracle\'s outstanding stock.' },
+  { tier: 'T1', title: 'Oracle Corp. Anti-Pledging Policy & Governance Defense', cite: 'Oracle 2018 DEF 14A (0001193125-18-283993) & 2025/2026 DEF 14A (p. 28)', quote: '"Anti-pledging policy applicable to all employees and directors except Mr. Ellison (whose pledging activities are carefully monitored by our Governance Committee (as defined below))"', note: 'Board reviews pledges quarterly with outside advisors, confirms zero margin accounts, notes shares back personal term loans for outside ventures, and finds "no material risk to Oracle or its stockholders."' },
+  { tier: 'T1', title: 'Internal Revenue Code — Realization Rule (26 U.S.C. § 1001(a))', cite: 'Office of the Law Revision Counsel · Current through Dec 2026', quote: '"The gain from the sale or other disposition of property shall be the excess of the amount realized therefrom over the adjusted basis..."', note: 'Paired with 26 U.S.C. §§ 1(h) & 1411 (23.8% top federal LTCG + NIIT) and 26 U.S.C. § 163(h) (personal consumption interest non-deductible).' },
+  { tier: 'T1', title: 'Internal Revenue Code — Stepped-Up Basis at Death (26 U.S.C. § 1014(a)(1))', cite: 'Office of the Law Revision Counsel · Current through Dec 2026', quote: '"the fair market value of the property at the date of the decedent\'s death,"', note: 'Exact 14-word basis reset clause. Joint Committee on Taxation (Dec 2026) estimates $336.1B 5-year federal revenue expenditure (FY2026–2030); CBO (Dec 10, 2026) projects $757.5B over 10 years if repealed.' },
+  { tier: 'T1', title: 'SEC Regulation S-K Item 403(b) — Collateral Disclosure Scope', cite: '17 C.F.R. § 229.403(b) · eCFR Current Dec 2026', quote: '"Of the number of shares shown in column (3), indicate, by footnote or otherwise, the amount of shares that are pledged as security."', note: 'Does not compel disclosure of loan balances, APR spreads, lending banks, or collateral-call trigger levels.' },
+  { tier: 'T1', title: 'Federal Reserve Regulation U — Purpose vs. Non-Purpose Credit', cite: '12 C.F.R. Part 221 · Board of Governors of the Federal Reserve System', quote: '50% initial margin limit applies strictly to "purpose credit" secured by margin stock to purchase or carry margin stock.', note: 'Non-purpose securities-backed credit lines and private term loans fall outside Reg U\'s 50% cap.' },
+  { tier: 'T1', title: 'Tesla, Inc. FY2025 Form 10-K & 2026 DEF 14A — Forced Liquidation Risk Factor', cite: 'SEC Accessions 0001628280-26-003952 & 0001104659-26-116700', quote: '"Mr. Musk may be forced by one or more of the banking institutions to sell shares of Tesla common stock to satisfy his loan obligations if he could not do so through other means."', note: 'Documents 207.5M pledged shares (29.7% of stake), board borrowing cap ($3.5B or 25%), and aggregate executive loans under 1% of pledged value.' },
+  { tier: 'T1', title: 'Supreme Court of the United States — Moore v. United States, 602 U.S. 572 (2024)', cite: '602 U.S. 572 (June 20, 2024) · Opinion of the Court (Kavanaugh, J.)', quote: '"Nor does this decision attempt to resolve the parties\' disagreement over whether realization is a constitutional requirement for an income tax."', note: 'Four justices (Barrett, Alito, Thomas, Gorsuch) expressed constitutional doubt that the 16th Amendment permits unapportioned taxes on unsold appreciation.' },
+  { tier: 'T2', title: '[QUARANTINED NEWS] Canceled $7.5B Oracle Stock Trading Plan', cite: 'Per Wall Street Journal reporting (summer/Sept 2026, cited in NLPC Oct 2026 brief)', quote: 'Secondary reporting only — not an SEC-confirmed motive.', note: 'Reported that Ellison arranged a ~$7.5B trading plan before canceling it one day after public reporting, while increasing pledged shares by 67M over the fiscal year.' },
+  { tier: 'T2', title: '[QUARANTINED NEWS] Institutional Proxy Withhold Campaign (Nov 2026)', cite: 'Per Boardroom Alpha proxy vote analysis (Nov 2026)', quote: 'Secondary institutional disclosure tracking.', note: 'Tracked roughly 20 institutional funds publicly withholding votes from Oracle Governance Committee directors over share pledging.' },
+  { tier: 'T2', title: '[QUARANTINED NEWS] Real-Time Net Worth Peak & Drawdown Estimates', cite: 'Per Forbes Real-Time Billionaires estimates (Sept 2025 & Dec 2026)', quote: 'Market-estimated valuation tracker.', note: 'Estimated Ellison briefly ranked world\'s wealthiest (~$393B) on Sept 10, 2025 when ORCL hit $328.33 close before the 2026 AI capex sell-off.' }
+];
+
+function filterLedger(mode, btn) {
+  document.querySelectorAll('#ledger .tab-bar .btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const items = LEDGER.filter(x => mode === 'ALL' || x.tier === mode);
+  const el = document.getElementById('ledger_list');
+  el.innerHTML = items.map((it, idx) => `
+    <div class="ledger-item ${idx === 0 ? 'open' : ''}">
+      <div class="ledger-head" onclick="this.parentElement.classList.toggle('open')">
+        <div>
+          <span class="pill ${it.tier === 'T1' ? 'pill-t1' : 'pill-t2'}" style="margin-right:8px;">${it.tier === 'T1' ? 'TIER 1 · PRIMARY' : 'TIER 2 · QUARANTINED'}</span>
+          <strong>${it.title}</strong>
+        </div>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">INSPECT ▼</span>
+      </div>
+      <div class="ledger-body">
+        <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:6px;">${it.cite}</div>
+        <div class="quote-box">${it.quote}</div>
+        <p>${it.note}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Init on load
+recalc();
+showRedline('policy');
+selectNode('gear1');
+filterLedger('ALL');
+</script>
+</body>
+</html>
