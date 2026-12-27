@@ -1,7 +1,48 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./ep01/">
-<title>Shell Docket — Public Case Dossiers</title></head>
-<body style="background:#0B0F17;color:#F8FAFC;font-family:sans-serif;padding:48px;">
-<h1>Shell Docket — Interactive Public Case Dossiers</h1>
-<p><a href="./ep01/" style="color:#FACC15;">Open Case File #01: Buy, Borrow, Die &amp; The $46B Pledge →</a></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shell Docket — Public Forensic Case Dossiers</title>
+<style>
+  :root { --bg:#0F141D; --card:#161E2B; --border:#2B374B; --gold:#FACC15; --red:#EF4444; --ink:#F8FAFC; --muted:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; padding:48px 24px 80px; line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .stamp { display:inline-block; background:var(--gold); color:var(--bg); font-family:ui-monospace,Menlo,monospace; font-weight:800; font-size:12px; letter-spacing:1.6px; padding:5px 12px; border-radius:3px; margin-bottom:16px; }
+  h1 { font-family:Georgia,serif; font-size:clamp(30px,4vw,44px); margin-bottom:10px; }
+  .lead { color:var(--muted); font-size:16px; max-width:740px; margin-bottom:36px; }
+  .grid { display:grid; gap:20px; }
+  .case { display:block; background:var(--card); border:1px solid var(--border); border-left:5px solid var(--gold); padding:24px 28px; border-radius:5px; color:inherit; text-decoration:none; transition:border-color 0.15s, transform 0.15s; }
+  .case:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .case.ep01 { border-left-color:#3B82F6; }
+  .meta { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--gold); letter-spacing:1.2px; text-transform:uppercase; margin-bottom:8px; }
+  .case.ep01 .meta { color:#60A5FA; }
+  .case h2 { font-family:Georgia,serif; font-size:24px; margin-bottom:8px; color:#FFF; }
+  .case p { color:#CBD5E1; font-size:14.5px; margin-bottom:14px; }
+  .cta { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; font-weight:700; color:var(--gold); }
+  .case.ep01 .cta { color:#60A5FA; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stamp">SHELL DOCKET · PUBLIC ARCHIVE</div>
+  <h1>Interactive Forensic Case Dossiers</h1>
+  <p class="lead">Every Shell Docket investigation publishes its primary SEC EDGAR footnotes, audited financial calculators, and two-tier evidence ledgers for independent public verification.</p>
+  <div class="grid">
+    <a class="case" href="./ep02/">
+      <div class="meta">CASE FILE #02 · DECEMBER 2026 · CORPORATE ACCOUNTING &amp; DEBT TRAPS</div>
+      <h2>How Big Tech Hid $1.35 Trillion in AI Debt—Legally</h2>
+      <p>Interactive 80/20 SPV vs. Direct Bond &amp; Year-4 RVG stress calculator, 9 verbatim Q3/Q4 2026 SEC 10-Q footnotes (Meta, Microsoft, Oracle, Amazon, Alphabet, NVIDIA), and 35-quarter XBRL CapEx &amp; FCF ledgers.</p>
+      <div class="cta">OPEN CASE FILE #02 DOSSIER →</div>
+    </a>
+    <a class="case ep01" href="./ep01/">
+      <div class="meta">CASE FILE #01 · TAX &amp; WEALTH LOOPHOLES</div>
+      <h2>Buy, Borrow, Die &amp; The $46B Stock Pledge</h2>
+      <p>Interactive after-tax sale vs. securities-backed loan simulator, primary proxy disclosures, and IRC Section 1014 step-up basis evidence ledger.</p>
+      <div class="cta">OPEN CASE FILE #01 DOSSIER →</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
