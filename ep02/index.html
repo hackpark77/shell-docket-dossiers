@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shell Docket #02 — How Big Tech Hid $1.35 Trillion in AI Debt (Forensic Case Dossier)</title>
+<meta name="description" content="Interactive SEC EDGAR forensic dossier examining Meta's 80/20 Beignet Investor LLC SPV, $1.35 trillion in off-balance-sheet AI data-center leases across 6 tech giants, and NVIDIA's $118B credit guarantees." />
+<style>
+  :root {
+    --bg: #F6F2E9;
+    --paper: #FFFDF8;
+    --ink: #11151C;
+    --muted: #525B69;
+    --border: #D8D0C0;
+    --dark: #0F141D;
+    --dark-card: #161E2B;
+    --dark-panel: #1C2636;
+    --dark-border: #2B374B;
+    --gold: #C88A14;
+    --gold-bright: #FACC15;
+    --red: #C81E1E;
+    --red-bright: #EF4444;
+    --red-soft: #FEF2F2;
+    --green: #047857;
+    --green-bright: #10B981;
+    --green-soft: #ECFDF5;
+    --blue: #1D4ED8;
+    --blue-bright: #3B82F6;
+    --blue-soft: #EFF6FF;
+    --hl: #FFE600;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Inter', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Masthead */
+  .masthead {
+    background: var(--dark);
+    color: #F8FAFC;
+    border-bottom: 4px solid var(--gold-bright);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .masthead-inner {
+    max-width: 1240px; margin: 0 auto; padding: 13px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-stamp {
+    background: var(--gold-bright); color: var(--dark);
+    font-family: var(--mono); font-weight: 800; font-size: 12px; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 3px; text-transform: uppercase;
+  }
+  .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; color: #F8FAFC; }
+  .nav-links {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .nav-links a { color: #CBD5E1; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--gold-bright); text-decoration: none; }
+  @media (max-width: 720px) {
+    .masthead { position: static; }
+    .masthead-inner { padding: 12px 16px; gap: 10px; }
+    .wrap { padding: 18px 14px 60px; }
+    section.block { padding: 20px 16px; }
+  }
+
+  /* Layout */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 30px 24px 80px; }
+  .hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--dark);
+    padding: 34px 36px;
+    box-shadow: 0 12px 30px rgba(17, 21, 28, 0.06);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--red); text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .pill-t1 { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+  .pill-t2 { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .pill-red { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .pill-dark { background: #1E293B; color: #FACC15; border: 1px solid #334155; }
+
+  h1 {
+    font-family: var(--serif); font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.14; letter-spacing: -0.4px; margin-bottom: 14px; color: var(--ink);
+  }
+  .hero-lead {
+    font-size: 16.5px; color: var(--muted); max-width: 960px; margin-bottom: 24px;
+  }
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+  }
+  .kpi-card {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--dark);
+    padding: 14px 16px;
+  }
+  .kpi-card.crimson { border-left-color: var(--red); }
+  .kpi-card.gold { border-left-color: var(--gold); }
+  .kpi-card.blue { border-left-color: var(--blue); }
+  .kpi-label {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.9px;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.12; }
+  .kpi-val.crimson { color: var(--red); }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.38; }
+
+  /* Section blocks */
+  section.block {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 30px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(17, 21, 28, 0.04);
+  }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--dark); padding-bottom: 12px; margin-bottom: 22px;
+  }
+  .sec-num {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--gold);
+    letter-spacing: 1.4px; text-transform: uppercase;
+  }
+  h2 { font-family: var(--serif); font-size: 26px; line-height: 1.2; margin-top: 2px; }
+  .sec-desc { font-size: 14px; color: var(--muted); max-width: 740px; }
+
+  /* MODULE 1: Dark Forensic Simulator Deck */
+  .sim-deck {
+    background: var(--dark);
+    color: #F8FAFC;
+    border-radius: 6px;
+    padding: 24px 26px;
+    border: 1px solid var(--dark-border);
+  }
+  .sim-top-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--dark-border);
+  }
+  .sim-eyebrow {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.3px; text-transform: uppercase;
+    color: var(--gold-bright); font-weight: 700;
+  }
+  .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .preset-btn {
+    background: var(--dark-panel); color: #CBD5E1; border: 1px solid #334155;
+    padding: 7px 12px; border-radius: 4px; font-family: var(--mono); font-size: 11px;
+    cursor: pointer; transition: all 0.15s; font-weight: 600;
+  }
+  .preset-btn:hover { border-color: var(--gold-bright); color: #FFF; }
+  .preset-btn.active { background: var(--gold-bright); color: var(--dark); border-color: var(--gold-bright); }
+
+  .sim-grid {
+    display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start;
+  }
+  @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
+
+  .sim-controls {
+    background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 5px;
+    padding: 18px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .ctrl-group label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12.5px; color: #CBD5E1; margin-bottom: 6px; font-weight: 600;
+  }
+  .ctrl-val {
+    font-family: var(--mono); font-size: 15px; font-weight: 800; color: var(--gold-bright);
+  }
+  .ctrl-hint { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--gold-bright); height: 6px; cursor: pointer;
+    background: #334155; border-radius: 4px;
+  }
+  .sim-note-box {
+    font-size: 11.5px; color: #94A3B8; border-top: 1px solid var(--dark-border); padding-top: 12px;
+    line-height: 1.45;
+  }
+
+  .sim-outputs { display: flex; flex-direction: column; gap: 16px; }
+  .compare-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 680px) { .compare-cards { grid-template-columns: 1fr; } }
+  .strat-card {
+    background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 5px;
+    padding: 16px 18px; border-top: 4px solid var(--blue-bright);
+  }
+  .strat-card.spv { border-top-color: var(--gold-bright); }
+  .strat-tag {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase;
+    color: #94A3B8; margin-bottom: 4px;
+  }
+  .strat-title { font-size: 15px; font-weight: 800; color: #F8FAFC; margin-bottom: 12px; }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6px 0; border-bottom: 1px dashed #263244; font-size: 13px; color: #CBD5E1;
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-num { font-family: var(--mono); font-weight: 700; color: #FFF; font-size: 14px; }
+  .metric-num.gold { color: var(--gold-bright); }
+  .metric-num.crimson { color: #F87171; }
+  .metric-num.emerald { color: #34D399; }
+
+  /* Continuous Spread + RVG Stress Banner (Zero discontinuous jumps) */
+  .stress-panel {
+    background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 5px;
+    padding: 16px 18px;
+  }
+  .stress-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .stress-grid { grid-template-columns: 1fr; } }
+  .stress-kpi {
+    background: #101722; border: 1px solid #263244; border-radius: 4px; padding: 11px 13px;
+  }
+  .stress-kpi-lbl {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #94A3B8;
+  }
+  .stress-kpi-val {
+    font-family: var(--mono); font-size: 22px; font-weight: 800; margin-top: 3px; line-height: 1.1;
+  }
+  .stress-kpi-sub { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+
+  .meter-wrap { margin-top: 8px; }
+  .meter-head {
+    display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #CBD5E1;
+    margin-bottom: 6px;
+  }
+  .meter-track {
+    width: 100%; height: 12px; background: #0B0F17; border-radius: 6px; overflow: hidden;
+    border: 1px solid #2B374B; position: relative;
+  }
+  .meter-fill {
+    height: 100%; border-radius: 5px; transition: width 0.08s linear, background-color 0.08s linear;
+  }
+  .sim-status-line {
+    margin-top: 10px; font-size: 13px; color: #E2E8F0; line-height: 1.45;
+    padding: 10px 12px; background: #101722; border-left: 4px solid var(--gold-bright); border-radius: 3px;
+  }
+  .sim-svg-box {
+    background: #101722; border: 1px solid #263244; border-radius: 5px; padding: 14px 16px;
+  }
+  .sim-svg-title {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: #94A3B8; margin-bottom: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* MODULE 2: Verbatim SEC Redline Comparator */
+  .mirror-box {
+    background: #FAF6EC; border: 1px solid var(--border); border-left: 4px solid var(--red);
+    padding: 18px 20px; margin-bottom: 20px;
+  }
+  .mirror-title {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--red); margin-bottom: 10px;
+  }
+  .mirror-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 780px) { .mirror-grid { grid-template-columns: 1fr; } }
+  .mirror-col {
+    background: var(--paper); border: 1px solid var(--border); padding: 14px 16px;
+  }
+  .mirror-col-head {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--dark);
+    margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px;
+  }
+  .mirror-text { font-family: Georgia, serif; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .filter-btn {
+    background: var(--bg); border: 1px solid var(--border); padding: 7px 14px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink);
+    cursor: pointer; border-radius: 3px;
+  }
+  .filter-btn.active { background: var(--dark); color: var(--gold-bright); border-color: var(--dark); }
+
+  .doc-list { display: grid; gap: 14px; }
+  .doc-card {
+    background: #FFFDF7; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+    padding: 16px 20px;
+  }
+  .doc-card.hidden { display: none; }
+  .doc-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .doc-entity { font-weight: 800; font-size: 15px; margin-left: 8px; }
+  .doc-meta-sep { color: var(--muted); margin: 0 5px; }
+  .doc-form { font-size: 13px; color: var(--muted); }
+  .doc-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .wc-badge {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    background: #F1EFEA; border: 1px solid var(--border); padding: 2px 7px; border-radius: 3px;
+  }
+  .sec-link { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--blue); }
+  .doc-note { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .doc-quote {
+    font-family: Georgia, 'Times New Roman', serif; font-size: 15.5px; line-height: 1.62;
+    color: var(--ink); background: #FAF7EE; padding: 12px 15px; border: 1px dashed #D6CEBC;
+  }
+  mark.hl { background: var(--hl); color: #11151C; padding: 0 2px; border-radius: 2px; }
+
+  /* MODULE 3: Interactive 4-Step Mechanism Flowmap */
+  .flow-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .flow-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .flow-tab {
+    background: var(--bg); border: 1px solid var(--border); border-top: 4px solid #94A3B8;
+    padding: 13px 14px; text-align: left; cursor: pointer; transition: all 0.15s;
+  }
+  .flow-tab.active { background: var(--dark); color: #F8FAFC; border-top-color: var(--gold-bright); border-color: var(--dark); }
+  .flow-step-num { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
+  .flow-tab.active .flow-step-num { color: var(--gold-bright); }
+  .flow-step-title { font-weight: 800; font-size: 14px; margin-top: 3px; }
+  .flow-step-code { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .flow-tab.active .flow-step-code { color: #94A3B8; }
+
+  .flow-detail {
+    background: var(--dark); color: #F8FAFC; padding: 22px 24px; border-radius: 5px;
+    border-left: 5px solid var(--gold-bright); margin-bottom: 18px;
+  }
+  .flow-detail-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; }
+  @media (max-width: 820px) { .flow-detail-grid { grid-template-columns: 1fr; } }
+  .flow-detail h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; color: #FFF; }
+  .flow-detail p { font-size: 14.5px; color: #CBD5E1; line-height: 1.6; }
+  .flow-metric-box {
+    background: var(--dark-card); border: 1px solid var(--dark-border); padding: 16px 18px; border-radius: 4px;
+  }
+  .flow-metric-label { font-family: var(--mono); font-size: 10.5px; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 1px; }
+  .flow-metric-big { font-family: var(--mono); font-size: 28px; font-weight: 800; color: #FFF; margin: 4px 0; }
+  .flow-metric-sub { font-size: 12.5px; color: #94A3B8; }
+
+  .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .rules-grid { grid-template-columns: 1fr; } }
+  .rule-card { background: var(--bg); border: 1px solid var(--border); padding: 15px 17px; }
+  .rule-code { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .rule-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+  .rule-body { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* MODULE 4: Peer Table + Real 35-Quarter Charts */
+  .table-wrap { overflow-x: auto; margin-bottom: 24px; }
+  table.peer-table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px;
+  }
+  table.peer-table th {
+    background: var(--dark); color: #F8FAFC; text-align: left; padding: 11px 12px;
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px;
+    cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  table.peer-table th:hover { color: var(--gold-bright); }
+  table.peer-table td {
+    padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle;
+  }
+  table.peer-table tbody tr:hover { background: #F8F3E6; }
+  table.peer-table tfoot td {
+    background: #EFE9DA; font-weight: 800; border-top: 2px solid var(--dark); font-family: var(--mono);
+  }
+  .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .ratio-pill {
+    display: inline-block; padding: 2px 7px; border-radius: 3px; font-family: var(--mono);
+    font-size: 11.5px; font-weight: 700;
+  }
+  .ratio-high { background: #FEE2E2; color: #991B1B; }
+  .ratio-med { background: #FEF3C7; color: #92400E; }
+  .ratio-low { background: #E0E7FF; color: #3730A3; }
+
+  .charts-stack { display: grid; gap: 20px; }
+  .chart-panel {
+    background: var(--dark); color: #F8FAFC; border-radius: 6px; padding: 20px 22px;
+    border: 1px solid var(--dark-border);
+  }
+  .chart-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .chart-title { font-size: 17px; font-weight: 800; color: #FFF; }
+  .chart-sub { font-size: 12.5px; color: #94A3B8; margin-top: 2px; }
+  .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: #CBD5E1; }
+  .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .chart-svg-wrap { position: relative; width: 100%; }
+  .chart-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .chart-readout {
+    margin-top: 10px; padding: 8px 12px; background: #101722; border: 1px solid #263244;
+    border-radius: 4px; font-family: var(--mono); font-size: 12px; color: #E2E8F0;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* MODULE 5: Tier 2 Quarantine + Fair Balance */
+  .firewall-banner {
+    background: #FEF3C7; border: 1px solid #F59E0B; border-left: 5px solid #B45309;
+    padding: 13px 16px; margin-bottom: 16px; font-size: 13.5px; color: #78350F;
+  }
+  .t2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .t2-card {
+    background: #FFFDF7; border: 1px solid #E8D5A3; border-left: 4px solid #D97706; padding: 15px 17px;
+  }
+  .t2-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+  .t2-outlet { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+  .t2-date { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+  .t2-attr { font-family: Georgia, serif; font-style: italic; font-size: 13px; color: #92400E; margin-bottom: 6px; }
+  .t2-fact { font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .def-card {
+    background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--green);
+    padding: 16px 18px;
+  }
+  .def-num { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--green); letter-spacing: 1px; margin-bottom: 4px; }
+  .def-title { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; }
+  .def-body { font-size: 13.5px; color: var(--muted); line-height: 1.52; }
+
+  /* Footer */
+  footer {
+    border-top: 2px solid var(--dark); padding-top: 22px; margin-top: 28px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .footer-links { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; }
+
+  /* Dedicated Video Capture Mode (?capture=apples | rvg | apples9x16 | rvg9x16) */
+  body.capture-mode {
+    background: #0B0F17; overflow: hidden;
+  }
+  body.capture-mode .masthead,
+  body.capture-mode .hero,
+  body.capture-mode section.block:not(#simulator),
+  body.capture-mode footer,
+  body.capture-mode #simulator .sec-head { display: none !important; }
+  body.capture-mode .wrap { max-width: none; padding: 24px 44px 210px; }
+  body.capture-mode #simulator {
+    background: transparent; border: none; box-shadow: none; padding: 0; margin: 0;
+  }
+  body.capture-mode .sim-deck {
+    background: #0F1520; border: 2px solid #2B374B; padding: 18px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  body.capture-mode .sim-top-bar { margin-bottom: 12px; padding-bottom: 10px; }
+  body.capture-mode .sim-grid { grid-template-columns: 380px 1fr; gap: 16px; }
+  body.capture-mode .sim-controls { padding: 14px 16px; gap: 11px; }
+  body.capture-mode .sim-outputs { gap: 11px; }
+  body.capture-mode .strat-card { padding: 12px 15px; }
+  body.capture-mode .strat-title { margin-bottom: 7px; font-size: 14px; }
+  body.capture-mode .metric-row { padding: 4px 0; font-size: 12.5px; }
+  body.capture-mode .stress-panel { padding: 12px 15px; }
+  body.capture-mode .stress-grid { margin-bottom: 9px; gap: 10px; }
+  body.capture-mode .stress-kpi { padding: 8px 11px; }
+  body.capture-mode .stress-kpi-val { font-size: 20px; }
+  body.capture-mode .sim-status-line { margin-top: 8px; padding: 7px 10px; font-size: 12px; }
+  body.capture-mode .sim-svg-box { padding: 10px 14px; }
+  body.capture-mode #sim-bars-svg { max-height: 158px; }
+
+  /* 9:16 Shorts 2.0 Capture Mode: strict stage y:180..1155, right margin x>935 clear */
+  body.capture-9x16 .wrap { padding: 182px 146px 760px 44px; }
+  body.capture-9x16 .sim-deck { padding: 16px 18px; }
+  body.capture-9x16 .sim-top-bar { margin-bottom: 10px; padding-bottom: 8px; }
+  body.capture-9x16 .sim-grid { grid-template-columns: 1fr; gap: 12px; }
+  body.capture-9x16 .sim-controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 12px 14px;
+  }
+  body.capture-9x16 .ctrl-hint,
+  body.capture-9x16 .sim-note-box,
+  body.capture-9x16 .preset-row,
+  body.capture-9x16 .sim-status-line { display: none !important; }
+  body.capture-9x16 .compare-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  body.capture-9x16 .strat-card { padding: 11px 13px; }
+  body.capture-9x16 .stress-grid { grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  body.capture-9x16 .stress-kpi-val { font-size: 21px; }
+  body.capture-9x16 .sim-svg-box { padding: 10px 12px; }
+  body.capture-9x16 #sim-bars-svg { max-height: 168px; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-stamp">SHELL DOCKET #02</span>
+      <span class="brand-title">Big Tech’s $1.35 Trillion Invisible AI Debt</span>
+    </div>
+    <nav class="nav-links" aria-label="Dossier sections">
+      <a href="#simulator">01 Simulator</a>
+      <a href="#redline">02 Verbatim SEC</a>
+      <a href="#mechanism">03 3-Lever Blueprint</a>
+      <a href="#peers">04 6-Firm Ledger &amp; Charts</a>
+      <a href="#evidence">05 Evidence &amp; Balance</a>
+      <a href="../ep01/">EP01 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="pill pill-t1">PRIMARY RECORD AUDIT</span>
+      <span class="pill pill-red">PILLAR 2 · CORPORATE ACCOUNTING &amp; DEBT TRAPS</span>
+      <span>CASE FILE OPENED: DECEMBER 2026</span>
+    </div>
+    <h1>How Big Tech Hid $1.35 Trillion in AI Debt—Legally</h1>
+    <p class="hero-lead">
+      Every ordinary borrower who signs a mortgage puts 100% of that debt on their credit profile on Day One.
+      Across six U.S. technology giants’ Q3/Q4 2026 SEC Form 10-Q footnotes, <strong>$1.35 trillion</strong> in signed data-center leases
+      and <strong>$218.3 billion</strong> in off-balance-sheet VIE exposures sit completely outside headline balance-sheet debt—powered by
+      three audited GAAP levers (<code>ASC 810</code>, <code>ASC 842</code>, and <code>ASC 460</code>).
+    </p>
+    <div class="kpi-strip">
+      <div class="kpi-card crimson">
+        <div class="kpi-label">6-Firm Uncommenced Leases</div>
+        <div class="kpi-val crimson">$1.35T</div>
+        <div class="kpi-sub">$1,352.75B off balance sheet (2.31× their $584.60B reported debt)</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Meta Uncommenced / Total Liab.</div>
+        <div class="kpi-val">1.72×</div>
+        <div class="kpi-sub">$355.73B uncommenced vs. $206.45B total balance-sheet liabilities</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Meta 80/20 Ventures Exposure</div>
+        <div class="kpi-val">$68.40B</div>
+        <div class="kpi-sub">$41.49B max RVG booked at $0 liability ("not probable"); $4.73B on BS</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Meta Nov 2026 Bond Shock</div>
+        <div class="kpi-val crimson">7.50%</div>
+        <div class="kpi-sub">30-yr unsecured coupon (+187.5 bps YoY)—above Beignet SPV’s 6.581%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 1: APPLES-TO-APPLES & RVG STRESS SIMULATOR -->
+  <section class="block" id="simulator">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 01 · Interactive Forensic Calculator</div>
+        <h2>Apples-to-Apples On-Balance Debt vs. 80/20 SPV &amp; Year-4 Walk-Away Stress Test</h2>
+      </div>
+      <p class="sec-desc">
+        Holds an identical AI data-center campus constant across 20 years (fully amortizing) so you can compare Direct Corporate Debt
+        against an 80/20 unconsolidated SPV paired with a 4-year initial lease and a 16-year Residual Value Guarantee (RVG).
+      </p>
+    </div>
+
+    <div class="sim-deck" id="sim-deck">
+      <div class="sim-top-bar">
+        <div class="sim-eyebrow">SHELL DOCKET LIVE MODEL · IDENTICAL 20-YEAR CAPACITY SYMMETRY</div>
+        <div class="preset-row" role="group" aria-label="Scenario presets">
+          <button class="preset-btn active" data-preset="hyperion" type="button">Hyperion Oct 2025 ($27.3B)</button>
+          <button class="preset-btn" data-preset="nov2026" type="button">Nov 2026 Rate Inversion (7.43% vs 6.58%)</button>
+          <button class="preset-btn" data-preset="texas" type="button">Texas Sopaipilla Scale ($14.0B)</button>
+          <button class="preset-btn" data-preset="obsolescence" type="button">AI Chip Obsolescence (60% Haircut)</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <div class="ctrl-group">
+            <label for="sl-debt">
+              <span>Campus Debt Funded</span>
+              <span class="ctrl-val" id="out-debt-input">$27.3B</span>
+            </label>
+            <input id="sl-debt" type="range" min="5" max="60" step="0.1" value="27.3" />
+            <div class="ctrl-hint">Hyperion (Louisiana) SPV issued $27.3B Rule 144A notes (S&amp;P, Oct 2025).</div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-onbs">
+              <span>Direct Corporate Bond Rate</span>
+              <span class="ctrl-val" id="out-onbs-rate">5.56%</span>
+            </label>
+            <input id="sl-onbs" type="range" min="3.5" max="9.0" step="0.0025" value="5.5625" />
+            <div class="ctrl-hint">Meta Oct 30, 2025 20yr/30yr avg: 5.5625%. Nov 3, 2026 avg: 7.425%.</div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-spv">
+              <span>80/20 SPV Secured Note Rate</span>
+              <span class="ctrl-val" id="out-spv-rate">6.58%</span>
+            </label>
+            <input id="sl-spv" type="range" min="4.0" max="10.0" step="0.001" value="6.581" />
+            <div class="ctrl-hint">Beignet Investor LLC 2049 notes priced at 6.581% (S&amp;P A+).</div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-haircut">
+              <span>Year-4 Resale Value Haircut</span>
+              <span class="ctrl-val" id="out-haircut">40%</span>
+            </label>
+            <input id="sl-haircut" type="range" min="0" max="75" step="1" value="40" />
+            <div class="ctrl-hint">If lessee walks away after 4-year lease, RVG pays shortfall vs. remaining balance.</div>
+          </div>
+
+          <div class="sim-note-box">
+            <strong>Symmetry Rule:</strong> Both paths fund the exact same facility dollar-for-dollar on an equal 20-year amortizing schedule.
+            ASC 842 recognizes only the 4-year initial lease PV upon 2029 commencement; the remaining balance stays off-sheet until renewal or RVG trigger.
+          </div>
+        </div>
+
+        <div class="sim-outputs">
+          <div class="compare-cards">
+            <div class="strat-card">
+              <div class="strat-tag">PATH A · DIRECT CORPORATE BOND</div>
+              <div class="strat-title">100% On-Balance-Sheet Debt</div>
+              <div class="metric-row"><span>Day-0 Balance-Sheet Debt</span><span class="metric-num" id="out-onbs-day0">$27.30B</span></div>
+              <div class="metric-row"><span>Annual Debt Service (20-yr)</span><span class="metric-num" id="out-onbs-pmt">$2.30B/yr</span></div>
+              <div class="metric-row"><span>20-Year Total Interest</span><span class="metric-num" id="out-onbs-int">$18.63B</span></div>
+              <div class="metric-row"><span>2029 On-BS Debt Visibility</span><span class="metric-num emerald">100.0%</span></div>
+            </div>
+
+            <div class="strat-card spv">
+              <div class="strat-tag">PATH B · 80/20 VIE + 4-YR LEASE + RVG</div>
+              <div class="strat-title">Off-Balance-Sheet SPV Structure</div>
+              <div class="metric-row"><span>Day-0 Balance-Sheet Debt</span><span class="metric-num gold" id="out-spv-day0">$0.00B</span></div>
+              <div class="metric-row"><span>Annual Rent / Debt Service</span><span class="metric-num" id="out-spv-pmt">$2.49B/yr</span></div>
+              <div class="metric-row"><span>20-Year Total Interest</span><span class="metric-num gold" id="out-spv-int">$22.57B</span></div>
+              <div class="metric-row"><span>2029 4-Yr Lease PV Booked</span><span class="metric-num gold" id="out-pv4">$8.53B (31.2%)</span></div>
+            </div>
+          </div>
+
+          <div class="stress-panel">
+            <div class="stress-grid">
+              <div class="stress-kpi">
+                <div class="stress-kpi-lbl">20-Yr SPV Interest Delta</div>
+                <div class="stress-kpi-val" id="out-extra-int" style="color:#FACC15;">+$3.95B</div>
+                <div class="stress-kpi-sub" id="out-spread-bps">+101.9 bps SPV spread</div>
+              </div>
+              <div class="stress-kpi">
+                <div class="stress-kpi-lbl">Still Hidden at 2029 Open</div>
+                <div class="stress-kpi-val" id="out-still-hidden" style="color:#60A5FA;">$18.77B</div>
+                <div class="stress-kpi-sub" id="out-hidden-pct">68.8% excluded via 4-yr term</div>
+              </div>
+              <div class="stress-kpi">
+                <div class="stress-kpi-lbl">Year-4 Walk-Away RVG Check</div>
+                <div class="stress-kpi-val" id="out-rvg-check" style="color:#F87171;">$9.69B</div>
+                <div class="stress-kpi-sub" id="out-rem-bal">On $24.22B Yr-4 balance (booked $0)</div>
+              </div>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-head">
+                <span>YEAR-4 RVG CASH EXPOSURE INTENSITY (CONTINUOUS SCALE)</span>
+                <span id="out-rvg-ratio">35.5% of original campus debt</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="out-meter-fill" style="width:47.3%; background:#EF4444;"></div>
+              </div>
+            </div>
+
+            <div class="sim-status-line" id="out-status-line">
+              At a +101.9 bps SPV rate premium, hiding $27.30B on Day 0 costs +$3.95B in extra 20-year interest—and walking away in Year 4 at a 40% resale haircut triggers an immediate $9.69B cash RVG check despite a $0 recorded liability.
+            </div>
+          </div>
+
+          <div class="sim-svg-box">
+            <div class="sim-svg-title">
+              <span>VISIBLE BALANCE-SHEET LIABILITY VS. OFF-SHEET EXPOSURE ($B)</span>
+              <span id="out-bar-caption">Day 0 → 2029 Commencement → Year-4 Walk-Away</span>
+            </div>
+            <svg id="sim-bars-svg" viewBox="0 0 820 172" role="img" aria-label="Balance sheet visibility comparison chart"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 2: VERBATIM SEC REDLINE COMPARATOR -->
+  <section class="block" id="redline">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 02 · Tier 1 Primary SEC EDGAR Filings</div>
+        <h2>Verbatim SEC Footnote Redline Comparator (9 Audited Quotes)</h2>
+      </div>
+      <p class="sec-desc">
+        Every block quote below matches the underlying SEC EDGAR filing character-for-character (verified programmatically against raw EDGAR text).
+        Zero added commentary inside quotation blocks.
+      </p>
+    </div>
+
+    <div class="mirror-box">
+      <div class="mirror-title">FORENSIC REDLINE COMPARISON · IDENTICAL ASC 810 NON-CONSOLIDATION LANGUAGE</div>
+      <div class="mirror-grid">
+        <div class="mirror-col">
+          <div class="mirror-col-head">
+            <span>META PLATFORMS · Q3 2026 10-Q (NOTE 5)</span>
+            <span class="wc-badge">38 WORDS</span>
+          </div>
+          <p class="mirror-text">As we <mark class="hl">do not have the power to direct the activities</mark> that most significantly impact each Venture&#x27;s economic performance, we are not the primary beneficiary for either Venture and, therefore, <mark class="hl">do not consolidate the variable interest entities (VIEs)</mark>.</p>
+        </div>
+        <div class="mirror-col">
+          <div class="mirror-col-head">
+            <span>NVIDIA CORP. · Q3 FY2027 10-Q (NOTE 10)</span>
+            <span class="wc-badge">21 WORDS</span>
+          </div>
+          <p class="mirror-text">We are <mark class="hl">not the primary beneficiary of these VIEs</mark>, as we <mark class="hl">do not have decision-making power</mark> over the most significant activities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter SEC quotes">
+      <button class="filter-btn active" data-filter="all" type="button">All 9 SEC Quotes</button>
+      <button class="filter-btn" data-filter="meta" type="button">Meta Platforms (3)</button>
+      <button class="filter-btn" data-filter="peers" type="button">Microsoft / Oracle / Alphabet (3)</button>
+      <button class="filter-btn" data-filter="nvda" type="button">NVIDIA Guarantees (3)</button>
+    </div>
+
+    <div class="doc-list" id="doc-list">
+      
+        <article class="doc-card" data-group="meta" data-qid="Q01_META_VIE_NONCONSOLIDATION">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Meta Platforms, Inc.</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 2026, Period Ended Sept 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">38 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" target="_blank" rel="noopener noreferrer">ACC 0001628280-26-066773 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 5 — Non-Marketable Equity Investments (Data Center Ventures), p. 18 · Filed 2026-10-22</div>
+          <blockquote class="doc-quote" data-verbatim="As we do not have the power to direct the activities that most significantly impact each Venture&#x27;s economic performance, we are not the primary beneficiary for either Venture and, therefore, do not consolidate the variable interest entities (VIEs).">As we <mark class="hl">do not have the power to direct the activities</mark> that most significantly impact each Venture&#x27;s economic performance, we are not the primary beneficiary for either Venture and, therefore, <mark class="hl">do not consolidate the variable interest entities (VIEs)</mark>.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="meta" data-qid="Q02_META_RVG_ZERO_LIABILITY">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Meta Platforms, Inc.</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 2026, Period Ended Sept 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">93 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" target="_blank" rel="noopener noreferrer">ACC 0001628280-26-066773 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 5 — Non-Marketable Equity Investments (Data Center Ventures), p. 18 · Filed 2026-10-22</div>
+          <blockquote class="doc-quote" data-verbatim="Each lease has an initial four-year term and renewal options that provide for a total lease period of up to 20 years, including the initial term. In addition, we have provided residual value guarantees (RVG) to each of the Ventures. If we decide to terminate or not renew a lease, and if certain other conditions are met, our maximum RVG payment would equal any shortfall between the fair value at that time and the RVG threshold for that property. RVG payments are not probable, and therefore no liability has been recorded to date.">Each lease has an <mark class="hl">initial four-year term</mark> and renewal options that provide for a total lease period of up to 20 years, including the initial term. In addition, we have provided <mark class="hl">residual value guarantees (RVG)</mark> to each of the Ventures. If we decide to terminate or not renew a lease, and if certain other conditions are met, our maximum RVG payment would equal any shortfall between the fair value at that time and the RVG threshold for that property. RVG payments are <mark class="hl">not probable, and therefore no liability has been recorded to date</mark>.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="meta" data-qid="Q03_META_UNCOMMENCED_355B">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Meta Platforms, Inc.</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 2026, Period Ended Sept 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">69 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" target="_blank" rel="noopener noreferrer">ACC 0001628280-26-066773 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 10 — Commitments and Contingencies (Leases and Contractual Commitments) · Filed 2026-10-22</div>
+          <blockquote class="doc-quote" data-verbatim="In addition to the lease liabilities that are included on our balance sheet, we have operating and finance leases that have not yet commenced as of September 30, 2026. These lease obligations were approximately $355.73 billion, consisting of data centers, energy-related infrastructure, colocations, and certain network infrastructure, which will commence during the remainder of 2026 through 2036 with lease terms ranging from greater than one year to 30 years.">In addition to the lease liabilities that are included on our balance sheet, we have operating and finance leases that have not yet commenced as of September 30, 2026. These lease obligations were <mark class="hl">approximately $355.73 billion</mark>, consisting of data centers, energy-related infrastructure, colocations, and certain network infrastructure, which will commence during the <mark class="hl">remainder of 2026 through 2036</mark> with lease terms ranging from greater than one year to 30 years.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="peers" data-qid="Q04_MSFT_UNCOMMENCED_364B">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Microsoft Corporation</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q1 FY2027, Period Ended Sept 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">51 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm" target="_blank" rel="noopener noreferrer">ACC 0001193125-26-436133 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 12 — Leases, p. 22 · Filed 2026-10-28</div>
+          <blockquote class="doc-quote" data-verbatim="As of September 30, 2026, we had additional leases, primarily for datacenters, that had not yet commenced of $364.6 billion, with some arrangements subject to certain contractual conditions being met. These leases will commence between fiscal year 2027 and fiscal year 2034 with lease terms of 1 year to 20 years.">As of September 30, 2026, we had additional leases, primarily for datacenters, that had not yet commenced of <mark class="hl">$364.6 billion</mark>, with some arrangements subject to certain contractual conditions being met. These leases will commence between <mark class="hl">fiscal year 2027 and fiscal year 2034</mark> with lease terms of 1 year to 20 years.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="peers" data-qid="Q05_ORCL_UNCOMMENCED_263B">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Oracle Corporation</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q2 FY2027, Period Ended Nov 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">65 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm" target="_blank" rel="noopener noreferrer">ACC 0001193125-26-497485 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Notes to Condensed Consolidated Financial Statements — Leases, p. 14 · Filed 2026-12-15</div>
+          <blockquote class="doc-quote" data-verbatim="As of November 30, 2026, we had $263 billion of additional lease commitments, substantially all related to data center arrangements, that are generally expected to commence between the third quarter of fiscal 2027 and fiscal 2029 and for terms of 15 to 19 years that were not reflected on our condensed consolidated balance sheets as of November 30, 2026 or in the maturities table above.">As of November 30, 2026, we had <mark class="hl">$263 billion</mark> of additional lease commitments, substantially all related to data center arrangements, that are generally expected to commence between the third quarter of fiscal 2027 and fiscal 2029 and for terms of 15 to 19 years that were <mark class="hl">not reflected on our condensed consolidated balance sheets</mark> as of November 30, 2026 or in the maturities table above.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="peers" data-qid="Q06_GOOGL_UNCOMMENCED_130B">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">Alphabet Inc.</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 2026, Period Ended Sept 30, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">52 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener noreferrer">ACC 0001652044-26-000084 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 4 — Leases, p. 25 · Filed 2026-10-29</div>
+          <blockquote class="doc-quote" data-verbatim="As of September 30, 2026, we have entered into leases, primarily related to data centers and energy infrastructure, that have not yet commenced with future lease payments of $130.5 billion that are not yet recorded. These leases will commence between 2026 and 2031 with non-cancelable lease terms between one and 26 years.">As of September 30, 2026, we have entered into leases, primarily related to data centers and energy infrastructure, that have not yet commenced with future lease payments of <mark class="hl">$130.5 billion that are not yet recorded</mark>. These leases will commence between 2026 and 2031 with non-cancelable lease terms between one and 26 years.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="nvda" data-qid="Q07_NVDA_SB_ENERGY_105B">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">NVIDIA Corporation</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 FY2027, Period Ended Oct 25, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">79 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" target="_blank" rel="noopener noreferrer">ACC 0001045810-26-000101 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 10 — Commitments and Contingencies (Credit Support Guarantees), pp. 19-20 · Filed 2026-12-09</div>
+          <blockquote class="doc-quote" data-verbatim="In the third quarter of fiscal year 2027, we entered into guarantees with SB Energy Corp., or SB Energy, capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout with subsidiaries of SB Energy that are deemed to be VIEs, on behalf of a customer, an affiliate of OpenAI Group PBC, or OpenAI, related to leases for approximately 4.25 gigawatts of IT load in the aggregate at SB Energy’s PORTS Technology">In the third quarter of fiscal year 2027, we entered into guarantees with SB Energy Corp., or SB Energy, <mark class="hl">capped at a total of $105 billion</mark>, to provide credit support on a land, power, and shell buildout with subsidiaries of SB Energy that are <mark class="hl">deemed to be VIEs</mark>, on behalf of a customer, an affiliate of OpenAI Group PBC, or OpenAI, related to leases for approximately <mark class="hl">4.25 gigawatts</mark> of IT load in the aggregate at SB Energy’s PORTS Technology</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="nvda" data-qid="Q08_NVDA_VIE_NONCONSOLIDATION">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">NVIDIA Corporation</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 FY2027, Period Ended Oct 25, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">21 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" target="_blank" rel="noopener noreferrer">ACC 0001045810-26-000101 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 10 — Commitments and Contingencies (Credit Support Guarantees), p. 20 · Filed 2026-12-09</div>
+          <blockquote class="doc-quote" data-verbatim="We are not the primary beneficiary of these VIEs, as we do not have decision-making power over the most significant activities.">We are <mark class="hl">not the primary beneficiary of these VIEs</mark>, as we <mark class="hl">do not have decision-making power</mark> over the most significant activities.</blockquote>
+        </article>
+        
+        <article class="doc-card" data-group="nvda" data-qid="Q09_NVDA_CREDIT_DERIV_NOT_SIG">
+          <div class="doc-head">
+            <div>
+              <span class="pill pill-t1">TIER 1 · SEC EDGAR</span>
+              <span class="doc-entity">NVIDIA Corporation</span>
+              <span class="doc-meta-sep">·</span>
+              <span class="doc-form">Form 10-Q (Q3 FY2027, Period Ended Oct 25, 2026)</span>
+            </div>
+            <div class="doc-badges">
+              <span class="wc-badge">30 EXACT WORDS</span>
+              <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" target="_blank" rel="noopener noreferrer">ACC 0001045810-26-000101 ↗</a>
+            </div>
+          </div>
+          <div class="doc-note">Note 8 — Guarantees Classified as Credit Derivatives · Filed 2026-12-09</div>
+          <blockquote class="doc-quote" data-verbatim="As of October 25, 2026, the credit derivative asset balance was $450 million. The credit derivative liability balance was not significant as of October 25, 2026, and January 25, 2026.">As of October 25, 2026, the credit derivative asset balance was <mark class="hl">$450 million</mark>. The credit derivative <mark class="hl">liability balance was not significant</mark> as of October 25, 2026, and January 25, 2026.</blockquote>
+        </article>
+        
+    </div>
+  </section>
+
+  <!-- MODULE 3: INTERACTIVE 3-STAGE MECHANISM FLOWMAP -->
+  <section class="block" id="mechanism">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 03 · Accounting Architecture</div>
+        <h2>How Three Legal GAAP Rules Turn a $27.3B Factory Into $0 Reported Debt</h2>
+      </div>
+      <p class="sec-desc">
+        Click through each stage of the Hyperion / Beignet Investor LLC blueprint to trace how debt shifts from corporate balance sheets
+        into footnote tables—and why the bond market inverted the structure in November 2026.
+      </p>
+    </div>
+
+    <div class="flow-tabs" id="flow-tabs" role="tablist">
+      <button class="flow-tab active" data-step="0" type="button">
+        <div class="flow-step-num">STAGE 01</div>
+        <div class="flow-step-title">The 80/20 VIE Shield</div>
+        <div class="flow-step-code">FASB ASC 810-10-25-38A</div>
+      </button>
+      <button class="flow-tab" data-step="1" type="button">
+        <div class="flow-step-num">STAGE 02</div>
+        <div class="flow-step-title">The Commencement Clock</div>
+        <div class="flow-step-code">FASB ASC 842-20-25-1</div>
+      </button>
+      <button class="flow-tab" data-step="2" type="button">
+        <div class="flow-step-num">STAGE 03</div>
+        <div class="flow-step-title">4-Yr Lease + $0 RVG</div>
+        <div class="flow-step-code">ASC 842-10-30-5 &amp; ASC 460</div>
+      </button>
+      <button class="flow-tab" data-step="3" type="button">
+        <div class="flow-step-num">STAGE 04</div>
+        <div class="flow-step-title">Nov 2026 Market Inversion</div>
+        <div class="flow-step-code">SEC FWP · 7.50% vs 6.581%</div>
+      </button>
+    </div>
+
+    <div class="flow-detail" id="flow-detail"></div>
+
+    <div class="rules-grid">
+      
+        <div class="rule-card">
+          <div class="rule-code">GAAP LEVER 01 · FASB ASC 810-10-25-38A</div>
+          <div class="rule-title">Consolidation — Variable Interest Entities (Primary Beneficiary Test)</div>
+          <p class="rule-body">A reporting entity consolidates a VIE only if it has BOTH (a) the power to direct the activities that most significantly impact the VIE&#x27;s economic performance AND (b) the obligation to absorb losses or right to receive benefits that could potentially be significant to the VIE. By assigning remarketing and property-sale decisions to the 80% financial partner, a 20% tech sponsor avoids consolidating 100% of the SPV&#x27;s debt.</p>
+        </div>
+        
+        <div class="rule-card">
+          <div class="rule-code">GAAP LEVER 02 · FASB ASC 842-20-25-1</div>
+          <div class="rule-title">Leases — Lessee Recognition at Commencement Date</div>
+          <p class="rule-body">A lessee recognizes a right-of-use asset and lease liability ONLY on the lease commencement date (when the underlying asset is made available for use). Signed, legally binding multi-year data center leases under construction remain completely off the balance sheet—disclosed only in narrative footnotes—until the building opens years later.</p>
+        </div>
+        
+        <div class="rule-card">
+          <div class="rule-code">GAAP LEVER 03 · FASB ASC 842-10-30-5 &amp; ASC 460</div>
+          <div class="rule-title">Lease Term Renewal Options &amp; Residual Value Guarantees (RVGs)</div>
+          <p class="rule-body">Renewal options are excluded from the initial lease liability unless exercise is &quot;reasonably certain.&quot; Under ASC 842/460, a lessee records an RVG liability only to the extent a payout is deemed &quot;probable.&quot; Thus a 4-year initial lease backed by a 16-year RVG shrinks on-balance-sheet debt dramatically while booking $0 for the guarantee.</p>
+        </div>
+        
+    </div>
+  </section>
+
+  <!-- MODULE 4: 6-COMPANY PEER TABLE + 35-QUARTER SEC XBRL CHARTS -->
+  <section class="block" id="peers">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 04 · Industry-Wide XBRL &amp; Footnote Audit</div>
+        <h2>Six-Company Off-Balance-Sheet Ledger &amp; 35-Quarter CapEx / Cash-Flow Charts</h2>
+      </div>
+      <p class="sec-desc">
+        Click any column header to sort the six-company Q3/Q4 2026 SEC Form 10-Q ledger, and hover across all 35 real SEC XBRL quarters
+        (2018 Q1 – 2026 Q3) below.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="peer-table" id="peer-table">
+        <thead>
+          <tr>
+            <th data-col="company">Company</th>
+            <th data-col="filing">SEC Filing (Tier 1)</th>
+            <th data-col="reported_debt_b" class="num">Reported Debt ($B)</th>
+            <th data-col="reported_total_liabilities_b" class="num">Total Liab. ($B)</th>
+            <th data-col="uncommenced_leases_b" class="num">Uncommenced Leases ($B) ▼</th>
+            <th data-col="off_bs_vie_guarantees_b" class="num">VIE / Credit Guar. ($B)</th>
+            <th data-col="uncommenced_to_total_liab_pct" class="num">Uncomm. / Liab.</th>
+          </tr>
+        </thead>
+        <tbody id="peer-tbody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">SIX-COMPANY COMBINED TOTAL (TIER 1 SEC 10-Q)</td>
+            <td class="num">$584.60B</td>
+            <td class="num">$1,834.29B</td>
+            <td class="num" style="color:#B91C1C;">$1,352.75B</td>
+            <td class="num">$218.30B</td>
+            <td class="num">2.31× Debt</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="charts-stack">
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Chart A · Four-Hyperscaler Quarterly CapEx Surge (35 Quarters, SEC XBRL)</div>
+            <div class="chart-sub">Amazon + Alphabet + Microsoft + Meta quarterly capital expenditures: $16.14B (2018 Q1) → $201.92B (2026 Q3) = 12.5× jump</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="lg-dot" style="background:#FACC15;"></i>Combined 4-Firm Total</span>
+            <span><i class="lg-dot" style="background:#38BDF8;"></i>Amazon</span>
+            <span><i class="lg-dot" style="background:#34D399;"></i>Alphabet</span>
+            <span><i class="lg-dot" style="background:#A78BFA;"></i>Microsoft</span>
+            <span><i class="lg-dot" style="background:#F87171;"></i>Meta</span>
+          </div>
+        </div>
+        <div class="chart-svg-wrap"><svg id="chart-capex" viewBox="0 0 1120 310"></svg></div>
+        <div class="chart-readout" id="readout-capex">
+          <span>Hover any quarter to inspect exact SEC XBRL CapEx breakdown</span>
+          <span>Latest (2026 Q3): Total $201.92B · AMZN $77.26B · GOOGL $51.36B · MSFT $39.37B · META $33.94B</span>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Chart B · Meta Quarterly Operating Cash Flow vs. CapEx &amp; Free Cash Flow (35 Quarters)</div>
+            <div class="chart-sub">In Q3 2026, Meta’s capital outlays ($34.91B incl. finance leases) eclipsed operating cash flow ($32.79B), flipping FCF to -$2.12B</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="lg-dot" style="background:#34D399;"></i>Operating Cash Flow</span>
+            <span><i class="lg-dot" style="background:#F87171;"></i>Total CapEx + Fin. Lease</span>
+            <span><i class="lg-dot" style="background:#FACC15;"></i>Free Cash Flow (OCF − CapEx)</span>
+          </div>
+        </div>
+        <div class="chart-svg-wrap"><svg id="chart-meta-fcf" viewBox="0 0 1120 310"></svg></div>
+        <div class="chart-readout" id="readout-meta-fcf">
+          <span>Hover any quarter to inspect Meta OCF, CapEx, and Free Cash Flow</span>
+          <span>2026 Q3 Inflection: OCF $32.79B − CapEx $34.91B = FCF -$2.12B (First negative quarter since 2012)</span>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Chart C · Meta Bond Coupon Shock &amp; Seniority Inversion (Oct 2025 – Nov 2026)</div>
+            <div class="chart-sub">SEC Form FWP filings vs. S&amp;P-reported Beignet SPV secured notes — Meta’s unsecured 30-year debt jumped +187.5 bps in 12 months</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="lg-dot" style="background:#3B82F6;"></i>Tier 1 · Meta Direct Unsecured (SEC FWP)</span>
+            <span><i class="lg-dot" style="background:#FACC15;"></i>Tier 2 · Beignet SPV Secured (S&amp;P A+)</span>
+          </div>
+        </div>
+        <div class="chart-svg-wrap"><svg id="chart-bonds" viewBox="0 0 1120 265"></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 5: EVIDENCE FIREWALL & FAIR BALANCE -->
+  <section class="block" id="evidence">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Module 05 · Two-Tier Evidence Firewall &amp; Investigative Balance</div>
+        <h2>Quarantined Secondary Attribution &amp; Five Counterarguments</h2>
+      </div>
+      <p class="sec-desc">
+        Shell Docket strictly separates Tier 1 SEC filings from Tier 2 credit-rating, academic, and press reporting—and weighs every
+        material defense raised by the companies and accounting standard-setters.
+      </p>
+    </div>
+
+    <div class="firewall-banner">
+      <strong>TIER-2 QUARANTINE NOTICE:</strong> The five items below originate from credit rating agencies, university researchers, or
+      financial press rather than raw SEC EDGAR filings. Each is explicitly attributed and visually isolated from Tier 1 primary records above.
+    </div>
+
+    <div class="t2-grid">
+      
+        <div class="t2-card">
+          <div class="t2-head">
+            <span class="pill pill-t2">TIER 2 · ATTRIBUTED SECONDARY</span>
+            <span class="t2-outlet">S&amp;P Global Ratings</span>
+            <span class="t2-date">2025-10-16</span>
+          </div>
+          <div class="t2-attr">According to S&amp;P Global Ratings&#x27; October 2025 credit report...</div>
+          <p class="t2-fact">Beignet Investor LLC issued $27.3B of senior secured Rule 144A notes due May 2049 at a 6.581% coupon, rated A+ (one notch below Meta&#x27;s AA-, far above Blue Owl&#x27;s BBB) because the lease and 16-year RVG transfer substantial construction and operating credit risk back to Meta.</p>
+        </div>
+        
+        <div class="t2-card">
+          <div class="t2-head">
+            <span class="pill pill-t2">TIER 2 · ATTRIBUTED SECONDARY</span>
+            <span class="t2-outlet">S&amp;P Global Ratings (via market reporting)</span>
+            <span class="t2-date">2026-10-30</span>
+          </div>
+          <div class="t2-attr">According to S&amp;P Global Ratings&#x27; October 30, 2026 outlook revision...</div>
+          <p class="t2-fact">S&amp;P maintained Meta&#x27;s AA- rating but cut its outlook to Negative, projecting $132B in cumulative free operating cash flow deficits from 2026 through 2028 ($22B, $71B, and $39B) if AI capex stays elevated.</p>
+        </div>
+        
+        <div class="t2-card">
+          <div class="t2-head">
+            <span class="pill pill-t2">TIER 2 · ATTRIBUTED SECONDARY</span>
+            <span class="t2-outlet">Moody&#x27;s Ratings (via Fortune / market reporting)</span>
+            <span class="t2-date">2026-02</span>
+          </div>
+          <div class="t2-attr">According to Moody&#x27;s Ratings analysis reported in early 2026...</div>
+          <p class="t2-fact">Moody&#x27;s warned that short initial AI data-center lease terms paired with off-balance-sheet residual value guarantees delay balance-sheet recognition of long-term debt-like risk.</p>
+        </div>
+        
+        <div class="t2-card">
+          <div class="t2-head">
+            <span class="pill pill-t2">TIER 2 · ATTRIBUTED SECONDARY</span>
+            <span class="t2-outlet">Columbia Business School Prof. Stijn Van Nieuwerburgh (Brookings / 2026 paper)</span>
+            <span class="t2-date">2026-11</span>
+          </div>
+          <div class="t2-attr">As Columbia finance professor Stijn Van Nieuwerburgh highlighted in his 2026 analysis...</div>
+          <p class="t2-fact">Hyperion&#x27;s ~90% debt-to-asset structure leaves thin equity cushion (roughly 1.12x debt-service coverage), and Meta&#x27;s July 2026 Texas SPV (reported as Sopaipilla Investor) replicated the Beignet template.</p>
+        </div>
+        
+        <div class="t2-card">
+          <div class="t2-head">
+            <span class="pill pill-t2">TIER 2 · ATTRIBUTED SECONDARY</span>
+            <span class="t2-outlet">Capital Advisors Group / Calcbench</span>
+            <span class="t2-date">2026-08 to 2026-12</span>
+          </div>
+          <div class="t2-attr">According to accounting data compiled by Calcbench and Capital Advisors Group...</div>
+          <p class="t2-fact">Uncommenced data-center leases across top tech companies more than tripled between 2024 and late 2026, and discounting imputed interest reduces on-balance-sheet present value by roughly 20% on average.</p>
+        </div>
+        
+    </div>
+
+    <h3 style="font-family:var(--serif); font-size:21px; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+      Fair-Balance Counterarguments &amp; Legal Status (As of December 2026)
+    </h3>
+    <div class="def-grid">
+      
+        <div class="def-card">
+          <div class="def-num">COUNTERARGUMENT 01</div>
+          <div class="def-title">Strategic Optionality &amp; Speed to Market (Meta Official Position)</div>
+          <p class="def-body">In its Q3 2026 10-Q Note 5 and October 21, 2025 announcement, Meta states the Ventures provide &quot;strategic optionality and flexibility&quot; to scale AI compute quickly with institutional infrastructure partners (Blue Owl) without tying up all internal capital upfront.</p>
+        </div>
+        
+        <div class="def-card">
+          <div class="def-num">COUNTERARGUMENT 02</div>
+          <div class="def-title">Fully Legal, Audited GAAP Disclosure — Not Enron-Style Secrecy</div>
+          <p class="def-body">Unlike Enron, which concealed side letters and debt from investors, every dollar of Meta&#x27;s $68.40B max exposure, $41.49B RVG, $355.73B uncommenced leases, Microsoft&#x27;s $364.6B leases, and NVIDIA&#x27;s $118B guarantees is explicitly disclosed in audited/reviewed SEC Form 10-K and 10-Q footnotes under FASB ASC 810 and ASC 842.</p>
+        </div>
+        
+        <div class="def-card">
+          <div class="def-num">COUNTERARGUMENT 03</div>
+          <div class="def-title">Undiscounted Future Lease Totals Overstate Present Value (~20% Imputed Interest)</div>
+          <p class="def-body">Footnote uncommenced lease totals ($1.35T) represent raw undiscounted future cash payments spread across 15 to 30 years. Once commenced on the balance sheet, ASC 842 discounts them to present value—typically reducing the balance-sheet liability by roughly 20% to 30% depending on discount rates and term.</p>
+        </div>
+        
+        <div class="def-card">
+          <div class="def-num">COUNTERARGUMENT 04</div>
+          <div class="def-title">Credit Agencies &amp; Bond Markets Already Look Through the Structure</div>
+          <p class="def-body">S&amp;P Global explicitly looked through the Beignet SPV to Meta&#x27;s credit (rating it A+, one notch below Meta) and placed Meta on Negative Outlook on Oct 30, 2026. Likewise, bond buyers priced Meta&#x27;s Nov 2026 30-year notes at 7.50%—proving institutional debt markets are not fooled by GAAP presentation.</p>
+        </div>
+        
+        <div class="def-card">
+          <div class="def-num">COUNTERARGUMENT 05</div>
+          <div class="def-title">Massive Core Cash Engines Backstop the Buildout</div>
+          <p class="def-body">Meta generated $64.60B in Q3 2026 revenue (+26% YoY) and $96.87B in 9M 2026 operating cash flow, while holding $82.45B in cash and marketable securities. If AI monetization compounds ad/cloud revenues as management projects, the campuses may easily cover their debt service.</p>
+        </div>
+        
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>Shell Docket — Forensic Financial Journalism</strong> · Case File #02 (December 2026).<br />
+      Educational and journalistic analysis of public SEC filings and GAAP standards. Not investment, tax, or legal advice.
+    </div>
+    <div class="footer-links">
+      <a href="../">All Case Files</a>
+      <a href="../ep01/">EP01: Buy, Borrow, Die</a>
+      <a href="#simulator">Back to Top ↑</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const DATA = {"peers":[{"company":"Microsoft","ticker":"MSFT","filing":"Q1 FY2027 10-Q (Sept 30, 2026)","accession":"0001193125-26-436133","reported_debt_b":35.481,"reported_leases_b":98.45,"reported_total_liabilities_b":308.894,"uncommenced_leases_b":364.6,"off_bs_vie_guarantees_b":0.0,"uncommenced_to_total_liab_pct":118.0},{"company":"Meta Platforms","ticker":"META","filing":"Q3 2026 10-Q (Sept 30, 2026)","accession":"0001628280-26-066773","reported_debt_b":83.669,"reported_leases_b":31.173,"reported_total_liabilities_b":206.45,"uncommenced_leases_b":355.73,"off_bs_vie_guarantees_b":68.404,"uncommenced_to_total_liab_pct":172.3},{"company":"Oracle","ticker":"ORCL","filing":"Q2 FY2027 10-Q (Nov 30, 2026)","accession":"0001193125-26-497485","reported_debt_b":134.851,"reported_leases_b":37.795,"reported_total_liabilities_b":257.873,"uncommenced_leases_b":263.0,"off_bs_vie_guarantees_b":0.0,"uncommenced_to_total_liab_pct":102.0},{"company":"Amazon","ticker":"AMZN","filing":"Q3 2026 10-Q (Sept 30, 2026)","accession":"0001018724-26-000040","reported_debt_b":173.125,"reported_leases_b":98.824,"reported_total_liabilities_b":629.789,"uncommenced_leases_b":164.922,"off_bs_vie_guarantees_b":0.0,"uncommenced_to_total_liab_pct":26.2},{"company":"Alphabet","ticker":"GOOGL","filing":"Q3 2026 10-Q (Sept 30, 2026)","accession":"0001652044-26-000084","reported_debt_b":125.102,"reported_leases_b":24.213,"reported_total_liabilities_b":325.763,"uncommenced_leases_b":130.5,"off_bs_vie_guarantees_b":31.9,"uncommenced_to_total_liab_pct":40.1},{"company":"NVIDIA","ticker":"NVDA","filing":"Q3 FY2027 10-Q (Oct 25, 2026)","accession":"0001045810-26-000101","reported_debt_b":32.371,"reported_leases_b":5.777,"reported_total_liabilities_b":105.522,"uncommenced_leases_b":74.0,"off_bs_vie_guarantees_b":118.0,"uncommenced_to_total_liab_pct":70.1}],"peerTotals":{"five_hyperscaler_uncommenced_leases_b":1278.752,"six_company_uncommenced_leases_b":1352.752,"six_company_reported_debt_b":584.599,"six_company_vie_guarantees_b":218.304},"capex35q":[{"quarter":"2018 Q1","period_ym":"2018-03","meta_b":2.812,"msft_b":2.934,"googl_b":7.299,"amzn_b":3.098,"total_b":16.143},{"quarter":"2018 Q2","period_ym":"2018-06","meta_b":3.46,"msft_b":3.98,"googl_b":5.477,"amzn_b":3.243,"total_b":16.16},{"quarter":"2018 Q3","period_ym":"2018-09","meta_b":3.342,"msft_b":3.602,"googl_b":5.282,"amzn_b":3.352,"total_b":15.578},{"quarter":"2018 Q4","period_ym":"2018-12","meta_b":4.301,"msft_b":3.707,"googl_b":7.081,"amzn_b":3.734,"total_b":18.823},{"quarter":"2019 Q1","period_ym":"2019-03","meta_b":3.837,"msft_b":2.565,"googl_b":4.638,"amzn_b":3.29,"total_b":14.33},{"quarter":"2019 Q2","period_ym":"2019-06","meta_b":3.633,"msft_b":4.051,"googl_b":6.126,"amzn_b":3.562,"total_b":17.372},{"quarter":"2019 Q3","period_ym":"2019-09","meta_b":3.532,"msft_b":3.385,"googl_b":6.732,"amzn_b":4.697,"total_b":18.346},{"quarter":"2019 Q4","period_ym":"2019-12","meta_b":4.1,"msft_b":3.545,"googl_b":6.052,"amzn_b":5.312,"total_b":19.009},{"quarter":"2020 Q1","period_ym":"2020-03","meta_b":3.558,"msft_b":3.767,"googl_b":6.005,"amzn_b":6.795,"total_b":20.125},{"quarter":"2020 Q2","period_ym":"2020-06","meta_b":3.255,"msft_b":4.744,"googl_b":5.391,"amzn_b":7.459,"total_b":20.849},{"quarter":"2020 Q3","period_ym":"2020-09","meta_b":3.689,"msft_b":4.907,"googl_b":5.406,"amzn_b":11.063,"total_b":25.065},{"quarter":"2020 Q4","period_ym":"2020-12","meta_b":4.661,"msft_b":4.174,"googl_b":5.479,"amzn_b":14.823,"total_b":29.137},{"quarter":"2021 Q1","period_ym":"2021-03","meta_b":4.303,"msft_b":5.089,"googl_b":5.942,"amzn_b":12.082,"total_b":27.416},{"quarter":"2021 Q2","period_ym":"2021-06","meta_b":4.641,"msft_b":6.452,"googl_b":5.496,"amzn_b":14.288,"total_b":30.877},{"quarter":"2021 Q3","period_ym":"2021-09","meta_b":4.346,"msft_b":5.81,"googl_b":6.819,"amzn_b":15.748,"total_b":32.723},{"quarter":"2021 Q4","period_ym":"2021-12","meta_b":5.4,"msft_b":5.865,"googl_b":6.383,"amzn_b":18.935,"total_b":36.583},{"quarter":"2022 Q1","period_ym":"2022-03","meta_b":5.441,"msft_b":5.34,"googl_b":9.786,"amzn_b":14.951,"total_b":35.518},{"quarter":"2022 Q2","period_ym":"2022-06","meta_b":7.572,"msft_b":6.871,"googl_b":6.828,"amzn_b":15.724,"total_b":36.995},{"quarter":"2022 Q3","period_ym":"2022-09","meta_b":9.375,"msft_b":6.283,"googl_b":7.276,"amzn_b":16.378,"total_b":39.312},{"quarter":"2022 Q4","period_ym":"2022-12","meta_b":8.798,"msft_b":6.274,"googl_b":7.595,"amzn_b":16.592,"total_b":39.259},{"quarter":"2023 Q1","period_ym":"2023-03","meta_b":6.823,"msft_b":6.607,"googl_b":6.289,"amzn_b":14.207,"total_b":33.926},{"quarter":"2023 Q2","period_ym":"2023-06","meta_b":6.134,"msft_b":8.943,"googl_b":6.888,"amzn_b":11.455,"total_b":33.42},{"quarter":"2023 Q3","period_ym":"2023-09","meta_b":6.496,"msft_b":9.917,"googl_b":8.055,"amzn_b":12.479,"total_b":36.947},{"quarter":"2023 Q4","period_ym":"2023-12","meta_b":7.592,"msft_b":9.735,"googl_b":11.019,"amzn_b":14.588,"total_b":42.934},{"quarter":"2024 Q1","period_ym":"2024-03","meta_b":6.4,"msft_b":10.952,"googl_b":12.012,"amzn_b":14.925,"total_b":44.289},{"quarter":"2024 Q2","period_ym":"2024-06","meta_b":8.173,"msft_b":13.873,"googl_b":13.186,"amzn_b":17.62,"total_b":52.852},{"quarter":"2024 Q3","period_ym":"2024-09","meta_b":8.258,"msft_b":14.923,"googl_b":13.061,"amzn_b":22.62,"total_b":58.862},{"quarter":"2024 Q4","period_ym":"2024-12","meta_b":14.425,"msft_b":15.804,"googl_b":14.276,"amzn_b":27.834,"total_b":72.339},{"quarter":"2025 Q1","period_ym":"2025-03","meta_b":12.941,"msft_b":16.745,"googl_b":17.197,"amzn_b":25.019,"total_b":71.902},{"quarter":"2025 Q2","period_ym":"2025-06","meta_b":16.538,"msft_b":17.079,"googl_b":22.446,"amzn_b":32.183,"total_b":88.246},{"quarter":"2025 Q3","period_ym":"2025-09","meta_b":18.829,"msft_b":19.394,"googl_b":23.953,"amzn_b":35.095,"total_b":97.271},{"quarter":"2025 Q4","period_ym":"2025-12","meta_b":21.383,"msft_b":29.876,"googl_b":27.851,"amzn_b":39.522,"total_b":118.632},{"quarter":"2026 Q1","period_ym":"2026-03","meta_b":18.997,"msft_b":30.876,"googl_b":35.674,"amzn_b":44.203,"total_b":129.75},{"quarter":"2026 Q2","period_ym":"2026-06","meta_b":30.116,"msft_b":35.802,"googl_b":44.924,"amzn_b":54.208,"total_b":165.05},{"quarter":"2026 Q3","period_ym":"2026-09","meta_b":33.942,"msft_b":39.367,"googl_b":51.355,"amzn_b":77.259,"total_b":201.923}],"meta35q":[{"quarter":"2018 Q1","period_end":"2018-03-31","ocf_b":7.86,"ppe_capex_b":2.812,"fin_lease_principal_b":0.0,"total_capex_b":2.812,"fcf_b":5.048},{"quarter":"2018 Q2","period_end":"2018-06-30","ocf_b":6.298,"ppe_capex_b":3.46,"fin_lease_principal_b":0.0,"total_capex_b":3.46,"fcf_b":2.838},{"quarter":"2018 Q3","period_end":"2018-09-30","ocf_b":7.498,"ppe_capex_b":3.342,"fin_lease_principal_b":0.0,"total_capex_b":3.342,"fcf_b":4.156},{"quarter":"2018 Q4","period_end":"2018-12-31","ocf_b":7.618,"ppe_capex_b":4.301,"fin_lease_principal_b":0.0,"total_capex_b":4.301,"fcf_b":3.317},{"quarter":"2019 Q1","period_end":"2019-03-31","ocf_b":9.308,"ppe_capex_b":3.837,"fin_lease_principal_b":0.125,"total_capex_b":3.962,"fcf_b":5.346},{"quarter":"2019 Q2","period_end":"2019-06-30","ocf_b":8.616,"ppe_capex_b":3.633,"fin_lease_principal_b":0.142,"total_capex_b":3.775,"fcf_b":4.841},{"quarter":"2019 Q3","period_end":"2019-09-30","ocf_b":9.307,"ppe_capex_b":3.532,"fin_lease_principal_b":0.144,"total_capex_b":3.676,"fcf_b":5.631},{"quarter":"2019 Q4","period_end":"2019-12-31","ocf_b":9.083,"ppe_capex_b":4.1,"fin_lease_principal_b":0.141,"total_capex_b":4.241,"fcf_b":4.842},{"quarter":"2020 Q1","period_end":"2020-03-31","ocf_b":11.001,"ppe_capex_b":3.558,"fin_lease_principal_b":0.1,"total_capex_b":3.658,"fcf_b":7.343},{"quarter":"2020 Q2","period_end":"2020-06-30","ocf_b":3.877,"ppe_capex_b":3.255,"fin_lease_principal_b":0.109,"total_capex_b":3.364,"fcf_b":0.513},{"quarter":"2020 Q3","period_end":"2020-09-30","ocf_b":9.829,"ppe_capex_b":3.689,"fin_lease_principal_b":0.189,"total_capex_b":3.878,"fcf_b":5.951},{"quarter":"2020 Q4","period_end":"2020-12-31","ocf_b":14.04,"ppe_capex_b":4.661,"fin_lease_principal_b":0.206,"total_capex_b":4.867,"fcf_b":9.173},{"quarter":"2021 Q1","period_end":"2021-03-31","ocf_b":12.242,"ppe_capex_b":4.303,"fin_lease_principal_b":0.151,"total_capex_b":4.454,"fcf_b":7.788},{"quarter":"2021 Q2","period_end":"2021-06-30","ocf_b":13.247,"ppe_capex_b":4.641,"fin_lease_principal_b":0.123,"total_capex_b":4.764,"fcf_b":8.483},{"quarter":"2021 Q3","period_end":"2021-09-30","ocf_b":14.09,"ppe_capex_b":4.346,"fin_lease_principal_b":0.231,"total_capex_b":4.577,"fcf_b":9.513},{"quarter":"2021 Q4","period_end":"2021-12-31","ocf_b":18.104,"ppe_capex_b":5.4,"fin_lease_principal_b":0.172,"total_capex_b":5.572,"fcf_b":12.532},{"quarter":"2022 Q1","period_end":"2022-03-31","ocf_b":14.076,"ppe_capex_b":5.441,"fin_lease_principal_b":0.233,"total_capex_b":5.674,"fcf_b":8.402},{"quarter":"2022 Q2","period_end":"2022-06-30","ocf_b":12.196,"ppe_capex_b":7.572,"fin_lease_principal_b":0.219,"total_capex_b":7.791,"fcf_b":4.405},{"quarter":"2022 Q3","period_end":"2022-09-30","ocf_b":9.692,"ppe_capex_b":9.375,"fin_lease_principal_b":0.163,"total_capex_b":9.538,"fcf_b":0.154},{"quarter":"2022 Q4","period_end":"2022-12-31","ocf_b":14.511,"ppe_capex_b":8.798,"fin_lease_principal_b":0.235,"total_capex_b":9.033,"fcf_b":5.478},{"quarter":"2023 Q1","period_end":"2023-03-31","ocf_b":13.998,"ppe_capex_b":6.823,"fin_lease_principal_b":0.264,"total_capex_b":7.087,"fcf_b":6.911},{"quarter":"2023 Q2","period_end":"2023-06-30","ocf_b":17.309,"ppe_capex_b":6.134,"fin_lease_principal_b":0.22,"total_capex_b":6.354,"fcf_b":10.955},{"quarter":"2023 Q3","period_end":"2023-09-30","ocf_b":20.402,"ppe_capex_b":6.496,"fin_lease_principal_b":0.267,"total_capex_b":6.763,"fcf_b":13.639},{"quarter":"2023 Q4","period_end":"2023-12-31","ocf_b":19.404,"ppe_capex_b":7.592,"fin_lease_principal_b":0.307,"total_capex_b":7.899,"fcf_b":11.505},{"quarter":"2024 Q1","period_end":"2024-03-31","ocf_b":19.246,"ppe_capex_b":6.4,"fin_lease_principal_b":0.315,"total_capex_b":6.715,"fcf_b":12.531},{"quarter":"2024 Q2","period_end":"2024-06-30","ocf_b":19.37,"ppe_capex_b":8.173,"fin_lease_principal_b":0.299,"total_capex_b":8.472,"fcf_b":10.898},{"quarter":"2024 Q3","period_end":"2024-09-30","ocf_b":24.724,"ppe_capex_b":8.258,"fin_lease_principal_b":0.944,"total_capex_b":9.202,"fcf_b":15.522},{"quarter":"2024 Q4","period_end":"2024-12-31","ocf_b":27.988,"ppe_capex_b":14.425,"fin_lease_principal_b":0.411,"total_capex_b":14.836,"fcf_b":13.152},{"quarter":"2025 Q1","period_end":"2025-03-31","ocf_b":24.026,"ppe_capex_b":12.941,"fin_lease_principal_b":0.751,"total_capex_b":13.692,"fcf_b":10.334},{"quarter":"2025 Q2","period_end":"2025-06-30","ocf_b":25.561,"ppe_capex_b":16.538,"fin_lease_principal_b":0.474,"total_capex_b":17.012,"fcf_b":8.549},{"quarter":"2025 Q3","period_end":"2025-09-30","ocf_b":29.999,"ppe_capex_b":18.829,"fin_lease_principal_b":0.545,"total_capex_b":19.374,"fcf_b":10.625},{"quarter":"2025 Q4","period_end":"2025-12-31","ocf_b":36.214,"ppe_capex_b":21.383,"fin_lease_principal_b":0.754,"total_capex_b":22.137,"fcf_b":14.077},{"quarter":"2026 Q1","period_end":"2026-03-31","ocf_b":32.226,"ppe_capex_b":18.997,"fin_lease_principal_b":0.843,"total_capex_b":19.84,"fcf_b":12.386},{"quarter":"2026 Q2","period_end":"2026-06-30","ocf_b":31.862,"ppe_capex_b":30.116,"fin_lease_principal_b":0.962,"total_capex_b":31.078,"fcf_b":0.784},{"quarter":"2026 Q3","period_end":"2026-09-30","ocf_b":32.785,"ppe_capex_b":33.942,"fin_lease_principal_b":0.964,"total_capex_b":34.906,"fcf_b":-2.121}],"bondShock":[{"date":"2025-10-16","issuer":"Beignet Investor LLC (Meta 80/20 SPV)","maturity":"2049","coupon_pct":6.581,"tier":2,"note":"A+ secured SPV bond"},{"date":"2025-10-30","issuer":"Meta Platforms (Direct Unsecured)","maturity":"2045","coupon_pct":5.5,"tier":1,"accession":"0001193125-25-258837"},{"date":"2025-10-30","issuer":"Meta Platforms (Direct Unsecured)","maturity":"2055","coupon_pct":5.625,"tier":1,"accession":"0001193125-25-258837"},{"date":"2026-05-01","issuer":"Meta Platforms (Direct Unsecured)","maturity":"2066 max","coupon_pct":6.45,"tier":1,"accession":"0001628280-26-066773"},{"date":"2026-11-03","issuer":"Meta Platforms (Direct Unsecured)","maturity":"2046","coupon_pct":7.35,"tier":1,"accession":"0001193125-26-445646"},{"date":"2026-11-03","issuer":"Meta Platforms (Direct Unsecured)","maturity":"2056","coupon_pct":7.5,"tier":1,"accession":"0001193125-26-445646"}],"baseline":{"description":"Identical $27.3B debt-funded AI data center campus over 20 years (2029-2049), holding identical 2.064 GW facility capacity constant: Direct On-Balance-Sheet Corporate Debt (5.5625%, midpoint of Meta Oct 30, 2025 2045 & 2055 notes) vs. 80/20 Unconsolidated SPV (6.581% Beignet notes + 4-year initial lease + 16-year RVG).","facility_debt_b":27.3,"term_years":20,"on_bs_rate_pct":5.5625,"spv_rate_pct":6.581,"spread_bps":101.8,"on_bs_annual_debt_service_b":2.296,"spv_annual_rent_debt_service_b":2.494,"annual_cash_premium_b":0.197,"on_bs_total_interest_20yr_b":18.63,"spv_total_interest_20yr_b":22.57,"spv_extra_interest_20yr_b":3.95,"day0_reported_debt_on_bs_b":27.3,"day0_reported_debt_spv_b":0.0,"commencement_2029_lease_liability_4yr_b":8.53,"commencement_2029_still_hidden_b":18.77,"yr4_remaining_debt_balance_b":24.22,"yr4_walkaway_rvg_check_at_40pct_haircut_b":9.69,"yr4_walkaway_rvg_check_at_50pct_haircut_b":12.11}};
+
+  // --- Core Financial Math (identical to verify_math_and_counts.py) ---
+  function annualPmt(P, r, n) {
+    if (r === 0) return P / n;
+    const f = Math.pow(1 + r, n);
+    return P * (r * f) / (f - 1);
+  }
+  function remainingBalance(P, r, n, k) {
+    if (r === 0) return P * (n - k) / n;
+    const fn = Math.pow(1 + r, n);
+    const fk = Math.pow(1 + r, k);
+    return P * (fn - fk) / (fn - 1);
+  }
+  function calcModel(debtB, onBsPct, spvPct, haircutPct) {
+    const n = 20;
+    const rOn = onBsPct / 100.0;
+    const rSpv = spvPct / 100.0;
+    const pmtOn = annualPmt(debtB, rOn, n);
+    const pmtSpv = annualPmt(debtB, rSpv, n);
+    const intOn = pmtOn * n - debtB;
+    const intSpv = pmtSpv * n - debtB;
+    const extraInt = intSpv - intOn;
+    const spreadBps = (spvPct - onBsPct) * 100.0;
+    let pv4 = 0;
+    for (let t = 1; t <= 4; t++) {
+      pv4 += pmtSpv / Math.pow(1 + rSpv, t);
+    }
+    const stillHidden = Math.max(0, debtB - pv4);
+    const remYr4 = remainingBalance(debtB, rSpv, n, 4);
+    const rvgCheck = remYr4 * (haircutPct / 100.0);
+    const rvgToDebtPct = debtB > 0 ? (rvgCheck / debtB) * 100.0 : 0;
+    return {
+      debtB, onBsPct, spvPct, haircutPct,
+      pmtOn, pmtSpv, intOn, intSpv, extraInt, spreadBps,
+      pv4, stillHidden, remYr4, rvgCheck, rvgToDebtPct
+    };
+  }
+
+  // Continuous RGB color interpolation (green -> amber -> crimson, zero jumps)
+  function lerpColor(t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    let r, g, b;
+    if (clamped < 0.5) {
+      const u = clamped * 2;
+      r = Math.round(16 + (245 - 16) * u);
+      g = Math.round(185 + (158 - 185) * u);
+      b = Math.round(129 + (11 - 129) * u);
+    } else {
+      const u = (clamped - 0.5) * 2;
+      r = Math.round(245 + (239 - 245) * u);
+      g = Math.round(158 + (68 - 158) * u);
+      b = Math.round(11 + (68 - 11) * u);
+    }
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const elDebt = document.getElementById('sl-debt');
+  const elOnBs = document.getElementById('sl-onbs');
+  const elSpv  = document.getElementById('sl-spv');
+  const elHair = document.getElementById('sl-haircut');
+
+  function renderSimBars(m) {
+    const svg = document.getElementById('sim-bars-svg');
+    const maxVal = Math.max(m.debtB, 10);
+    const leftPad = 192, barMaxW = 345;
+    const rows = [
+      { label: 'Path A · Direct Bond', vis: m.debtB, hid: 0, rvg: 0, note: `$${m.debtB.toFixed(2)}B visible (100%)` },
+      { label: 'Path B · Day 0 (2025–28)', vis: 0, hid: m.debtB, rvg: 0, note: `$0.00B on BS · $${m.debtB.toFixed(2)}B hidden` },
+      { label: 'Path B · 2029 Open (4-Yr)', vis: m.pv4, hid: m.stillHidden, rvg: 0, note: `$${m.pv4.toFixed(2)}B on BS · $${m.stillHidden.toFixed(2)}B hidden` },
+      { label: 'Path B · Yr-4 Walk-Away', vis: 0, hid: Math.max(0, m.remYr4 - m.rvgCheck), rvg: m.rvgCheck, note: `$${m.rvgCheck.toFixed(2)}B cash RVG check` }
+    ];
+    let out = '';
+    rows.forEach((row, i) => {
+      const y = 14 + i * 39;
+      const wVis = (row.vis / maxVal) * barMaxW;
+      const wHid = (row.hid / maxVal) * barMaxW;
+      const wRvg = (row.rvg / maxVal) * barMaxW;
+      out += `<text x="6" y="${y + 16}" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">${row.label}</text>`;
+      out += `<rect x="${leftPad}" y="${y}" width="${barMaxW}" height="23" rx="3" fill="#182232" />`;
+      if (wVis > 0.5) {
+        out += `<rect x="${leftPad}" y="${y}" width="${wVis.toFixed(1)}" height="23" rx="3" fill="#3B82F6" />`;
+      }
+      if (wRvg > 0.5) {
+        out += `<rect x="${leftPad}" y="${y}" width="${wRvg.toFixed(1)}" height="23" rx="3" fill="#EF4444" />`;
+        if (wHid > 0.5) {
+          out += `<rect x="${(leftPad + wRvg).toFixed(1)}" y="${y}" width="${wHid.toFixed(1)}" height="23" fill="#334155" opacity="0.7" />`;
+        }
+      } else if (wHid > 0.5) {
+        out += `<rect x="${(leftPad + wVis).toFixed(1)}" y="${y}" width="${wHid.toFixed(1)}" height="23" rx="2" fill="#FACC15" fill-opacity="0.22" stroke="#FACC15" stroke-dasharray="4 3" stroke-width="1.2" />`;
+      }
+      out += `<text x="${leftPad + barMaxW + 14}" y="${y + 16}" fill="#F8FAFC" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">${row.note}</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  function updateSim() {
+    const debtB = parseFloat(elDebt.value);
+    const onBs = parseFloat(elOnBs.value);
+    const spv = parseFloat(elSpv.value);
+    const hair = parseFloat(elHair.value);
+    const m = calcModel(debtB, onBs, spv, hair);
+
+    document.getElementById('out-debt-input').textContent = `$${debtB.toFixed(1)}B`;
+    document.getElementById('out-onbs-rate').textContent = `${onBs.toFixed(2)}%`;
+    document.getElementById('out-spv-rate').textContent = `${spv.toFixed(2)}%`;
+    document.getElementById('out-haircut').textContent = `${hair.toFixed(0)}%`;
+
+    document.getElementById('out-onbs-day0').textContent = `$${debtB.toFixed(2)}B`;
+    document.getElementById('out-onbs-pmt').textContent = `$${m.pmtOn.toFixed(2)}B/yr`;
+    document.getElementById('out-onbs-int').textContent = `$${m.intOn.toFixed(2)}B`;
+
+    document.getElementById('out-spv-day0').textContent = `$0.00B`;
+    document.getElementById('out-spv-pmt').textContent = `$${m.pmtSpv.toFixed(2)}B/yr`;
+    document.getElementById('out-spv-int').textContent = `$${m.intSpv.toFixed(2)}B`;
+    const pvPct = (m.pv4 / m.debtB) * 100.0;
+    document.getElementById('out-pv4').textContent = `$${m.pv4.toFixed(2)}B (${pvPct.toFixed(1)}%)`;
+
+    const signInt = m.extraInt >= 0 ? '+' : '-';
+    const signBps = m.spreadBps >= 0 ? '+' : '-';
+    const extraEl = document.getElementById('out-extra-int');
+    extraEl.textContent = `${signInt}$${Math.abs(m.extraInt).toFixed(2)}B`;
+    extraEl.style.color = m.extraInt >= 0 ? '#FACC15' : '#34D399';
+    document.getElementById('out-spread-bps').textContent = `${signBps}${Math.abs(m.spreadBps).toFixed(1)} bps SPV vs Direct`;
+
+    document.getElementById('out-still-hidden').textContent = `$${m.stillHidden.toFixed(2)}B`;
+    document.getElementById('out-hidden-pct').textContent = `${(100 - pvPct).toFixed(1)}% excluded via 4-yr term`;
+
+    document.getElementById('out-rvg-check').textContent = `$${m.rvgCheck.toFixed(2)}B`;
+    document.getElementById('out-rem-bal').textContent = `On $${m.remYr4.toFixed(2)}B Yr-4 balance (booked $0)`;
+
+    const intensity = Math.min(1, m.rvgToDebtPct / 70.0);
+    const fill = document.getElementById('out-meter-fill');
+    fill.style.width = `${(intensity * 100).toFixed(1)}%`;
+    fill.style.backgroundColor = lerpColor(intensity);
+    document.getElementById('out-rvg-ratio').textContent = `${m.rvgToDebtPct.toFixed(1)}% of original campus debt`;
+
+    const statusLine = document.getElementById('out-status-line');
+    statusLine.style.borderLeftColor = lerpColor(intensity);
+    const spreadText = m.extraInt >= 0
+      ? `costs +$${m.extraInt.toFixed(2)}B in extra 20-year interest (+${m.spreadBps.toFixed(1)} bps SPV penalty)`
+      : `saves $${Math.abs(m.extraInt).toFixed(2)}B vs. stressed unsecured bonds (${m.spreadBps.toFixed(1)} bps inversion—secured SPV lenders now outrank parent bondholders)`;
+    statusLine.textContent = `Hiding $${m.debtB.toFixed(2)}B on Day 0 ${spreadText}. Upon 2029 opening, $${m.stillHidden.toFixed(2)}B (${(100 - pvPct).toFixed(1)}%) still remains off balance sheet—and walking away in Year 4 at a ${hair.toFixed(0)}% resale haircut triggers an immediate $${m.rvgCheck.toFixed(2)}B cash RVG check despite a $0 liability on the books.`;
+
+    renderSimBars(m);
+    window.__lastSimResult = m;
+  }
+
+  const PRESETS = {
+    hyperion:     { debt: 27.3, onbs: 5.5625, spv: 6.581, hair: 40 },
+    nov2026:      { debt: 27.3, onbs: 7.425,  spv: 6.581, hair: 45 },
+    texas:        { debt: 14.0, onbs: 5.5625, spv: 6.581, hair: 40 },
+    obsolescence: { debt: 27.3, onbs: 5.5625, spv: 6.581, hair: 60 }
+  };
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      elDebt.value = p.debt;
+      elOnBs.value = p.onbs;
+      elSpv.value  = p.spv;
+      elHair.value = p.hair;
+      updateSim();
+    });
+  });
+
+  [elDebt, elOnBs, elSpv, elHair].forEach(el => {
+    el.addEventListener('input', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      updateSim();
+    });
+  });
+
+  // Expose deterministic programmatic hook for Playwright testing & 24fps video capture
+  window.__setSimState = function(debt, onbs, spv, hair) {
+    elDebt.value = debt;
+    elOnBs.value = onbs;
+    elSpv.value  = spv;
+    elHair.value = hair;
+    updateSim();
+    return window.__lastSimResult;
+  };
+
+  // --- Module 2: Quote Filter Tabs ---
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.doc-card').forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.group !== f);
+      });
+    });
+  });
+
+  // --- Module 3: 4-Stage Interactive Flowmap ---
+  const FLOW_STAGES = [
+    {
+      title: 'Stage 01 · The 80/20 Variable Interest Entity (Beignet Investor LLC)',
+      body: 'In October 2025, Meta partnered with Blue Owl Capital on the $27B+ Hyperion AI campus in Richland Parish, Louisiana. Blue Owl holds 80% equity and controls remarketing/property-sale decisions; Meta retains 20% equity and manages construction. Under FASB ASC 810-10-25-38A, lacking the power to direct the single most significant economic activity keeps 100% of the SPV’s $27.3B debt off Meta’s consolidated balance sheet—condensed into a 38-word Note 5 disclosure.',
+      label: 'BALANCE-SHEET CARRYING VALUE VS. MAX EXPOSURE',
+      big: '$4.73B vs. $68.40B',
+      sub: 'Only 6.9% of Meta’s $68.40B maximum exposure across Louisiana & Texas Ventures sits on the balance sheet (Q3 2026 10-Q Note 5).'
+    },
+    {
+      title: 'Stage 02 · The ASC 842 Commencement Date Clock',
+      body: 'Under FASB ASC 842-20-25-1, a lessee records a lease liability only on the day the finished building is handed over for use—not the day the binding 15-to-30-year contract is signed. Because gigawatt AI campuses take 2 to 5 years to build, six tech giants collectively disclosed $1.35 trillion in signed, uncommenced leases in Q3/Q4 2026 footnotes—more than double their $584.6B in reported balance-sheet debt.',
+      label: 'SIX-COMPANY UNCOMMENCED LEASES OFF BALANCE SHEET',
+      big: '$1,352.75B',
+      sub: 'MSFT $364.6B · META $355.7B · ORCL $263.0B · AMZN $164.9B · GOOGL $130.5B · NVDA $74.0B (Q3/Q4 2026 10-Q).'
+    },
+    {
+      title: 'Stage 03 · 4-Year Initial Lease + $41.49B RVG Booked at $0',
+      body: 'Even when Hyperion opens in 2029, Meta’s initial lease runs only 4 years (with renewal options up to 20 years). Under ASC 842, renewals stay off the liability unless “reasonably certain,” booking only ~$8.53B (31.2%) of the $27.3B campus. To satisfy PIMCO and bondholders, Meta added a $41.49B Residual Value Guarantee (across both ventures) covering any resale shortfall if Meta walks away—yet booked $0 liability because payout is deemed “not probable.”',
+      label: 'MAXIMUM RESIDUAL VALUE GUARANTEES BOOKED ON BALANCE SHEET',
+      big: '$0.00 Recorded',
+      sub: 'Against $41.493B maximum RVG exposure disclosed in Meta Q3 2026 10-Q Note 5 (p. 18).'
+    },
+    {
+      title: 'Stage 04 · Fall 2026 Cash-Flow Flip & Bond Seniority Inversion',
+      body: 'In Q3 2026, Meta’s quarterly CapEx ($34.91B incl. finance leases) passed operating cash flow ($32.79B), turning Free Cash Flow negative (-$2.12B) for the first time since 2012. Days later, S&P cut Meta’s AA- outlook to Negative. On November 3, 2026, Meta had to pay 7.35% (20-yr) and 7.50% (30-yr) on direct unsecured bonds—nearly 1 full percentage point higher than Beignet’s 6.581% secured SPV notes.',
+      label: 'META 30-YEAR UNSECURED BOND COUPON JUMP (12 MONTHS)',
+      big: '5.625% → 7.500%',
+      sub: '+187.5 bps YoY (SEC Form FWP Oct 30, 2025 vs. Nov 3, 2026). SPV lenders hold collateral claims ahead of parent unsecured bondholders.'
+    }
+  ];
+
+  function renderFlow(idx) {
+    const s = FLOW_STAGES[idx];
+    document.getElementById('flow-detail').innerHTML = `
+      <div class="flow-detail-grid">
+        <div>
+          <h3>${s.title}</h3>
+          <p>${s.body}</p>
+        </div>
+        <div class="flow-metric-box">
+          <div class="flow-metric-label">${s.label}</div>
+          <div class="flow-metric-big">${s.big}</div>
+          <div class="flow-metric-sub">${s.sub}</div>
+        </div>
+      </div>`;
+  }
+
+  document.querySelectorAll('.flow-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.flow-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderFlow(parseInt(tab.dataset.step, 10));
+    });
+  });
+
+  // --- Module 4: Sortable 6-Firm Peer Table ---
+  let sortCol = 'uncommenced_leases_b';
+  let sortAsc = false;
+
+  function renderPeerTable() {
+    const rows = [...DATA.peers].sort((a, b) => {
+      const va = a[sortCol], vb = b[sortCol];
+      if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+      return sortAsc ? va - vb : vb - va;
+    });
+    const tbody = document.getElementById('peer-tbody');
+    tbody.innerHTML = rows.map(p => {
+      const rCls = p.uncommenced_to_total_liab_pct >= 100 ? 'ratio-high' : (p.uncommenced_to_total_liab_pct >= 50 ? 'ratio-med' : 'ratio-low');
+      const vieStr = p.off_bs_vie_guarantees_b > 0 ? `$${p.off_bs_vie_guarantees_b.toFixed(2)}B` : '—';
+      const cikMap = { MSFT: '789019', META: '1326801', ORCL: '1341439', AMZN: '1018724', GOOGL: '1652044', NVDA: '1045810' };
+      const accClean = p.accession.replace(/-/g, '');
+      const secUrl = `https://www.sec.gov/Archives/edgar/data/${cikMap[p.ticker]}/${accClean}/${p.accession}-index.htm`;
+      return `<tr>
+        <td><strong>${p.company}</strong> <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">(${p.ticker})</span></td>
+        <td><a href="${secUrl}" target="_blank" rel="noopener noreferrer">${p.filing} ↗</a></td>
+        <td class="num">$${p.reported_debt_b.toFixed(2)}B</td>
+        <td class="num">$${p.reported_total_liabilities_b.toFixed(2)}B</td>
+        <td class="num" style="font-weight:800;color:#B91C1C;">$${p.uncommenced_leases_b.toFixed(2)}B</td>
+        <td class="num" style="font-weight:700;">${vieStr}</td>
+        <td class="num"><span class="ratio-pill ${rCls}">${p.uncommenced_to_total_liab_pct.toFixed(1)}%</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('#peer-table th[data-col]').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (sortCol === col) sortAsc = !sortAsc;
+      else { sortCol = col; sortAsc = false; }
+      renderPeerTable();
+    });
+  });
+
+  // --- Module 4: Real 35-Quarter SVG Charts ---
+  function renderCapexChart() {
+    const svg = document.getElementById('chart-capex');
+    const pts = DATA.capex35q;
+    const W = 1120, H = 310, padL = 62, padR = 46, padT = 24, padB = 40;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxY = 220;
+    const xOf = i => padL + (i / (pts.length - 1)) * plotW;
+    const yOf = v => padT + plotH - (v / maxY) * plotH;
+
+    let s = '';
+    [0, 50, 100, 150, 200].forEach(tick => {
+      const y = yOf(tick);
+      s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#243044" stroke-width="1" />`;
+      s += `<text x="${padL - 10}" y="${y + 4}" fill="#94A3B8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11">$${tick}B</text>`;
+    });
+    pts.forEach((p, i) => {
+      if (p.quarter.endsWith('Q1') || i === pts.length - 1) {
+        const x = xOf(i);
+        s += `<text x="${x}" y="${H - 14}" fill="#94A3B8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5">${p.quarter}</text>`;
+      }
+    });
+
+    const series = [
+      { key: 'amzn_b', color: '#38BDF8', w: 1.8 },
+      { key: 'googl_b', color: '#34D399', w: 1.8 },
+      { key: 'msft_b', color: '#A78BFA', w: 1.8 },
+      { key: 'meta_b', color: '#F87171', w: 2.0 },
+      { key: 'total_b', color: '#FACC15', w: 3.2 }
+    ];
+
+    // Area under total
+    const areaPts = [`${xOf(0)},${yOf(0)}`, ...pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.total_b).toFixed(1)}`), `${xOf(pts.length - 1)},${yOf(0)}`].join(' ');
+    s += `<polygon points="${areaPts}" fill="#FACC15" fill-opacity="0.10" />`;
+
+    series.forEach(ser => {
+      const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p[ser.key]).toFixed(1)}`).join(' ');
+      s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${ser.w}" />`;
+    });
+
+    // Callout pin at 2026 Q3
+    const lx = xOf(pts.length - 1), ly = yOf(pts[pts.length - 1].total_b);
+    s += `<circle cx="${lx}" cy="${ly}" r="5.5" fill="#FACC15" stroke="#0F141D" stroke-width="2" />`;
+    s += `<rect x="${lx - 210}" y="${ly - 12}" width="198" height="24" rx="4" fill="#FACC15" />`;
+    s += `<text x="${lx - 111}" y="${ly + 4}" fill="#0F141D" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="800">2026 Q3: $201.92B (12.5×)</text>`;
+
+    // Interactive hover strips
+    const stepW = plotW / (pts.length - 1);
+    pts.forEach((p, i) => {
+      const cx = xOf(i);
+      s += `<rect class="capex-hit" data-idx="${i}" x="${(cx - stepW / 2).toFixed(1)}" y="${padT}" width="${stepW.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+    });
+    svg.innerHTML = s;
+
+    svg.querySelectorAll('.capex-hit').forEach(r => {
+      r.addEventListener('mouseenter', () => {
+        const p = pts[parseInt(r.dataset.idx, 10)];
+        document.getElementById('readout-capex').innerHTML = `
+          <span><strong>${p.quarter}</strong> (SEC XBRL Primary)</span>
+          <span>Total: <strong style="color:#FACC15;">$${p.total_b.toFixed(2)}B</strong> · AMZN $${p.amzn_b.toFixed(2)}B · GOOGL $${p.googl_b.toFixed(2)}B · MSFT $${p.msft_b.toFixed(2)}B · META $${p.meta_b.toFixed(2)}B</span>`;
+      });
+    });
+  }
+
+  function renderMetaFcfChart() {
+    const svg = document.getElementById('chart-meta-fcf');
+    const pts = DATA.meta35q;
+    const W = 1120, H = 310, padL = 62, padR = 46, padT = 24, padB = 40;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = -6, maxY = 40;
+    const xOf = i => padL + (i / (pts.length - 1)) * plotW;
+    const yOf = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+    let s = '';
+    [-5, 0, 10, 20, 30, 40].forEach(tick => {
+      const y = yOf(tick);
+      const isZero = tick === 0;
+      s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isZero ? '#94A3B8' : '#243044'}" stroke-width="${isZero ? 1.5 : 1}" ${isZero ? 'stroke-dasharray="5 4"' : ''} />`;
+      s += `<text x="${padL - 10}" y="${y + 4}" fill="#94A3B8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11">${tick < 0 ? '-' : ''}$${Math.abs(tick)}B</text>`;
+    });
+    pts.forEach((p, i) => {
+      if (p.quarter.endsWith('Q1') || i === pts.length - 1) {
+        s += `<text x="${xOf(i)}" y="${H - 14}" fill="#94A3B8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5">${p.quarter}</text>`;
+      }
+    });
+
+    // FCF bars
+    const barW = Math.max(8, plotW / pts.length - 5);
+    pts.forEach((p, i) => {
+      const x = xOf(i) - barW / 2;
+      const y0 = yOf(0), yv = yOf(p.fcf_b);
+      const yTop = Math.min(y0, yv), h = Math.max(2, Math.abs(yv - y0));
+      const col = p.fcf_b < 0 ? '#EF4444' : '#FACC15';
+      s += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}" opacity="${p.fcf_b < 0 ? 0.95 : 0.45}" rx="1.5" />`;
+    });
+
+    const dOcf = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.ocf_b).toFixed(1)}`).join(' ');
+    const dCap = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.total_capex_b).toFixed(1)}`).join(' ');
+    s += `<path d="${dOcf}" fill="none" stroke="#34D399" stroke-width="2.6" />`;
+    s += `<path d="${dCap}" fill="none" stroke="#F87171" stroke-width="2.8" />`;
+
+    const last = pts[pts.length - 1];
+    const lx = xOf(pts.length - 1), ly = yOf(last.fcf_b);
+    const boxY = yOf(18);
+    s += `<line x1="${lx}" y1="${boxY + 26}" x2="${lx}" y2="${ly - 7}" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3 3" />`;
+    s += `<circle cx="${lx}" cy="${ly}" r="5.5" fill="#EF4444" stroke="#FFF" stroke-width="2" />`;
+    s += `<rect x="${lx - 308}" y="${boxY}" width="308" height="26" rx="4" fill="#DC2626" />`;
+    s += `<text x="${lx - 154}" y="${boxY + 17}" fill="#FFF" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="800">2026 Q3 FCF: -$2.12B (1st neg. since 2012)</text>`;
+
+    const stepW = plotW / (pts.length - 1);
+    pts.forEach((p, i) => {
+      const cx = xOf(i);
+      s += `<rect class="fcf-hit" data-idx="${i}" x="${(cx - stepW / 2).toFixed(1)}" y="${padT}" width="${stepW.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+    });
+    svg.innerHTML = s;
+
+    svg.querySelectorAll('.fcf-hit').forEach(r => {
+      r.addEventListener('mouseenter', () => {
+        const p = pts[parseInt(r.dataset.idx, 10)];
+        const fCol = p.fcf_b < 0 ? '#F87171' : '#FACC15';
+        document.getElementById('readout-meta-fcf').innerHTML = `
+          <span><strong>Meta ${p.quarter}</strong> (Ended ${p.period_end})</span>
+          <span>OCF <strong style="color:#34D399;">$${p.ocf_b.toFixed(2)}B</strong> − CapEx+FinLease <strong style="color:#F87171;">$${p.total_capex_b.toFixed(2)}B</strong> = FCF <strong style="color:${fCol};">${p.fcf_b < 0 ? '-' : ''}$${Math.abs(p.fcf_b).toFixed(2)}B</strong></span>`;
+      });
+    });
+  }
+
+  function renderBondChart() {
+    const svg = document.getElementById('chart-bonds');
+    const items = DATA.bondShock;
+    const W = 1120, H = 265, padL = 62, padR = 40, padT = 30, padB = 64;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = 4.5, maxY = 8.0;
+    const yOf = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+    let s = '';
+    [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0].forEach(t => {
+      const y = yOf(t);
+      s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#243044" stroke-width="1" />`;
+      s += `<text x="${padL - 10}" y="${y + 4}" fill="#94A3B8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11">${t.toFixed(1)}%</text>`;
+    });
+
+    // Beignet reference line
+    const yBeig = yOf(6.581);
+    s += `<line x1="${padL}" y1="${yBeig}" x2="${W - padR}" y2="${yBeig}" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="6 4" />`;
+
+    const bw = 96;
+    const gap = (plotW - items.length * bw) / (items.length + 1);
+    items.forEach((b, i) => {
+      const x = padL + gap + i * (bw + gap);
+      const y = yOf(b.coupon_pct);
+      const h = yOf(minY) - y;
+      const fill = b.tier === 2 ? '#FACC15' : (b.coupon_pct >= 7.0 ? '#EF4444' : '#3B82F6');
+      s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" fill="${fill}" />`;
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 8).toFixed(1)}" fill="#FFF" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="800">${b.coupon_pct.toFixed(2)}%</text>`;
+      const shortLbl = b.tier === 2 ? 'Beignet SPV' : `Meta ${b.maturity}`;
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 36}" fill="#E2E8F0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">${shortLbl}</text>`;
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 18}" fill="#94A3B8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10">${b.date}</text>`;
+    });
+    svg.innerHTML = s;
+  }
+
+  // Handle capture query parameters cleanly
+  const params = new URLSearchParams(window.location.search);
+  const cap = params.get('capture');
+  if (cap) {
+    document.body.classList.add('capture-mode');
+    if (cap.includes('9x16')) document.body.classList.add('capture-9x16');
+  }
+
+  // Initial render
+  updateSim();
+  renderFlow(0);
+  renderPeerTable();
+  renderCapexChart();
+  renderMetaFcfChart();
+  renderBondChart();
+})();
+</script>
+</body>
+</html>
