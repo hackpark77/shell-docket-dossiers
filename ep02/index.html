@@ -486,6 +486,78 @@
   body.capture-9x16 .stress-kpi-val { font-size: 21px; }
   body.capture-9x16 .sim-svg-box { padding: 10px 12px; }
   body.capture-9x16 #sim-bars-svg { max-height: 168px; }
+
+  /* Broadcast Macro-Zoom Mode (?broadcast=1 for 16:9, ?broadcast=9x16 for Shorts):
+     Hides dense 12px desktop cards/tables and maximizes giant 56-68px KPI counters + 2 oversized sliders + single bar chart */
+  body.broadcast-mode {
+    background: radial-gradient(circle at 22% 18%, #162238 0%, #0A0F1A 65%, #070B12 100%);
+    overflow: hidden;
+  }
+  body.broadcast-mode .masthead,
+  body.broadcast-mode .hero,
+  body.broadcast-mode section.block:not(#simulator),
+  body.broadcast-mode footer,
+  body.broadcast-mode #simulator .sec-head,
+  body.broadcast-mode .preset-row,
+  body.broadcast-mode .ctrl-hint,
+  body.broadcast-mode .sim-note-box,
+  body.broadcast-mode .compare-cards,
+  body.broadcast-mode .sim-status-line { display: none !important; }
+  body.broadcast-mode .wrap { max-width: none; padding: 36px 56px 210px; }
+  body.broadcast-mode #simulator { background: transparent; border: none; box-shadow: none; padding: 0; margin: 0; }
+  body.broadcast-mode .sim-deck {
+    background: rgba(13, 19, 31, 0.94); border: 2.5px solid rgba(250, 204, 21, 0.42);
+    border-radius: 14px; padding: 26px 34px; box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+  }
+  body.broadcast-mode .sim-top-bar { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid #243248; }
+  body.broadcast-mode .sim-badge { font-size: 16px; letter-spacing: 2px; color: #FACC15; }
+  body.broadcast-mode .sim-grid { grid-template-columns: 500px 1fr; gap: 28px; align-items: stretch; }
+  body.broadcast-mode .sim-controls {
+    padding: 24px 26px; gap: 26px; justify-content: center;
+    background: #0B111C; border: 1.5px solid #263449; border-radius: 12px;
+  }
+  body.broadcast-mode .ctrl-group { display: none; }
+  body.broadcast-mode.focus-apples .ctrl-group:nth-child(2),
+  body.broadcast-mode.focus-apples .ctrl-group:nth-child(3),
+  body.broadcast-mode.focus-rvg .ctrl-group:nth-child(1),
+  body.broadcast-mode.focus-rvg .ctrl-group:nth-child(4) { display: block; }
+  body.broadcast-mode .ctrl-group label { font-size: 20px; font-weight: 700; margin-bottom: 14px; color: #E2E8F0; }
+  body.broadcast-mode .ctrl-val { font-size: 40px; font-weight: 900; color: #FACC15; letter-spacing: -0.5px; }
+  body.broadcast-mode input[type="range"] { height: 14px; border-radius: 99px; }
+  body.broadcast-mode input[type="range"]::-webkit-slider-thumb { width: 32px; height: 32px; border: 4px solid #0B111C; }
+  body.broadcast-mode .sim-outputs { gap: 18px; }
+  body.broadcast-mode .stress-panel { padding: 20px 24px; background: #0B111C; border: 1.5px solid #263449; border-radius: 12px; }
+  body.broadcast-mode .stress-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 16px; }
+  body.broadcast-mode .stress-kpi { padding: 16px 18px; background: #111A2B; border: 1.5px solid #263650; border-radius: 10px; }
+  body.broadcast-mode .stress-kpi-lbl { font-size: 15px; font-weight: 700; letter-spacing: 0.6px; color: #CBD5E1; margin-bottom: 6px; }
+  body.broadcast-mode .stress-kpi-val { font-size: 60px; line-height: 1.02; font-weight: 900; letter-spacing: -1.2px; }
+  body.broadcast-mode .stress-kpi-sub { font-size: 15px; color: #94A3B8; margin-top: 6px; }
+  body.broadcast-mode .meter-head { font-size: 16px; font-weight: 700; color: #E2E8F0; margin-bottom: 8px; }
+  body.broadcast-mode .meter-track { height: 22px; border-radius: 99px; }
+  body.broadcast-mode .sim-svg-box { padding: 16px 20px; background: #0B111C; border: 1.5px solid #263449; border-radius: 12px; }
+  body.broadcast-mode .sim-svg-title { font-size: 16px; font-weight: 700; color: #E2E8F0; margin-bottom: 8px; }
+  body.broadcast-mode #sim-bars-svg { max-height: 225px; width: 100%; }
+
+  /* Broadcast 9:16 Shorts Macro-Zoom: fills vertical stage y:190..1130, x:38..922 cleanly with giant readable numbers */
+  body.broadcast-9x16 .wrap { padding: 190px 154px 760px 38px; }
+  body.broadcast-9x16 .sim-deck { padding: 22px 24px; }
+  body.broadcast-9x16 .sim-top-bar { margin-bottom: 14px; padding-bottom: 10px; }
+  body.broadcast-9x16 .sim-badge { font-size: 15px; }
+  body.broadcast-9x16 .sim-grid { grid-template-columns: 1fr; gap: 16px; }
+  body.broadcast-9x16 .sim-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 16px 18px; }
+  body.broadcast-9x16 .ctrl-group label { font-size: 16px; margin-bottom: 10px; }
+  body.broadcast-9x16 .ctrl-val { font-size: 32px; }
+  body.broadcast-9x16 .stress-panel { padding: 16px 18px; }
+  body.broadcast-9x16 .stress-grid { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  body.broadcast-9x16 .stress-kpi:nth-child(2) { display: none; }
+  body.broadcast-9x16 .stress-kpi-lbl { font-size: 14px; }
+  body.broadcast-9x16 .stress-kpi-val { font-size: 56px; }
+  body.broadcast-9x16 .stress-kpi-sub { font-size: 14px; }
+  body.broadcast-9x16 .meter-head { font-size: 14px; }
+  body.broadcast-9x16 .meter-track { height: 18px; }
+  body.broadcast-9x16 .sim-svg-box { padding: 14px 16px; }
+  body.broadcast-9x16 .sim-svg-title { font-size: 13px; }
+  body.broadcast-9x16 #sim-bars-svg { max-height: 210px; }
 </style>
 </head>
 <body>
@@ -1615,10 +1687,16 @@
     svg.innerHTML = s;
   }
 
-  // Handle capture query parameters cleanly
+  // Handle capture & broadcast macro-zoom query parameters cleanly
   const params = new URLSearchParams(window.location.search);
   const cap = params.get('capture');
-  if (cap) {
+  const bc = params.get('broadcast');
+  const focus = params.get('focus') || 'rvg';
+  if (bc) {
+    document.body.classList.add('broadcast-mode');
+    document.body.classList.add(focus === 'apples' ? 'focus-apples' : 'focus-rvg');
+    if (bc === '9x16' || bc.includes('9x16')) document.body.classList.add('broadcast-9x16');
+  } else if (cap) {
     document.body.classList.add('capture-mode');
     if (cap.includes('9x16')) document.body.classList.add('capture-9x16');
   }
