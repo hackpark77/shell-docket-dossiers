@@ -308,6 +308,12 @@
           <tr><td><strong>OptumRx</strong> (UnitedHealth Group · CIK 0000731766)</td><td><strong>22%</strong></td><td>$154.7B</td><td>Emisar Pharma Services LLC (Dublin, Ireland)</td><td>Withdrawn from adjudication June 12, 2026; settlement terms pending Dec 2026</td></tr>
         </tbody>
       </table>
+      <div style="margin-top:24px;padding:20px 22px;background:#0F172A;border:1px solid #334155;border-left:5px solid var(--red);border-radius:8px;color:#F8FAFC;">
+        <div style="font-family:var(--mono);font-size:11px;font-weight:800;color:#FACC15;letter-spacing:1.8px;margin-bottom:6px;">TWO-PIPE AUDIT · PIPE 1 (BRAND REBATES) VS. PIPE 2 (GENERIC SELF-DEALING)</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px;">When Generics Pay Zero Rebates: Vertical Pharmacy Markups (<code style="color:#FACC15;">Lewandowski v. J&amp;J</code>)</div>
+        <p style="font-size:13.5px;color:#CBD5E1;line-height:1.55;margin-bottom:14px;">Offshore GPOs only capture <strong>Pipe 1</strong> (brand-name manufacturer rebates). On generic drugs—where manufacturers pay zero rebates—the Big Three deploy <strong>Pipe 2</strong>: steering prescriptions to PBM-owned specialty pharmacies. In <em>Lewandowski v. Johnson &amp; Johnson</em> (D.N.J. 1:24-cv-00671), court records documented a 90-day supply of generic multiple-sclerosis drug <strong>teriflunomide</strong> selling for <strong>$28.40 cash</strong> at Cost Plus Drugs ($40.55 at Wegmans; $76.41 at Walmart) while J&amp;J's Express Scripts plan was billed <strong>$10,239.69</strong>—a <strong>360.6x markup</strong>. Across 51 specialty generics (2017–2022), the FTC (Jan 2025) found Big Three PBM pharmacies collected <strong>&gt;$7.3 billion</strong> above NADAC acquisition cost while Medicare Part D DIR clawbacks surged <strong>107,400%</strong> (2010–2020).</p>
+        <svg id="pipe2-svg" viewBox="0 0 1080 185" style="width:100%;height:auto;background:#090E18;border-radius:6px;" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
     </section>
 
     <!-- MODULE 3: 39-QUARTER SEC REVENUE & HUMALOG CHARTS -->
@@ -697,6 +703,28 @@ function drawStaticSvgs() {
     ${bars2}
     <text x="16" y="306" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">*Dec 30, 2023 list cut to $66.40. Peak 2022 gap: 85.5% ($275 vs $40).</text>
   `;
+
+  // Pipe 2: Lewandowski v. J&J Teriflunomide 90-day Generic Markup SVG (0 overlaps!)
+  const p2 = document.getElementById('pipe2-svg');
+  if (p2) {
+    const rows = [
+      { lbl: 'Cost Plus Drugs (Cash)', val: '$28.40', w: 18, col: '#10B981', note: '1.0x benchmark' },
+      { lbl: 'Wegmans Retail (Cash)', val: '$40.55', w: 26, col: '#3B82F6', note: '1.4x cash' },
+      { lbl: 'Walmart Retail (Cash)', val: '$76.41', w: 46, col: '#FACC15', note: '2.7x cash' },
+      { lbl: 'J&J Express Scripts Plan', val: '$10,239.69', w: 610, col: '#EF4444', note: '360.6x MARKUP' },
+    ];
+    let pr = '';
+    rows.forEach((r, i) => {
+      const y = 34 + i * 35;
+      pr += `<text x="20" y="${y + 18}" fill="#E2E8F0" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="700">${r.lbl}</text>`;
+      pr += `<rect x="245" y="${y + 2}" width="${r.w}" height="22" rx="4" fill="${r.col}"/>`;
+      pr += `<text x="${255 + r.w}" y="${y + 18}" fill="${r.col}" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="800">${r.val} (${r.note})</text>`;
+    });
+    p2.innerHTML = `
+      <text x="20" y="21" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="800">90-DAY GENERIC TERIFLUNOMIDE (D.N.J. 1:24-CV-00671) · IDENTICAL OFF-PATENT MS PILL</text>
+      ${pr}
+    `;
+  }
 }
 
 ['sl-net','sl-list','sl-fee','sl-coins','sl-flat'].forEach(id => {
