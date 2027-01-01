@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shell Docket #03 — How 3 Middlemen Rigged U.S. Drug Prices (Forensic Case Dossier)</title>
+<meta name="description" content="Interactive forensic dossier examining the Big Three PBMs' Swiss and Irish offshore GPOs (Ascent, Emisar, Zinc), 42 C.F.R. § 1001.952(j), FTC Docket No. 9437, Public Law 119-75, and an apples-to-apples pharmacy counter simulator." />
+<style>
+  :root {
+    --bg: #F5F1E8;
+    --paper: #FFFDF8;
+    --ink: #11151C;
+    --muted: #525B69;
+    --border: #D8D0C0;
+    --dark: #0D131F;
+    --dark-card: #151E2E;
+    --dark-border: #28354B;
+    --gold: #C88A14;
+    --gold-bright: #FACC15;
+    --red: #B91C1C;
+    --red-bright: #EF4444;
+    --green: #047857;
+    --green-bright: #10B981;
+    --blue: #1D4ED8;
+    --hl: #FFE600;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Inter', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'Roboto Slab', Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.56; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Masthead */
+  .masthead { background: var(--dark); color: #F8FAFC; border-bottom: 4px solid var(--gold-bright); position: sticky; top: 0; z-index: 50; }
+  .masthead-inner { max-width: 1220px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-stamp { background: var(--gold-bright); color: var(--dark); font-family: var(--mono); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+  .brand-title { font-weight: 800; font-size: 15.5px; color: #F8FAFC; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .nav-links a { color: #CBD5E1; }
+  .nav-links a:hover { color: var(--gold-bright); text-decoration: none; }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 24px 80px; }
+  .hero { background: var(--paper); border: 1px solid var(--border); border-top: 6px solid var(--dark); padding: 32px 34px; box-shadow: 0 12px 28px rgba(17,21,28,0.06); margin-bottom: 26px; }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--red); text-transform: uppercase; margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 3px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .pill-t1 { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+  .pill-t2 { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .pill-red { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  h1 { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.14; margin-bottom: 12px; color: var(--ink); }
+  .hero-lead { font-size: 16px; color: var(--muted); max-width: 960px; margin-bottom: 22px; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+  .kpi-card { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--dark); padding: 14px 16px; }
+  .kpi-card.crimson { border-left-color: var(--red); }
+  .kpi-card.gold { border-left-color: var(--gold); }
+  .kpi-card.blue { border-left-color: var(--blue); }
+  .kpi-label { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .kpi-val { font-family: var(--serif); font-size: 28px; font-weight: 900; color: var(--ink); margin: 4px 0; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  section.block { background: var(--paper); border: 1px solid var(--border); padding: 28px 30px; margin-bottom: 26px; box-shadow: 0 8px 20px rgba(17,21,28,0.04); }
+  section.block.dark { background: var(--dark); color: #F8FAFC; border-color: var(--dark-border); }
+  .sec-head { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  section.block.dark .sec-head { border-bottom-color: var(--dark-border); }
+  .sec-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--red); text-transform: uppercase; }
+  section.block.dark .sec-kicker { color: var(--gold-bright); }
+  .sec-title { font-family: var(--serif); font-size: 24px; margin-top: 4px; }
+  .sec-desc { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  section.block.dark .sec-desc { color: #94A3B8; }
+
+  /* Simulator Desktop */
+  .presets { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn-preset { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; padding: 8px 14px; border-radius: 5px; font-family: var(--mono); font-size: 11.5px; cursor: pointer; font-weight: 700; }
+  .btn-preset:hover, .btn-preset.active { background: var(--gold-bright); color: var(--dark); border-color: var(--gold-bright); }
+  .sim-grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+  .controls { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 15px; }
+  .ctrl label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: #CBD5E1; margin-bottom: 6px; }
+  .ctrl label span { color: var(--gold-bright); font-weight: 800; }
+  .ctrl input[type=range] { width: 100%; accent-color: var(--gold-bright); cursor: pointer; }
+  .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .mode-btn { padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0F172A; color: #CBD5E1; font-family: var(--mono); font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .mode-btn.active-a { background: #B91C1C; color: #FFF; border-color: #EF4444; }
+  .mode-btn.active-b { background: #047857; color: #FFF; border-color: #10B981; }
+
+  .sim-out { display: flex; flex-direction: column; gap: 16px; }
+  .sim-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .sim-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .sk-card { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 8px; padding: 14px; }
+  .sk-lbl { font-family: var(--mono); font-size: 10.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.8px; }
+  .sk-num { font-family: var(--sans); font-size: 30px; font-weight: 900; margin-top: 4px; color: #FFF; }
+  .sk-num.red { color: #F87171; }
+  .sk-num.gold { color: #FACC15; }
+  .sk-num.green { color: #34D399; }
+  .sk-sub { font-size: 11.5px; color: #94A3B8; margin-top: 3px; }
+  .alert-banner { padding: 12px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; border-left: 4px solid #EF4444; background: rgba(185,28,28,0.18); color: #FECACA; }
+  .alert-banner.good { border-left-color: #10B981; background: rgba(4,120,87,0.22); color: #A7F3D0; }
+
+  .chart-box { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 8px; padding: 16px; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+
+  /* Two-column tables & exhibits */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .exhibit { background: #FAF6EC; border: 1px solid var(--border); border-left: 4px solid var(--red); padding: 16px 18px; border-radius: 4px; }
+  .exhibit-cite { font-family: var(--mono); font-size: 11px; color: var(--red); font-weight: 700; margin-bottom: 6px; }
+  .exhibit blockquote { font-family: Georgia, serif; font-size: 14.5px; color: #111827; line-height: 1.55; background: #FFFDF7; padding: 10px 12px; border: 1px dashed #D1C6B0; }
+  .exhibit .wc { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+
+  .tier2-box { background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 6px; padding: 18px 20px; margin-top: 18px; }
+  .tier2-box h3 { font-family: var(--mono); font-size: 13px; color: #92400E; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .tier2-item { padding: 8px 0; border-bottom: 1px solid #FDE68A; font-size: 13.5px; }
+  .tier2-item:last-child { border-bottom: none; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); background: #F2ECE0; }
+
+  .def-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--blue); padding: 14px 16px; border-radius: 4px; margin-bottom: 10px; }
+  .def-card h4 { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .def-card p { font-size: 13px; color: var(--muted); }
+
+  /* =========================================================
+     BROADCAST MACRO CAPTURE MODE (?broadcast=1 & ?broadcast=9x16)
+     Constitution Rule 10: 56-72px counters, 2 sliders, single chart
+     ========================================================= */
+  #broadcast-stage { display: none; }
+  body.broadcast-16x9 { background: #0A0F1A; color: #F8FAFC; overflow: hidden; width: 1920px; height: 1080px; }
+  body.broadcast-16x9 .desktop-only { display: none !important; }
+  body.broadcast-16x9 #broadcast-stage {
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 1920px; height: 874px; /* Strictly clear of y>=882px .srt safe zone! */
+    padding: 36px 64px 28px 64px;
+    background: radial-gradient(circle at 82% 18%, rgba(185,28,28,0.16), transparent 46%),
+                linear-gradient(180deg, #0B111E 0%, #101829 100%);
+  }
+  .bc-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #28354B; padding-bottom: 16px; }
+  .bc-eyebrow { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #FACC15; letter-spacing: 2.5px; text-transform: uppercase; }
+  .bc-title { font-family: var(--sans); font-size: 46px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px; margin-top: 4px; }
+  .bc-mode-pill { font-family: var(--mono); font-size: 24px; font-weight: 800; padding: 12px 26px; border-radius: 8px; text-transform: uppercase; letter-spacing: 1.5px; border: 2px solid; }
+  .bc-mode-pill.mode-a { background: rgba(185,28,28,0.28); color: #FCA5A5; border-color: #EF4444; }
+  .bc-mode-pill.mode-b { background: rgba(4,120,87,0.32); color: #6EE7B7; border-color: #10B981; }
+
+  .bc-body { display: grid; grid-template-columns: 760px 1fr; gap: 44px; flex: 1; padding-top: 24px; align-items: stretch; }
+  .bc-left { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .bc-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .bc-card { background: #151E2E; border: 2px solid #28354B; border-radius: 12px; padding: 20px 24px; }
+  .bc-card.highlight-red { border-color: #EF4444; background: linear-gradient(145deg, #25131B, #151E2E); }
+  .bc-card.highlight-green { border-color: #10B981; background: linear-gradient(145deg, #0E2922, #151E2E); }
+  .bc-c-lbl { font-family: var(--mono); font-size: 20px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 1.2px; }
+  .bc-c-val { font-family: var(--sans); font-size: 70px; font-weight: 900; line-height: 1.05; margin-top: 6px; letter-spacing: -2px; }
+  .bc-c-sub { font-family: var(--mono); font-size: 18px; color: #CBD5E1; margin-top: 4px; }
+
+  .bc-sliders { background: #151E2E; border: 2px solid #28354B; border-radius: 12px; padding: 22px 26px; display: flex; flex-direction: column; gap: 18px; }
+  .bc-sl-row label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 22px; font-weight: 700; color: #E2E8F0; margin-bottom: 10px; }
+  .bc-sl-row label span { color: #FACC15; font-size: 26px; font-weight: 900; }
+  .bc-bar-track { height: 18px; background: #0B111E; border-radius: 9px; position: relative; border: 1px solid #334155; }
+  .bc-bar-fill { height: 100%; border-radius: 9px; background: linear-gradient(90deg, #F59E0B, #FACC15); }
+  .bc-bar-thumb { position: absolute; top: -8px; width: 34px; height: 34px; border-radius: 50%; background: #FFF; border: 5px solid #FACC15; transform: translateX(-50%); box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+
+  .bc-right { background: #151E2E; border: 2px solid #28354B; border-radius: 12px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+  .bc-chart-title { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #FACC15; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+
+  /* 9x16 Vertical Broadcast Macro Mode (?broadcast=9x16) */
+  body.broadcast-9x16 { background: transparent; color: #F8FAFC; overflow: hidden; width: 1080px; height: 1920px; }
+  body.broadcast-9x16 .desktop-only { display: none !important; }
+  body.broadcast-9x16 #broadcast-stage {
+    display: flex; flex-direction: column; gap: 12px;
+    width: 1080px; height: 1150px;
+    padding: 155px 46px 18px 46px; /* Strictly inside y: 155..1150, leaving y>=1180 100% clear for ASS captions! */
+    background: linear-gradient(180deg, rgba(9,14,24,0.92) 0%, rgba(17,26,44,0.92) 86%, rgba(9,14,24,0) 100%);
+  }
+  body.broadcast-9x16 .bc-header { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: 10px; }
+  body.broadcast-9x16 .bc-eyebrow { font-size: 17px; }
+  body.broadcast-9x16 .bc-title { font-size: 32px; }
+  body.broadcast-9x16 .bc-mode-pill { font-size: 16px; padding: 7px 14px; white-space: nowrap; }
+  body.broadcast-9x16 .bc-body { display: flex; flex-direction: column; gap: 12px; padding-top: 2px; }
+  body.broadcast-9x16 .bc-left { gap: 12px; }
+  body.broadcast-9x16 .bc-counters { gap: 12px; }
+  body.broadcast-9x16 .bc-card { padding: 12px 16px; }
+  body.broadcast-9x16 .bc-c-lbl { font-size: 15px; }
+  body.broadcast-9x16 .bc-c-val { font-size: 52px; margin-top: 2px; }
+  body.broadcast-9x16 .bc-c-sub { font-size: 14px; }
+  body.broadcast-9x16 .bc-sliders { padding: 12px 18px; gap: 10px; }
+  body.broadcast-9x16 .bc-sl-row label { font-size: 16px; margin-bottom: 6px; }
+  body.broadcast-9x16 .bc-sl-row label span { font-size: 19px; }
+  body.broadcast-9x16 .bc-bar-track { height: 12px; }
+  body.broadcast-9x16 .bc-bar-thumb { top: -6px; width: 24px; height: 24px; border-width: 4px; }
+  body.broadcast-9x16 .bc-right { padding: 14px 18px; }
+  body.broadcast-9x16 .bc-chart-title { font-size: 16px; margin-bottom: 4px; }
+  body.broadcast-9x16 #bc-svg { max-height: 295px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== DESKTOP FULL CASE DOSSIER ==================== -->
+<div class="desktop-only">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-stamp">SHELL DOCKET #03</span>
+        <span class="brand-title">The Offshore Drug Shell · Forensic Case Dossier</span>
+      </div>
+      <nav class="nav-links">
+        <a href="../">All Dossiers</a>
+        <a href="#simulator">Counter Simulator</a>
+        <a href="#mechanism">GPO Trapdoor</a>
+        <a href="#charts">39Q SEC Data</a>
+        <a href="#evidence">Primary Quotes</a>
+        <a href="#defense">Defenses &amp; 2027</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">
+        <span>PILLAR 5 · HIDDEN CONTRACT &amp; FEE MACHINES</span>
+        <span class="pill pill-t1">Tier 1: SEC 10-K / FTC Docket 9437 / P.L. 119-75</span>
+        <span class="pill pill-red">Jan 1, 2027 Reshoring Deadline</span>
+      </div>
+      <h1>How 3 Middlemen Rigged U.S. Drug Prices—Legally</h1>
+      <p class="hero-lead">Public forensic audit of the Big Three Pharmacy Benefit Managers—CVS Caremark (Zinc), Express Scripts (Ascent in Schaffhausen, Switzerland), and OptumRx (Emisar in Dublin, Ireland)—their 1991 Anti-Kickback GPO Safe Harbor shield (<code>42 C.F.R. § 1001.952(j)</code>), the landmark 2026 FTC consent orders, and the surviving 2027 statutory carve-outs.</p>
+      <div class="kpi-strip">
+        <div class="kpi-card crimson"><div class="kpi-label">Big 3 U.S. Rx Share</div><div class="kpi-val">79%</div><div class="kpi-sub">Caremark 34% · ESI 23% · OptumRx 22% (~270M Americans)</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">FY2025 PBM Segment Rev</div><div class="kpi-val">$579.7B</div><div class="kpi-sub">Parent Q3 2026 TTM revenue: $1.16 Trillion (SEC 10-K/Q)</div></div>
+        <div class="kpi-card crimson"><div class="kpi-label">Humalog 2022 List vs Net</div><div class="kpi-val">$275 → $40</div><div class="kpi-sub">85.5% gross-to-net gap (Eli Lilly Sustainability Report p. 49)</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">FTC 2026 Est. 10-Yr Savings</div><div class="kpi-val">$20.0B</div><div class="kpi-sub">ESI $7B + Caremark $13B (OptumRx pending Dec 2026)</div></div>
+      </div>
+    </section>
+
+    <!-- MODULE 1: APPLES-TO-APPLES SIMULATOR -->
+    <section class="block dark" id="simulator">
+      <div class="sec-head">
+        <div class="sec-kicker">MODULE 01 · APPLES-TO-APPLES SYMMETRY CALCULATOR</div>
+        <h2 class="sec-title">Pharmacy Counter &amp; Ghost-GPO Fee Simulator</h2>
+        <p class="sec-desc">Holds what the drug manufacturer keeps (<strong>Net Proceeds</strong>) strictly <strong>identical</strong> in both models—exposing how high-list / high-rebate pricing forces sick patients to subsidize plan premiums while captive GPO fees capture percentage cuts of inflated sticker prices.</p>
+      </div>
+
+      <div class="presets">
+        <button class="btn-preset active" onclick="applyPreset('norm', this)">Preset 1: $1,000 Brand ($200 Net)</button>
+        <button class="btn-preset" onclick="applyPreset('humalog', this)">Preset 2: Humalog 2022 (4 Vials: $1,100 List / $160 Net)</button>
+        <button class="btn-preset" onclick="applyPreset('hdhp', this)">Preset 3: High-Deductible (100% Pre-Deductible)</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls">
+          <div class="ctrl">
+            <label>Drugmaker Net Proceeds (Locked Identical) <span id="lbl-net">$200</span></label>
+            <input id="sl-net" type="range" min="40" max="500" step="10" value="200" />
+          </div>
+          <div class="ctrl">
+            <label>Inflated Sticker Price (WAC) <span id="lbl-list">$1,000</span></label>
+            <input id="sl-list" type="range" min="200" max="2000" step="25" value="1000" />
+          </div>
+          <div class="ctrl">
+            <label>Retained GPO / Admin Fee (% of List) <span id="lbl-fee">12%</span></label>
+            <input id="sl-fee" type="range" min="0" max="25" step="1" value="12" />
+          </div>
+          <div class="ctrl">
+            <label>Patient Coinsurance Rate <span id="lbl-coins">25%</span></label>
+            <input id="sl-coins" type="range" min="0" max="100" step="5" value="25" />
+          </div>
+          <div class="ctrl">
+            <label>Transparent Flat Admin Fee <span id="lbl-flat">$5</span></label>
+            <input id="sl-flat" type="range" min="1" max="15" step="1" value="5" />
+          </div>
+          <div class="mode-toggle">
+            <button id="btn-mode-a" class="mode-btn active-a" onclick="setMode('A')">Scenario A: High-List GPO</button>
+            <button id="btn-mode-b" class="mode-btn" onclick="setMode('B')">Scenario B: Net + Flat Fee</button>
+          </div>
+        </div>
+
+        <div class="sim-out">
+          <div class="sim-kpis">
+            <div class="sk-card"><div class="sk-lbl">Patient Counter Bill</div><div class="sk-num red" id="out-oop">$250</div><div class="sk-sub" id="out-oop-sub">25% of $1,000 sticker</div></div>
+            <div class="sk-card"><div class="sk-lbl">Drugmaker Net Kept</div><div class="sk-num gold" id="out-net">$200</div><div class="sk-sub">Identical in both models</div></div>
+            <div class="sk-card"><div class="sk-lbl">Middleman Retained</div><div class="sk-num red" id="out-gpo">$120</div><div class="sk-sub" id="out-gpo-sub">12% of list carved out</div></div>
+            <div class="sk-card"><div class="sk-lbl">Total System Cost</div><div class="sk-num" id="out-sys">$320</div><div class="sk-sub" id="out-sys-sub">Plan net $70 + Patient $250</div></div>
+          </div>
+          <div id="sim-alert" class="alert-banner"></div>
+          <div class="chart-box">
+            <svg id="sim-svg" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: OFFSHORE GPO MECHANISM -->
+    <section class="block" id="mechanism">
+      <div class="sec-head">
+        <div class="sec-kicker">MODULE 02 · CONTRACT &amp; STATUTORY MECHANISM</div>
+        <h2 class="sec-title">How "100% Rebate Pass-Through" Still Leaks Billions Offshore</h2>
+        <p class="sec-desc">Between 2019 and 2021, the Big Three PBMs erected captive Group Purchasing Organizations (GPOs) sheltered under a 1991 hospital-supply Anti-Kickback Safe Harbor (<code>42 C.F.R. § 1001.952(j)</code>).</p>
+      </div>
+      <svg id="mech-svg" viewBox="0 0 1140 270" style="width:100%;height:auto;background:#0F172A;border-radius:8px;" xmlns="http://www.w3.org/2000/svg"></svg>
+      <table style="margin-top:18px;">
+        <thead><tr><th>PBM Giant (Parent)</th><th>U.S. Rx Share</th><th>FY2025 PBM Rev</th><th>Captive GPO Hub</th><th>2026–2027 FTC Docket 9437 Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CVS Caremark</strong> (CVS Health · CIK 0000064803)</td><td><strong>34%</strong></td><td>$190.0B</td><td>Zinc Health Services, LLC (Woonsocket, RI — 3/4 board seats)</td><td>Proposed Consent Order July 14, 2026 (up to $13.0B 10-yr est. savings)</td></tr>
+          <tr><td><strong>Express Scripts</strong> (The Cigna Group · CIK 0001739940)</td><td><strong>23%</strong></td><td>$235.0B</td><td>Ascent Health Services LLC (Schaffhausen, Switzerland · 26 staff)</td><td>Proposed Consent Order Feb 4, 2026 ($7.0B savings; U.S. reshoring Jan 1, 2027)</td></tr>
+          <tr><td><strong>OptumRx</strong> (UnitedHealth Group · CIK 0000731766)</td><td><strong>22%</strong></td><td>$154.7B</td><td>Emisar Pharma Services LLC (Dublin, Ireland)</td><td>Withdrawn from adjudication June 12, 2026; settlement terms pending Dec 2026</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- MODULE 3: 39-QUARTER SEC REVENUE & HUMALOG CHARTS -->
+    <section class="block" id="charts">
+      <div class="sec-head">
+        <div class="sec-kicker">MODULE 03 · AUDITED TIME-SERIES DATA (39 QUARTERS)</div>
+        <h2 class="sec-title">Cigna &amp; UnitedHealth Quarterly Revenue Surge + Humalog Divergence</h2>
+        <p class="sec-desc">Every point plotted directly from SEC Form 10-Q/10-K filings (<code>2017-Q1</code> to <code>2026-Q3</code>) and Eli Lilly's 2023 Sustainability Report (p. 49).</p>
+      </div>
+      <div class="grid-2">
+        <div class="chart-box"><svg id="sec39-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="chart-box"><svg id="humalog-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: TWO-TIER EVIDENCE FIREWALL -->
+    <section class="block" id="evidence">
+      <div class="sec-head">
+        <div class="sec-kicker">MODULE 04 · TWO-TIER EVIDENCE FIREWALL</div>
+        <h2 class="sec-title">Verbatim Tier-1 Primary Public Records vs. Quarantined Tier-2 News</h2>
+        <p class="sec-desc">All Tier-1 quotes below match official FTC, Congressional, and eCFR filings character-for-character (verified by <code>verify_math_and_counts.py</code>).</p>
+      </div>
+      <div class="grid-2" id="quotes-grid"></div>
+      <div class="tier2-box">
+        <h3>⚠ Tier-2 Quarantined Secondary Reporting (Explicitly Attributed &amp; Separated From Tier-1 Filings)</h3>
+        <div class="tier2-item"><strong>Drug Channels Institute (Dr. Adam J. Fein, 2026):</strong> Estimated total U.S. brand-name drug gross-to-net rebate and discount bubble hit a record <strong>$416 billion</strong> in 2025 (up from $334B in 2023 and $356B in 2024).</div>
+        <div class="tier2-item"><strong>Hunterbrook Media (Jan 6, 2026):</strong> On-the-ground reporting characterizing Ascent (Schaffhausen), Emisar (Dublin), and Zinc as low-footprint "ghost" GPO offices shielding billions in PBM fee flows.</div>
+        <div class="tier2-item"><strong>Pharmaceutical Commerce (Dec 23, 2026):</strong> Policy analysis warning that reshoring Ascent from Switzerland will not stop manufacturer fee capture if percentage-linked fees are relabeled as "bona fide service fees."</div>
+        <div class="tier2-item"><strong>Florida AHCA / Milliman PBM Study (Feb 2021):</strong> Medicaid spread-pricing contracts retained <strong>$8.64/claim (9.5%)</strong> ($91.20 billed vs $82.56 paid to pharmacy) versus a <strong>$1.45/claim</strong> transparent flat fee.</div>
+        <div class="tier2-item"><strong>RAND Corporation (2024 Study, 2022 data):</strong> U.S. insulin manufacturer list prices stood <strong>9.71x</strong> higher than 33 OECD nations combined—and <strong>2.33x</strong> higher even after estimated rebates.</div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: FAIR DEFENSES & 2027 ESCAPE VALVES -->
+    <section class="block" id="defense">
+      <div class="sec-head">
+        <div class="sec-kicker">MODULE 05 · STEEL-MANNED DEFENSE &amp; 2027 LOOPHOLE TRACKER</div>
+        <h2 class="sec-title">The Industry's Strongest Counterarguments &amp; What Remains Unresolved</h2>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px;font-family:var(--mono);margin-bottom:10px;color:var(--blue);">PBM INDUSTRY DEFENSES &amp; REAL DATA CAVEATS</h3>
+          <div class="def-card"><h4>1. Rebates Offset Monthly Premiums</h4><p>Trade groups note 95%–98% of traditional rebates return to plan sponsors. Peer-reviewed JAMA Health Forum (2023) confirmed net long-acting insulin prices fell 8.3%/yr (2015–2019), and HHS ASPE (2026) found average commercial insulin OOP dropped to $18.26 by 2025.</p></div>
+          <div class="def-card"><h4>2. Manufacturers Set WAC Sticker Prices</h4><p>Drugmakers unilaterally set list prices and face statutory Medicaid "best price" and 340B discount incentives.</p></div>
+          <div class="def-card"><h4>3. Volume Pooling &amp; 2026–2028 Pledges</h4><p>GPO volume pooling drives steep net discounts on GLP-1s (40%–69% below list), and Express Scripts/OptumRx pledged voluntary pass-through transitions by 2028—without admitting liability.</p></div>
+        </div>
+        <div>
+          <h3 style="font-size:15px;font-family:var(--mono);margin-bottom:10px;color:var(--red);">3 SURVIVING 2027 ESCAPE VALVES</h3>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 1: P.L. 119-75 "Bona Fide Service Fees"</h4><p>Signed Feb 3, 2026, Public Law 119-75 mandates 100% ERISA pass-through (45-day GPO / 90-day PBM) but exempts bona fide service fees—and left "pharmacy benefit management services" undefined in the commercial market section.</p></div>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 2: Opt-In "Standard Offering" &amp; Unfinalized Orders</h4><p>Both 2026 FTC proposed orders (ESI &amp; Caremark) operate as an opt-in Standard Offering, neither was finalized into a permanent binding order by Dec 31, 2026, and OptumRx/Emisar terms remain unpublished.</p></div>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 3: Global Price Gap &amp; Generic Spread</h4><p>Until all middleman compensation is legally locked to flat, transparent per-claim admin fees divorced from WAC list prices, relabeling risks persist.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== BROADCAST MACRO CAPTURE STAGE (?broadcast=1 / ?broadcast=9x16) ==================== -->
+<div id="broadcast-stage">
+  <div class="bc-header">
+    <div>
+      <div class="bc-eyebrow" id="bc-eyebrow">LIVE CASE DOSSIER · APPLES-TO-APPLES AUDIT</div>
+      <div class="bc-title" id="bc-title">Holding Drugmaker Net Identical ($200)</div>
+    </div>
+    <div id="bc-mode-pill" class="bc-mode-pill mode-a">HIGH-LIST GPO MODEL</div>
+  </div>
+  <div class="bc-body">
+    <div class="bc-left">
+      <div class="bc-counters">
+        <div class="bc-card highlight-red" id="bc-card-oop">
+          <div class="bc-c-lbl">PATIENT COUNTER BILL</div>
+          <div class="bc-c-val" id="bc-oop" style="color:#F87171;">$250</div>
+          <div class="bc-c-sub" id="bc-oop-sub">25% of $1,000 sticker</div>
+        </div>
+        <div class="bc-card">
+          <div class="bc-c-lbl">DRUGMAKER NET KEPT</div>
+          <div class="bc-c-val" id="bc-net" style="color:#FACC15;">$200</div>
+          <div class="bc-c-sub">Locked identical</div>
+        </div>
+        <div class="bc-card">
+          <div class="bc-c-lbl">MIDDLEMAN FEE LAYER</div>
+          <div class="bc-c-val" id="bc-gpo" style="color:#FB923C;">$120</div>
+          <div class="bc-c-sub" id="bc-gpo-sub">12% of list retained</div>
+        </div>
+        <div class="bc-card" id="bc-card-sys">
+          <div class="bc-c-lbl">TOTAL SYSTEM COST</div>
+          <div class="bc-c-val" id="bc-sys" style="color:#FFFFFF;">$320</div>
+          <div class="bc-c-sub" id="bc-sys-sub">Plan $70 + Patient $250</div>
+        </div>
+      </div>
+      <div class="bc-sliders">
+        <div class="bc-sl-row">
+          <label>STICKER PRICE (WAC) <span id="bc-sl-list-val">$1,000</span></label>
+          <div class="bc-bar-track"><div class="bc-bar-fill" id="bc-sl-list-fill" style="width:44%;"></div><div class="bc-bar-thumb" id="bc-sl-list-thumb" style="left:44%;"></div></div>
+        </div>
+        <div class="bc-sl-row">
+          <label>GPO RETAINED FEE (% OF LIST) <span id="bc-sl-fee-val">12%</span></label>
+          <div class="bc-bar-track"><div class="bc-bar-fill" id="bc-sl-fee-fill" style="width:48%;"></div><div class="bc-bar-thumb" id="bc-sl-fee-thumb" style="left:48%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bc-right">
+      <div class="bc-chart-title" id="bc-chart-title">SCENARIO A vs SCENARIO B (IDENTICAL $200 DRUGMAKER NET)</div>
+      <svg id="bc-svg" viewBox="0 0 920 470" style="width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const STATE = { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' };
+
+const QUOTES = [
+  { id: 'Q07', cite: 'U.S. House Oversight Committee Report (July 9, 2024) · 45 words', text: 'The Committee found that these PBMs have created group purchasing organizations (GPOs) to centralize the negotiation of rebates and fees in Switzerland and Ireland. They have also created companies in Ireland and the Cayman Islands to manufacture and market certain highly profitable generics and biosimilars.' },
+  { id: 'Q06', cite: '42 C.F.R. § 1001.952(j) (Anti-Kickback GPO Safe Harbor) · 54 words', text: 'As used in section 1128B of the Act, “remuneration” does not include any payment by a vendor of goods or services to a group purchasing organization (GPO), as part of an agreement to furnish such goods or services to an individual or entity as long as both of the following two standards are met—' },
+  { id: 'Q04', cite: 'FTC Part 3 Complaint, Docket No. 9437 (Nov 26, 2024), ¶ 138 · 54 words', text: 'For the PBM Respondents, list price cuts would mean the potential loss of rebate and fee revenue. The PBMs generally guarantee rebate payments to their clients, which means that the PBMs commit to paying a fixed amount of rebate for every prescription. If list prices fell, the rebates on those prescriptions would also fall.' },
+  { id: 'Q05', cite: 'FTC Official Press Release, Docket No. 9437 (July 14, 2026) · 39 words', text: "The FTC's settlement with Caremark locks in place up to $8.5 billion in consumer savings over the next 10 years and unlocks up to $4.5 billion in additional savings for patients over the same 10-year period from point-of-sale rebates." },
+  { id: 'Q02', cite: 'FTC Part 3 Complaint, Docket No. 9437 (Nov 26, 2024), ¶ 17 · 50 words', text: "In 2020, CVS Health Corporation established Zinc as a group purchasing organization for Caremark's PBM business. CVS Health Corporation co-owns Zinc and appoints three out of the four members of Zinc's Board of Directors. Zinc negotiates rebates with drug manufacturers on behalf of Caremark's and other third parties' commercial clients." },
+  { id: 'Q03', cite: 'FTC Part 3 Complaint, Docket No. 9437 (Nov 26, 2024), ¶ 27 · 45 words', text: "Respondent Emisar Pharma Services LLC (“Emisar”) is a Delaware limited liability company with its principal place of business in Ireland. In 2021, Optum established Emisar as a group purchasing organization for Optum's PBM business. Emisar is a wholly owned indirect subsidiary of UnitedHealth Group Inc." }
+];
+
+const SEC_39Q = [
+  ['17Q1',10.47,48.72],['17Q2',10.43,50.05],['17Q3',10.49,50.32],['17Q4',10.42,52.06],
+  ['18Q1',11.41,55.19],['18Q2',11.48,56.09],['18Q3',11.46,56.56],['18Q4',14.30,58.42],
+  ['19Q1',37.95,60.31],['19Q2',38.82,60.60],['19Q3',38.56,60.35],['19Q4',38.25,60.90],
+  ['20Q1',38.47,64.42],['20Q2',39.27,62.14],['20Q3',40.96,65.12],['20Q4',41.71,65.47],
+  ['21Q1',40.97,70.20],['21Q2',43.13,71.32],['21Q3',44.29,72.34],['21Q4',45.68,73.74],
+  ['22Q1',44.01,80.15],['22Q2',45.48,80.33],['22Q3',45.28,80.89],['22Q4',45.75,82.79],
+  ['23Q1',46.52,91.93],['23Q2',48.59,92.90],['23Q3',49.05,92.36],['23Q4',51.11,94.43],
+  ['24Q1',57.26,99.80],['24Q2',60.52,98.86],['24Q3',63.69,100.82],['24Q4',65.65,100.81],
+  ['25Q1',65.50,109.58],['25Q2',67.18,111.62],['25Q3',69.75,113.16],['25Q4',72.47,113.22],
+  ['26Q1',68.49,111.72],['26Q2',71.67,112.03],['26Q3',73.68,112.69]
+];
+
+const HUMALOG = [
+  {yr:'2018', list:275, net:62},
+  {yr:'2019', list:275, net:60},
+  {yr:'2020', list:275, net:47},
+  {yr:'2021', list:275, net:40},
+  {yr:'2022', list:275, net:40},
+  {yr:'2023*', list:66.4, net:26}
+];
+
+function computeModel(st) {
+  const list = Math.max(st.list, st.net);
+  const net = st.net;
+  const gap = Math.max(0, list - net);
+  const gpoFee = Math.min(gap, list * (st.feePct / 100));
+  const rebateReturned = gap - gpoFee;
+  const aOop = list * (st.coins / 100);
+  const aPlan = (list - aOop) - rebateReturned;
+  const aSys = aOop + aPlan; // strictly == net + gpoFee
+
+  const bOop = net * (st.coins / 100);
+  const bPlan = (net - bOop) + st.flatFee;
+  const bSys = bOop + bPlan; // strictly == net + flatFee
+
+  const oopSave = aOop - bOop;
+  const oopSavePct = aOop > 0 ? (oopSave / aOop) * 100 : 0;
+  const sysSave = aSys - bSys;
+  const sysSavePct = aSys > 0 ? (sysSave / aSys) * 100 : 0;
+  return { list, net, gap, gpoFee, rebateReturned, aOop, aPlan, aSys, bOop, bPlan, bSys, oopSave, oopSavePct, sysSave, sysSavePct };
+}
+
+function fmtUsd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+
+function renderSimBarSvg(svgEl, m, mode, isBroadcast) {
+  const W = isBroadcast ? 920 : 760;
+  const H = isBroadcast ? 470 : 250;
+  const maxV = Math.max(m.aSys, m.bSys, m.aOop, 250) * 1.18;
+  const bars = [
+    { label: 'HIGH-LIST PATIENT OOP', val: m.aOop, col: '#EF4444', active: mode === 'A' },
+    { label: 'TRANSPARENT PATIENT OOP', val: m.bOop, col: '#10B981', active: mode === 'B' },
+    { label: 'HIGH-LIST TOTAL SYSTEM', val: m.aSys, col: '#F59E0B', active: mode === 'A' },
+    { label: 'TRANSPARENT TOTAL SYSTEM', val: m.bSys, col: '#3B82F6', active: mode === 'B' }
+  ];
+  const padL = isBroadcast ? 34 : 20, padR = isBroadcast ? 140 : 95;
+  const barWMax = W - padL - padR;
+  const rowH = isBroadcast ? 105 : 55;
+  const barH = isBroadcast ? 44 : 24;
+  const lblSize = isBroadcast ? 22 : 12;
+  const valSize = isBroadcast ? 36 : 18;
+  let out = '';
+  bars.forEach((b, i) => {
+    const y0 = (isBroadcast ? 24 : 16) + i * rowH;
+    const bw = Math.max(8, (b.val / maxV) * barWMax);
+    const op = b.active ? 1.0 : 0.45;
+    out += `<text x="${padL}" y="${y0 + lblSize}" fill="#CBD5E1" font-family="IBM Plex Mono,monospace" font-size="${lblSize}" font-weight="700" opacity="${op}">${b.label}</text>`;
+    out += `<rect x="${padL}" y="${y0 + lblSize + 8}" width="${barWMax}" height="${barH}" rx="6" fill="#0B111E" stroke="#28354B" stroke-width="1"/>`;
+    out += `<rect x="${padL}" y="${y0 + lblSize + 8}" width="${bw.toFixed(1)}" height="${barH}" rx="6" fill="${b.col}" opacity="${op}"/>`;
+    out += `<text x="${padL + bw + 14}" y="${y0 + lblSize + 8 + barH * 0.76}" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="${valSize}" font-weight="900" opacity="${op}">${fmtUsd(b.val)}</text>`;
+  });
+  // Drugmaker Net reference line
+  const nx = padL + (m.net / maxV) * barWMax;
+  out += `<line x1="${nx.toFixed(1)}" y1="10" x2="${nx.toFixed(1)}" y2="${H - 26}" stroke="#FACC15" stroke-width="3" stroke-dasharray="7,5"/>`;
+  out += `<text x="${Math.min(W - 220, nx + 8).toFixed(1)}" y="${H - 8}" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="${isBroadcast ? 20 : 11.5}" font-weight="800">DRUGMAKER NET (${fmtUsd(m.net)})</text>`;
+  svgEl.innerHTML = out;
+}
+
+function updateUI() {
+  const m = computeModel(STATE);
+  // Desktop labels
+  document.getElementById('lbl-net').textContent = fmtUsd(STATE.net);
+  document.getElementById('lbl-list').textContent = fmtUsd(m.list);
+  document.getElementById('lbl-fee').textContent = STATE.feePct + '%';
+  document.getElementById('lbl-coins').textContent = STATE.coins + '%';
+  document.getElementById('lbl-flat').textContent = fmtUsd(STATE.flatFee);
+
+  const isA = STATE.mode === 'A';
+  document.getElementById('btn-mode-a').className = 'mode-btn ' + (isA ? 'active-a' : '');
+  document.getElementById('btn-mode-b').className = 'mode-btn ' + (!isA ? 'active-b' : '');
+
+  const oop = isA ? m.aOop : m.bOop;
+  const gpo = isA ? m.gpoFee : STATE.flatFee;
+  const sys = isA ? m.aSys : m.bSys;
+  const plan = isA ? m.aPlan : m.bPlan;
+
+  const oopEl = document.getElementById('out-oop');
+  oopEl.textContent = fmtUsd(oop);
+  oopEl.className = 'sk-num ' + (isA ? 'red' : 'green');
+  document.getElementById('out-oop-sub').textContent = isA ? `${STATE.coins}% of ${fmtUsd(m.list)} sticker` : `${STATE.coins}% of ${fmtUsd(m.net)} real net`;
+  document.getElementById('out-net').textContent = fmtUsd(m.net);
+  document.getElementById('out-gpo').textContent = fmtUsd(gpo);
+  document.getElementById('out-gpo').className = 'sk-num ' + (isA ? 'red' : 'green');
+  document.getElementById('out-gpo-sub').textContent = isA ? `${STATE.feePct}% of list retained ($${Math.round(m.rebateReturned)} rebated)` : `Flat transparent per-claim fee`;
+  document.getElementById('out-sys').textContent = fmtUsd(sys);
+  document.getElementById('out-sys-sub').textContent = `Plan ${fmtUsd(plan)} + Patient ${fmtUsd(oop)}`;
+
+  const al = document.getElementById('sim-alert');
+  if (isA) {
+    const diff = m.aOop - m.net;
+    al.className = 'alert-banner';
+    al.textContent = diff > 0
+      ? `COUNTER PARADOX: Patient pays ${fmtUsd(m.aOop)} (${fmtUsd(diff)} MORE than the ${fmtUsd(m.net)} drugmaker net!) while GPO fees keep ${fmtUsd(m.gpoFee)}. Switching to Transparent Net cuts patient OOP by ${m.oopSavePct.toFixed(0)}% and total system cost by ${m.sysSavePct.toFixed(1)}%.`
+      : `HIGH-LIST GAP: Sticker price is ${fmtUsd(m.list)} vs ${fmtUsd(m.net)} net. Switching to Transparent Net cuts patient OOP from ${fmtUsd(m.aOop)} to ${fmtUsd(m.bOop)} (-${m.oopSavePct.toFixed(0)}%) and trims system cost by ${fmtUsd(m.sysSave)}.`;
+  } else {
+    al.className = 'alert-banner good';
+    al.textContent = `TRANSPARENT NET PRICING: Drugmaker still receives the exact same ${fmtUsd(m.net)}. Patient OOP drops ${m.oopSavePct.toFixed(0)}% (${fmtUsd(m.aOop)} → ${fmtUsd(m.bOop)}) and total system cost falls ${m.sysSavePct.toFixed(1)}% (${fmtUsd(m.aSys)} → ${fmtUsd(m.bSys)}).`;
+  }
+  renderSimBarSvg(document.getElementById('sim-svg'), m, STATE.mode, false);
+
+  // Broadcast stage sync
+  const pill = document.getElementById('bc-mode-pill');
+  pill.textContent = isA ? 'HIGH-LIST GPO MODEL' : 'TRANSPARENT NET + $5 FLAT';
+  pill.className = 'bc-mode-pill ' + (isA ? 'mode-a' : 'mode-b');
+  document.getElementById('bc-title').textContent = `Holding Drugmaker Net Identical (${fmtUsd(m.net)})`;
+  document.getElementById('bc-oop').textContent = fmtUsd(oop);
+  document.getElementById('bc-oop').style.color = isA ? '#F87171' : '#34D399';
+  document.getElementById('bc-card-oop').className = 'bc-card ' + (isA ? 'highlight-red' : 'highlight-green');
+  document.getElementById('bc-oop-sub').textContent = isA ? `${STATE.coins}% of ${fmtUsd(m.list)} sticker` : `${STATE.coins}% of ${fmtUsd(m.net)} net (-${m.oopSavePct.toFixed(0)}%)`;
+  document.getElementById('bc-net').textContent = fmtUsd(m.net);
+  document.getElementById('bc-gpo').textContent = fmtUsd(gpo);
+  document.getElementById('bc-gpo').style.color = isA ? '#FB923C' : '#34D399';
+  document.getElementById('bc-gpo-sub').textContent = isA ? `${STATE.feePct}% of list carved out` : `Flat admin fee (-${fmtUsd(m.gpoFee - STATE.flatFee)})`;
+  document.getElementById('bc-sys').textContent = fmtUsd(sys);
+  document.getElementById('bc-sys-sub').textContent = isA ? `Plan ${fmtUsd(plan)} + Patient ${fmtUsd(oop)}` : `Down ${m.sysSavePct.toFixed(1)}% vs High-List`;
+
+  const listPct = Math.max(0, Math.min(100, ((m.list - 200) / 1800) * 100));
+  const feePctPos = Math.max(0, Math.min(100, (STATE.feePct / 25) * 100));
+  document.getElementById('bc-sl-list-val').textContent = fmtUsd(m.list);
+  document.getElementById('bc-sl-list-fill').style.width = listPct + '%';
+  document.getElementById('bc-sl-list-thumb').style.left = listPct + '%';
+  document.getElementById('bc-sl-fee-val').textContent = STATE.feePct + '%';
+  document.getElementById('bc-sl-fee-fill').style.width = feePctPos + '%';
+  document.getElementById('bc-sl-fee-thumb').style.left = feePctPos + '%';
+  renderSimBarSvg(document.getElementById('bc-svg'), m, STATE.mode, true);
+}
+
+function setMode(m) { STATE.mode = m; updateUI(); }
+function applyPreset(name, btn) {
+  document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'norm') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'humalog') Object.assign(STATE, { net: 160, list: 1100, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'hdhp') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 100, flatFee: 5, mode: 'A' });
+  document.getElementById('sl-net').value = STATE.net;
+  document.getElementById('sl-list').value = STATE.list;
+  document.getElementById('sl-fee').value = STATE.feePct;
+  document.getElementById('sl-coins').value = STATE.coins;
+  document.getElementById('sl-flat').value = STATE.flatFee;
+  updateUI();
+}
+
+window.__setBroadcastState = function(opts) {
+  Object.assign(STATE, opts);
+  updateUI();
+};
+
+function drawStaticSvgs() {
+  // Quotes grid
+  const qg = document.getElementById('quotes-grid');
+  qg.innerHTML = QUOTES.map(q => `<div class="exhibit"><div class="exhibit-cite">${q.id} · ${q.cite}</div><blockquote>“${q.text}”</blockquote></div>`).join('');
+
+  // Mechanism flowboard
+  document.getElementById('mech-svg').innerHTML = `
+    <rect x="28" y="88" width="205" height="92" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <text x="130" y="122" text-anchor="middle" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="800">1. DRUGMAKER</text>
+    <text x="130" y="146" text-anchor="middle" fill="#F8FAFC" font-family="Inter,sans-serif" font-size="14" font-weight="700">High WAC Sticker Price</text>
+    <text x="130" y="166" text-anchor="middle" fill="#94A3B8" font-size="11.5">Bids for formulary tier</text>
+
+    <line x1="233" y1="134" x2="315" y2="134" stroke="#FACC15" stroke-width="3"/>
+    <polygon points="315,127 330,134 315,141" fill="#FACC15"/>
+
+    <rect x="332" y="64" width="286" height="140" rx="8" fill="#2A1219" stroke="#EF4444" stroke-width="3"/>
+    <text x="475" y="96" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="800">2. CAPTIVE GPO HUB</text>
+    <text x="475" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="16" font-weight="900">Ascent (CH) · Emisar (IE) · Zinc</text>
+    <text x="475" y="146" text-anchor="middle" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="12">42 C.F.R. § 1001.952(j) Safe Harbor</text>
+    <text x="475" y="170" text-anchor="middle" fill="#CBD5E1" font-size="12">Splits concession into 2 legal buckets</text>
+
+    <path d="M 618 102 L 732 68" stroke="#10B981" stroke-width="3" fill="none"/>
+    <path d="M 618 166 L 732 200" stroke="#EF4444" stroke-width="3" fill="none"/>
+
+    <rect x="736" y="24" width="374" height="86" rx="8" fill="#0B2A20" stroke="#10B981" stroke-width="2"/>
+    <text x="923" y="54" text-anchor="middle" fill="#6EE7B7" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="800">BUCKET A · "REBATES" (PASSED THROUGH)</text>
+    <text x="923" y="78" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">100% returned to employer plan on paper</text>
+    <text x="923" y="98" text-anchor="middle" fill="#A7F3D0" font-size="11.5">Satisfies 100% rebate pass-through contract</text>
+
+    <rect x="736" y="156" width="374" height="90" rx="8" fill="#2A1219" stroke="#EF4444" stroke-width="2"/>
+    <text x="923" y="186" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="800">BUCKET B · CARVED-OUT FEES (RETAINED)</text>
+    <text x="923" y="210" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">GPO Admin, Data &amp; Price-Protection Fees</text>
+    <text x="923" y="232" text-anchor="middle" fill="#FACC15" font-size="11.5">2026 P.L. 119-75 still exempts "bona fide service fees"</text>
+  `;
+
+  // 39-Quarter SEC Revenue SVG
+  const s1 = document.getElementById('sec39-svg');
+  const sx = i => 56 + (i / 38) * 476;
+  const sy = v => 266 - (v / 125) * 204;
+  const ciPts = SEC_39Q.map((r, i) => `${sx(i).toFixed(1)},${sy(r[1]).toFixed(1)}`).join(' ');
+  const unPts = SEC_39Q.map((r, i) => `${sx(i).toFixed(1)},${sy(r[2]).toFixed(1)}`).join(' ');
+  let grid1 = '';
+  [0, 25, 50, 75, 100, 125].forEach(v => {
+    const y = sy(v);
+    grid1 += `<line x1="56" y1="${y}" x2="532" y2="${y}" stroke="#28354B" stroke-width="1"/>`;
+    grid1 += `<text x="48" y="${y + 4}" text-anchor="end" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">$${v}B</text>`;
+  });
+  s1.innerHTML = `
+    <text x="16" y="24" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="800">AUDITED QUARTERLY REVENUE (39 QUARTERS · SEC 10-Q/10-K)</text>
+    ${grid1}
+    <line x1="${sx(8)}" y1="48" x2="${sx(8)}" y2="266" stroke="#EF4444" stroke-dasharray="4,4"/>
+    <text x="${sx(8) + 4}" y="60" fill="#FCA5A5" font-family="IBM Plex Mono,monospace" font-size="9.5">2019 Ascent CH</text>
+    <polyline points="${unPts}" fill="none" stroke="#60A5FA" stroke-width="3"/>
+    <polyline points="${ciPts}" fill="none" stroke="#FACC15" stroke-width="3.5"/>
+    <text x="530" y="${sy(112.7) - 8}" text-anchor="end" fill="#60A5FA" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="800">UNH $112.7B/q</text>
+    <text x="530" y="${sy(73.7) - 8}" text-anchor="end" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="800">Cigna $73.7B/q (5.9x TTM)</text>
+    <text x="56" y="286" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">2017-Q1</text>
+    <text x="294" y="286" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">2021-Q4</text>
+    <text x="532" y="286" text-anchor="end" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">2026-Q3</text>
+  `;
+
+  // Humalog List vs Net SVG
+  const s2 = document.getElementById('humalog-svg');
+  let bars2 = '';
+  HUMALOG.forEach((h, i) => {
+    const x = 66 + i * 78;
+    const hL = (h.list / 310) * 195;
+    const hN = (h.net / 310) * 195;
+    bars2 += `<rect x="${x}" y="${262 - hL}" width="26" height="${hL}" fill="#EF4444" rx="2"/>`;
+    bars2 += `<rect x="${x + 28}" y="${262 - hN}" width="26" height="${hN}" fill="#10B981" rx="2"/>`;
+    bars2 += `<text x="${x + 13}" y="${256 - hL}" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono,monospace" font-size="9.5">$${h.list}</text>`;
+    bars2 += `<text x="${x + 41}" y="${256 - hN}" text-anchor="middle" fill="#6EE7B7" font-family="IBM Plex Mono,monospace" font-size="9.5">$${h.net}</text>`;
+    bars2 += `<text x="${x + 27}" y="280" text-anchor="middle" fill="#CBD5E1" font-family="IBM Plex Mono,monospace" font-size="10.5">${h.yr}</text>`;
+  });
+  s2.innerHTML = `
+    <text x="16" y="24" fill="#FACC15" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="800">HUMALOG 10ML VIAL: LIST (RED) vs NET (GREEN) · ELI LILLY</text>
+    <line x1="50" y1="262" x2="536" y2="262" stroke="#475569" stroke-width="1.5"/>
+    ${bars2}
+    <text x="16" y="306" fill="#94A3B8" font-family="IBM Plex Mono,monospace" font-size="10">*Dec 30, 2023 list cut to $66.40. Peak 2022 gap: 85.5% ($275 vs $40).</text>
+  `;
+}
+
+['sl-net','sl-list','sl-fee','sl-coins','sl-flat'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    const val = Number(e.target.value);
+    if (id === 'sl-net') STATE.net = val;
+    if (id === 'sl-list') STATE.list = val;
+    if (id === 'sl-fee') STATE.feePct = val;
+    if (id === 'sl-coins') STATE.coins = val;
+    if (id === 'sl-flat') STATE.flatFee = val;
+    updateUI();
+  });
+});
+
+// Check URL broadcast query parameters
+const params = new URLSearchParams(window.location.search);
+if (params.get('broadcast') === '1') {
+  document.body.classList.add('broadcast-16x9');
+} else if (params.get('broadcast') === '9x16') {
+  document.body.classList.add('broadcast-9x16');
+}
+drawStaticSvgs();
+updateUI();
+</script>
+</body>
+</html>
