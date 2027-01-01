@@ -244,6 +244,9 @@
         <button class="btn-preset active" onclick="applyPreset('norm', this)">Preset 1: $1,000 Brand ($200 Net)</button>
         <button class="btn-preset" onclick="applyPreset('humalog', this)">Preset 2: Humalog 2022 (4 Vials: $1,100 List / $160 Net)</button>
         <button class="btn-preset" onclick="applyPreset('hdhp', this)">Preset 3: High-Deductible (100% Pre-Deductible)</button>
+        <button class="btn-preset" onclick="applyPreset('glp1', this)">Preset 4: GLP-1 Brand ($1,000 List / $350 Net)</button>
+        <button class="btn-preset" onclick="applyPreset('biologic', this)">Preset 5: Autoimmune Biologic ($2,000 List / $500 Net)</button>
+        <button class="btn-preset" id="btn-share-url" onclick="copyShareUrl(this)" style="border-color:#FACC15;color:#FACC15;">Copy Share Link</button>
       </div>
 
       <div class="sim-grid">
@@ -579,12 +582,34 @@ function applyPreset(name, btn) {
   if (name === 'norm') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
   if (name === 'humalog') Object.assign(STATE, { net: 160, list: 1100, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
   if (name === 'hdhp') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 100, flatFee: 5, mode: 'A' });
+  if (name === 'glp1') Object.assign(STATE, { net: 350, list: 1000, feePct: 10, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'biologic') Object.assign(STATE, { net: 500, list: 2000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
   document.getElementById('sl-net').value = STATE.net;
   document.getElementById('sl-list').value = STATE.list;
   document.getElementById('sl-fee').value = STATE.feePct;
   document.getElementById('sl-coins').value = STATE.coins;
   document.getElementById('sl-flat').value = STATE.flatFee;
   updateUI();
+}
+
+function copyShareUrl(btn) {
+  const u = new URL(window.location.href);
+  u.searchParams.set('net', STATE.net);
+  u.searchParams.set('list', STATE.list);
+  u.searchParams.set('fee', STATE.feePct);
+  u.searchParams.set('coins', STATE.coins);
+  u.searchParams.set('flat', STATE.flatFee);
+  u.searchParams.set('mode', STATE.mode);
+  const s = u.toString();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s).catch(() => {});
+  }
+  try { window.history.replaceState(null, '', s); } catch(e) {}
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = 'Link Copied ✓';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  }
 }
 
 window.__setBroadcastState = function(opts) {
@@ -686,13 +711,24 @@ function drawStaticSvgs() {
   });
 });
 
-// Check URL broadcast query parameters
+// Check URL broadcast & shareable query parameters
 const params = new URLSearchParams(window.location.search);
 if (params.get('broadcast') === '1') {
   document.body.classList.add('broadcast-16x9');
 } else if (params.get('broadcast') === '9x16') {
   document.body.classList.add('broadcast-9x16');
 }
+if (params.has('net')) STATE.net = Math.max(40, Math.min(500, Number(params.get('net')) || 200));
+if (params.has('list')) STATE.list = Math.max(200, Math.min(2000, Number(params.get('list')) || 1000));
+if (params.has('fee')) STATE.feePct = Math.max(0, Math.min(25, Number(params.get('fee')) || 12));
+if (params.has('coins')) STATE.coins = Math.max(0, Math.min(100, Number(params.get('coins')) || 25));
+if (params.has('flat')) STATE.flatFee = Math.max(0, Math.min(25, Number(params.get('flat')) || 5));
+if (params.get('mode') === 'B') STATE.mode = 'B';
+document.getElementById('sl-net').value = STATE.net;
+document.getElementById('sl-list').value = STATE.list;
+document.getElementById('sl-fee').value = STATE.feePct;
+document.getElementById('sl-coins').value = STATE.coins;
+document.getElementById('sl-flat').value = STATE.flatFee;
 drawStaticSvgs();
 updateUI();
 </script>
