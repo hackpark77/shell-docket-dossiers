@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shell Docket #03 — How 3 Middlemen Rigged U.S. Drug Prices (Forensic Case Dossier)</title>
+<title>Shell Docket #03 — Why Your U.S. Prescription Goes Through Switzerland (Forensic Case Dossier)</title>
 <meta name="description" content="Interactive forensic dossier examining the Big Three PBMs' Swiss and Irish offshore GPOs (Ascent, Emisar, Zinc), 42 C.F.R. § 1001.952(j), FTC Docket No. 9437, Public Law 119-75, and an apples-to-apples pharmacy counter simulator." />
 <style>
   :root {
@@ -220,32 +220,32 @@
       <div class="eyebrow">
         <span>PILLAR 5 · HIDDEN CONTRACT &amp; FEE MACHINES</span>
         <span class="pill pill-t1">Tier 1: SEC 10-K / FTC Docket 9437 / P.L. 119-75</span>
-        <span class="pill pill-red">Jan 1, 2027 Reshoring Deadline</span>
+        <span class="pill pill-red">Jan 1, 2027 Impl. · July 1, 2028 Reshoring (Proposed)</span>
       </div>
-      <h1>How 3 Middlemen Rigged U.S. Drug Prices—Legally</h1>
-      <p class="hero-lead">Public forensic audit of the Big Three Pharmacy Benefit Managers—CVS Caremark (Zinc), Express Scripts (Ascent in Schaffhausen, Switzerland), and OptumRx (Emisar in Dublin, Ireland)—their 1991 Anti-Kickback GPO Safe Harbor shield (<code>42 C.F.R. § 1001.952(j)</code>), the landmark 2026 FTC consent orders, and the surviving 2027 statutory carve-outs.</p>
+      <h1>Why Your U.S. Prescription Goes Through Switzerland</h1>
+      <p class="hero-lead">Public forensic audit of the Big Three Pharmacy Benefit Managers—CVS Caremark (Zinc), Express Scripts (Ascent in Schaffhausen, Switzerland), and OptumRx (Emisar in Dublin, Ireland)—their 1991 Anti-Kickback GPO Safe Harbor shield (<code>42 C.F.R. § 1001.952(j)</code>, including its wholly-owned exclusion), the 2026 FTC proposed consent orders (<code>Fed. Reg. 2026-02844</code>), and <code>Public Law 119-75</code>'s 2028–2029 effective dates.</p>
       <div class="kpi-strip">
         <div class="kpi-card crimson"><div class="kpi-label">Big 3 U.S. Rx Share</div><div class="kpi-val">79%</div><div class="kpi-sub">Caremark 34% · ESI 23% · OptumRx 22% (~270M Americans)</div></div>
-        <div class="kpi-card gold"><div class="kpi-label">FY2025 PBM Segment Rev</div><div class="kpi-val">$579.7B</div><div class="kpi-sub">Parent Q3 2026 TTM revenue: $1.16 Trillion (SEC 10-K/Q)</div></div>
-        <div class="kpi-card crimson"><div class="kpi-label">Humalog 2022 List vs Net</div><div class="kpi-val">$275 → $40</div><div class="kpi-sub">85.5% gross-to-net gap (Eli Lilly Sustainability Report p. 49)</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">FTC 2026 Est. 10-Yr Savings</div><div class="kpi-val">$20.0B</div><div class="kpi-sub">ESI $7B + Caremark $13B (OptumRx pending Dec 2026)</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">FY2025 PBM Rev / Op. Inc</div><div class="kpi-val">$579.7B / $21.6B</div><div class="kpi-sub">Parent Q3 2026 TTM rev $1.16T · Evernorth ~3.1% op margin</div></div>
+        <div class="kpi-card crimson"><div class="kpi-label">Humalog 2022 List vs Net</div><div class="kpi-val">$275 → $40</div><div class="kpi-sub">85.5% ($235) gross-to-net gap (rebates + statutory + fees · Lilly 2023 Report p. 49)</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">FTC 2026 Est. 10-Yr Savings</div><div class="kpi-val">$20.0B</div><div class="kpi-sub">ESI $7B + Caremark $13B proposed orders (pending final entry; OptumRx in talks)</div></div>
       </div>
     </section>
 
     <!-- MODULE 1: APPLES-TO-APPLES SIMULATOR -->
     <section class="block dark" id="simulator">
       <div class="sec-head">
-        <div class="sec-kicker">MODULE 01 · APPLES-TO-APPLES SYMMETRY CALCULATOR</div>
+        <div class="sec-kicker">MODULE 01 · APPLES-TO-APPLES SYMMETRY CALCULATOR (REALISTIC 5% BASELINE)</div>
         <h2 class="sec-title">Pharmacy Counter &amp; Ghost-GPO Fee Simulator</h2>
-        <p class="sec-desc">Holds what the drug manufacturer keeps (<strong>Net Proceeds</strong>) strictly <strong>identical</strong> in both models—exposing how high-list / high-rebate pricing forces sick patients to subsidize plan premiums while captive GPO fees capture percentage cuts of inflated sticker prices.</p>
+        <p class="sec-desc">Holds what the drug manufacturer keeps (<strong>Net Proceeds</strong>) strictly <strong>identical</strong> in both models—using a realistic industry-average <strong>5% of WAC ($50)</strong> baseline (plus a 12% high-fee stress preset) and explicitly showing the <strong>employer cross-subsidy tradeoff</strong> when patient bills drop 80%.</p>
       </div>
 
       <div class="presets">
-        <button class="btn-preset active" onclick="applyPreset('norm', this)">Preset 1: $1,000 Brand ($200 Net)</button>
-        <button class="btn-preset" onclick="applyPreset('humalog', this)">Preset 2: Humalog 2022 (4 Vials: $1,100 List / $160 Net)</button>
-        <button class="btn-preset" onclick="applyPreset('hdhp', this)">Preset 3: High-Deductible (100% Pre-Deductible)</button>
-        <button class="btn-preset" onclick="applyPreset('glp1', this)">Preset 4: GLP-1 Brand ($1,000 List / $350 Net)</button>
-        <button class="btn-preset" onclick="applyPreset('biologic', this)">Preset 5: Autoimmune Biologic ($2,000 List / $500 Net)</button>
+        <button class="btn-preset active" onclick="applyPreset('norm', this)">Preset 1: Realistic 5% Baseline ($1,000 List / $200 Net)</button>
+        <button class="btn-preset" onclick="applyPreset('stress12', this)">Preset 2: High-Fee Stress (12% WAC / $120 Fee)</button>
+        <button class="btn-preset" onclick="applyPreset('humalog', this)">Preset 3: Humalog 2022 (4 Vials: $1,100 List / $160 Net)</button>
+        <button class="btn-preset" onclick="applyPreset('hdhp', this)">Preset 4: High-Deductible (100% Pre-Deductible)</button>
+        <button class="btn-preset" onclick="applyPreset('glp1', this)">Preset 5: GLP-1 Brand ($1,000 List / $350 Net)</button>
         <button class="btn-preset" id="btn-share-url" onclick="copyShareUrl(this)" style="border-color:#FACC15;color:#FACC15;">Copy Share Link</button>
       </div>
 
@@ -260,8 +260,8 @@
             <input id="sl-list" type="range" min="200" max="2000" step="25" value="1000" />
           </div>
           <div class="ctrl">
-            <label>Retained GPO / Admin Fee (% of List) <span id="lbl-fee">12%</span></label>
-            <input id="sl-fee" type="range" min="0" max="25" step="1" value="12" />
+            <label>Retained GPO / Admin Fee (% of List) <span id="lbl-fee">5%</span></label>
+            <input id="sl-fee" type="range" min="0" max="25" step="1" value="5" />
           </div>
           <div class="ctrl">
             <label>Patient Coinsurance Rate <span id="lbl-coins">25%</span></label>
@@ -281,8 +281,8 @@
           <div class="sim-kpis">
             <div class="sk-card"><div class="sk-lbl">Patient Counter Bill</div><div class="sk-num red" id="out-oop">$250</div><div class="sk-sub" id="out-oop-sub">25% of $1,000 sticker</div></div>
             <div class="sk-card"><div class="sk-lbl">Drugmaker Net Kept</div><div class="sk-num gold" id="out-net">$200</div><div class="sk-sub">Identical in both models</div></div>
-            <div class="sk-card"><div class="sk-lbl">Middleman Retained</div><div class="sk-num red" id="out-gpo">$120</div><div class="sk-sub" id="out-gpo-sub">12% of list carved out</div></div>
-            <div class="sk-card"><div class="sk-lbl">Total System Cost</div><div class="sk-num" id="out-sys">$320</div><div class="sk-sub" id="out-sys-sub">Plan net $70 + Patient $250</div></div>
+            <div class="sk-card"><div class="sk-lbl">Middleman Retained</div><div class="sk-num red" id="out-gpo">$50</div><div class="sk-sub" id="out-gpo-sub">5% of list carved out</div></div>
+            <div class="sk-card"><div class="sk-lbl">Total System Cost</div><div class="sk-num" id="out-sys">$250</div><div class="sk-sub" id="out-sys-sub">Plan net $0 + Patient $250</div></div>
           </div>
           <div id="sim-alert" class="alert-banner"></div>
           <div class="chart-box">
@@ -297,21 +297,21 @@
       <div class="sec-head">
         <div class="sec-kicker">MODULE 02 · CONTRACT &amp; STATUTORY MECHANISM</div>
         <h2 class="sec-title">How "100% Rebate Pass-Through" Still Leaks Billions Offshore</h2>
-        <p class="sec-desc">Between 2019 and 2021, the Big Three PBMs erected captive Group Purchasing Organizations (GPOs) sheltered under a 1991 hospital-supply Anti-Kickback Safe Harbor (<code>42 C.F.R. § 1001.952(j)</code>).</p>
+        <p class="sec-desc">Between 2019 and 2021, the Big Three PBMs erected captive Group Purchasing Organizations (GPOs) sheltered under a 1991 hospital-supply Anti-Kickback Safe Harbor (<code>42 C.F.R. § 1001.952(j)</code>)—which excludes entities wholly owned by the buyer's parent, helping explain why CVS co-owns Zinc (3/4 board seats) and Ascent pools Prime Therapeutics and Kroger.</p>
       </div>
       <svg id="mech-svg" viewBox="0 0 1140 270" style="width:100%;height:auto;background:#0F172A;border-radius:8px;" xmlns="http://www.w3.org/2000/svg"></svg>
       <table style="margin-top:18px;">
-        <thead><tr><th>PBM Giant (Parent)</th><th>U.S. Rx Share</th><th>FY2025 PBM Rev</th><th>Captive GPO Hub</th><th>2026–2027 FTC Docket 9437 Status</th></tr></thead>
+        <thead><tr><th>PBM Giant (Parent)</th><th>U.S. Rx Share</th><th>FY2025 PBM Rev / OpInc</th><th>Captive GPO Hub</th><th>2026–2028 FTC Docket 9437 Status</th></tr></thead>
         <tbody>
-          <tr><td><strong>CVS Caremark</strong> (CVS Health · CIK 0000064803)</td><td><strong>34%</strong></td><td>$190.0B</td><td>Zinc Health Services, LLC (Woonsocket, RI — 3/4 board seats)</td><td>Proposed Consent Order July 14, 2026 (up to $13.0B 10-yr est. savings)</td></tr>
-          <tr><td><strong>Express Scripts</strong> (The Cigna Group · CIK 0001739940)</td><td><strong>23%</strong></td><td>$235.0B</td><td>Ascent Health Services LLC (Schaffhausen, Switzerland · 26 staff)</td><td>Proposed Consent Order Feb 4, 2026 ($7.0B savings; U.S. reshoring Jan 1, 2027)</td></tr>
-          <tr><td><strong>OptumRx</strong> (UnitedHealth Group · CIK 0000731766)</td><td><strong>22%</strong></td><td>$154.7B</td><td>Emisar Pharma Services LLC (Dublin, Ireland)</td><td>Withdrawn from adjudication June 12, 2026; settlement terms pending Dec 2026</td></tr>
+          <tr><td><strong>CVS Caremark</strong> (CVS Health · CIK 0000064803)</td><td><strong>34%</strong></td><td>$190.0B / $7.2B</td><td>Zinc Health Services, LLC (Woonsocket, RI — joint-owned, 3/4 board)</td><td>Proposed Consent Order July 14, 2026 (up to $13.0B est. savings; pending final entry)</td></tr>
+          <tr><td><strong>Express Scripts</strong> (The Cigna Group · CIK 0001739940)</td><td><strong>23%</strong></td><td>$235.0B / $7.2B (~3.1%)</td><td>Ascent Health Services LLC (Schaffhausen, CH · 26 staff; pools Prime &amp; Kroger)</td><td>Proposed Order Feb 4, 2026 (Fed. Reg. 2026-02844): Jan 1, 2027 impl. · <strong>July 1, 2028</strong> Sec. X Swiss exit</td></tr>
+          <tr><td><strong>OptumRx</strong> (UnitedHealth Group · CIK 0000731766)</td><td><strong>22%</strong></td><td>$154.7B / $7.2B</td><td>Emisar Pharma Services LLC (Dublin, Ireland)</td><td>Withdrawn from adjudication June 12, 2026; settlement terms unpublished late 2026</td></tr>
         </tbody>
       </table>
       <div style="margin-top:24px;padding:20px 22px;background:#0F172A;border:1px solid #334155;border-left:5px solid var(--red);border-radius:8px;color:#F8FAFC;">
         <div style="font-family:var(--mono);font-size:11px;font-weight:800;color:#FACC15;letter-spacing:1.8px;margin-bottom:6px;">TWO-PIPE AUDIT · PIPE 1 (BRAND REBATES) VS. PIPE 2 (GENERIC SELF-DEALING)</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;">When Generics Pay Zero Rebates: Vertical Pharmacy Markups (<code style="color:#FACC15;">Lewandowski v. J&amp;J</code>)</div>
-        <p style="font-size:13.5px;color:#CBD5E1;line-height:1.55;margin-bottom:14px;">Offshore GPOs only capture <strong>Pipe 1</strong> (brand-name manufacturer rebates). On generic drugs—where manufacturers pay zero rebates—the Big Three deploy <strong>Pipe 2</strong>: steering prescriptions to PBM-owned specialty pharmacies. In <em>Lewandowski v. Johnson &amp; Johnson</em> (D.N.J. 1:24-cv-00671), court records documented a 90-day supply of generic multiple-sclerosis drug <strong>teriflunomide</strong> selling for <strong>$28.40 cash</strong> at Cost Plus Drugs ($40.55 at Wegmans; $76.41 at Walmart) while J&amp;J's Express Scripts plan was billed <strong>$10,239.69</strong>—a <strong>360.6x markup</strong>. Across 51 specialty generics (2017–2022), the FTC (Jan 2025) found Big Three PBM pharmacies collected <strong>&gt;$7.3 billion</strong> above NADAC acquisition cost while Medicare Part D DIR clawbacks surged <strong>107,400%</strong> (2010–2020).</p>
+        <p style="font-size:13.5px;color:#CBD5E1;line-height:1.55;margin-bottom:14px;">Offshore GPOs only capture <strong>Pipe 1</strong> (brand-name manufacturer rebates). On generic drugs—where manufacturers pay zero rebates—the Big Three deploy <strong>Pipe 2</strong>: steering prescriptions to PBM-owned specialty pharmacies. In <em>Lewandowski v. Johnson &amp; Johnson</em> (D.N.J. 3:24-cv-00671), a federal ERISA class-action <strong>complaint alleged</strong> a 90-day supply of generic multiple-sclerosis drug <strong>teriflunomide</strong> selling for <strong>$28.40 cash</strong> at Cost Plus Drugs ($40.55 at Wegmans; $76.41 at Walmart) was billed to J&amp;J's Express Scripts plan at <strong>$10,239.69</strong>—a <strong>360.6x markup</strong>. <em>Procedural Status:</em> the federal district court dismissed the lawsuit twice in 2025 on Article III standing grounds without ruling on the merits, and plaintiffs appealed to the U.S. Court of Appeals for the Third Circuit in January 2026 (No. 26-1107). Across 51 specialty generics (2017–2022), the FTC (Jan 14, 2025) found Big Three PBM pharmacies collected <strong>&gt;$7.3 billion</strong> above NADAC acquisition cost (~22x on dimethyl fumarate, ~78x on generic tadalafil) while Medicare Part D DIR clawbacks surged <strong>107,400%</strong> (2010–2020).</p>
         <svg id="pipe2-svg" viewBox="0 0 1080 185" style="width:100%;height:auto;background:#090E18;border-radius:6px;" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </section>
@@ -320,8 +320,8 @@
     <section class="block" id="charts">
       <div class="sec-head">
         <div class="sec-kicker">MODULE 03 · AUDITED TIME-SERIES DATA (39 QUARTERS)</div>
-        <h2 class="sec-title">Cigna &amp; UnitedHealth Quarterly Revenue Surge + Humalog Divergence</h2>
-        <p class="sec-desc">Every point plotted directly from SEC Form 10-Q/10-K filings (<code>2017-Q1</code> to <code>2026-Q3</code>) and Eli Lilly's 2023 Sustainability Report (p. 49).</p>
+        <h2 class="sec-title">Cigna &amp; UnitedHealth Quarterly Revenue + Humalog Gross-to-Net Divergence</h2>
+        <p class="sec-desc">Plotted directly from SEC Form 10-Q/10-K filings (<code>2017-Q1</code> to <code>2026-Q3</code>) and <strong>Eli Lilly 2023 Sustainability Report (p. 49, 2022 data)</strong>. Note: Cigna's 2019 revenue jump reflects ASC 606 gross pass-through drug recognition following its $67B Express Scripts acquisition (Evernorth operating margin ~3.1%), plus eight years of volume and GLP-1 expansion.</p>
       </div>
       <div class="grid-2">
         <div class="chart-box"><svg id="sec39-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -339,7 +339,7 @@
       <div class="grid-2" id="quotes-grid"></div>
       <div class="tier2-box">
         <h3>⚠ Tier-2 Quarantined Secondary Reporting (Explicitly Attributed &amp; Separated From Tier-1 Filings)</h3>
-        <div class="tier2-item"><strong>Drug Channels Institute (Dr. Adam J. Fein, 2026):</strong> Estimated total U.S. brand-name drug gross-to-net rebate and discount bubble hit a record <strong>$416 billion</strong> in 2025 (up from $334B in 2023 and $356B in 2024).</div>
+        <div class="tier2-item"><strong>Drug Channels Institute (Dr. Adam J. Fein, 2026):</strong> Estimated total U.S. brand-name drug gross-to-net rebate and discount bubble hit a record <strong>$416 billion</strong> in 2025 (all brand-name drugs: $334B in 2023, $356B in 2024, $416B in 2025; earlier 2019–2021 estimates covered patented brands only).</div>
         <div class="tier2-item"><strong>Hunterbrook Media (Jan 6, 2026):</strong> On-the-ground reporting characterizing Ascent (Schaffhausen), Emisar (Dublin), and Zinc as low-footprint "ghost" GPO offices shielding billions in PBM fee flows.</div>
         <div class="tier2-item"><strong>Pharmaceutical Commerce (Dec 23, 2026):</strong> Policy analysis warning that reshoring Ascent from Switzerland will not stop manufacturer fee capture if percentage-linked fees are relabeled as "bona fide service fees."</div>
         <div class="tier2-item"><strong>Florida AHCA / Milliman PBM Study (Feb 2021):</strong> Medicaid spread-pricing contracts retained <strong>$8.64/claim (9.5%)</strong> ($91.20 billed vs $82.56 paid to pharmacy) versus a <strong>$1.45/claim</strong> transparent flat fee.</div>
@@ -347,24 +347,24 @@
       </div>
     </section>
 
-    <!-- MODULE 5: FAIR DEFENSES & 2027 ESCAPE VALVES -->
+    <!-- MODULE 5: FAIR DEFENSES & 2027-2029 ESCAPE VALVES -->
     <section class="block" id="defense">
       <div class="sec-head">
-        <div class="sec-kicker">MODULE 05 · STEEL-MANNED DEFENSE &amp; 2027 LOOPHOLE TRACKER</div>
+        <div class="sec-kicker">MODULE 05 · STEEL-MANNED DEFENSE, 2027–2029 TIMELINE &amp; CONSUMER CAVEAT</div>
         <h2 class="sec-title">The Industry's Strongest Counterarguments &amp; What Remains Unresolved</h2>
       </div>
       <div class="grid-2">
         <div>
           <h3 style="font-size:15px;font-family:var(--mono);margin-bottom:10px;color:var(--blue);">PBM INDUSTRY DEFENSES &amp; REAL DATA CAVEATS</h3>
-          <div class="def-card"><h4>1. Rebates Offset Monthly Premiums</h4><p>Trade groups note 95%–98% of traditional rebates return to plan sponsors. Peer-reviewed JAMA Health Forum (2023) confirmed net long-acting insulin prices fell 8.3%/yr (2015–2019), and HHS ASPE (2026) found average commercial insulin OOP dropped to $18.26 by 2025.</p></div>
+          <div class="def-card"><h4>1. Rebates Offset Monthly Premiums</h4><p>Trade groups note 95%–98% of traditional rebates return to plan sponsors. Peer-reviewed JAMA Health Forum (2023) confirmed net long-acting insulin prices fell 8.3%/yr (2015–2019), alongside Eli Lilly's 58% rapid-acting Humalog net drop (2018–2023), and HHS ASPE (2026) found average commercial insulin OOP dropped to $18.26 by 2025.</p></div>
           <div class="def-card"><h4>2. Manufacturers Set WAC Sticker Prices</h4><p>Drugmakers unilaterally set list prices and face statutory Medicaid "best price" and 340B discount incentives.</p></div>
           <div class="def-card"><h4>3. Volume Pooling &amp; 2026–2028 Pledges</h4><p>GPO volume pooling drives steep net discounts on GLP-1s (40%–69% below list), and Express Scripts/OptumRx pledged voluntary pass-through transitions by 2028—without admitting liability.</p></div>
         </div>
         <div>
-          <h3 style="font-size:15px;font-family:var(--mono);margin-bottom:10px;color:var(--red);">3 SURVIVING 2027 ESCAPE VALVES</h3>
-          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 1: P.L. 119-75 "Bona Fide Service Fees"</h4><p>Signed Feb 3, 2026, Public Law 119-75 mandates 100% ERISA pass-through (45-day GPO / 90-day PBM) but exempts bona fide service fees—and left "pharmacy benefit management services" undefined in the commercial market section.</p></div>
-          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 2: Opt-In "Standard Offering" &amp; Unfinalized Orders</h4><p>Both 2026 FTC proposed orders (ESI &amp; Caremark) operate as an opt-in Standard Offering, neither was finalized into a permanent binding order by Dec 31, 2026, and OptumRx/Emisar terms remain unpublished.</p></div>
-          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 3: Global Price Gap &amp; Generic Spread</h4><p>Until all middleman compensation is legally locked to flat, transparent per-claim admin fees divorced from WAC list prices, relabeling risks persist.</p></div>
+          <h3 style="font-size:15px;font-family:var(--mono);margin-bottom:10px;color:var(--red);">3 SURVIVING ESCAPE VALVES (2027–2029)</h3>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 1: P.L. 119-75 Delayed Dates, No Commercial Delinking &amp; "Bona Fide Fees"</h4><p>Enacted Feb 3, 2026, Public Law 119-75 delinks Medicare Part D pay starting <strong>Jan 1, 2028</strong>—but commercial ERISA 100% pass-through applies 30 months post-enactment (<strong>Aug 3, 2028 / Jan 1, 2029</strong> calendar-year renewals), contains <strong>no commercial list-price delinking ban</strong>, exempts "bona fide service fees," and leaves commercial "PBM services" undefined.</p></div>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 2: Opt-In "Standard Offering" &amp; Unfinalized FTC Orders</h4><p>FTC's Feb 4, 2026 Express Scripts Proposed Order sets a Jan 1, 2027 general Implementation Date and a <strong>July 1, 2028</strong> Section X Ascent reshoring deadline—but both ESI and Caremark orders are opt-in, neither reached final binding entry by Dec 31, 2026, and OptumRx/Emisar terms remain unpublished.</p></div>
+          <div class="def-card" style="border-left-color:var(--red);"><h4>Valve 3: Global Price Gap &amp; Practical Cash-Price Caveat</h4><p><strong>Consumer Caution:</strong> Asking for the pharmacy cash price can save money on single fills, but <strong>cash purchases outside insurance typically do NOT count toward your annual deductible or out-of-pocket maximum</strong>. Chronic-care patients should compare total annual out-of-pocket spend before bypassing insurance.</p></div>
         </div>
       </div>
     </section>
@@ -395,23 +395,23 @@
         </div>
         <div class="bc-card">
           <div class="bc-c-lbl">MIDDLEMAN FEE LAYER</div>
-          <div class="bc-c-val" id="bc-gpo" style="color:#FB923C;">$120</div>
-          <div class="bc-c-sub" id="bc-gpo-sub">12% of list retained</div>
+          <div class="bc-c-val" id="bc-gpo" style="color:#FB923C;">$50</div>
+          <div class="bc-c-sub" id="bc-gpo-sub">5% of list retained</div>
         </div>
         <div class="bc-card" id="bc-card-sys">
           <div class="bc-c-lbl">TOTAL SYSTEM COST</div>
-          <div class="bc-c-val" id="bc-sys" style="color:#FFFFFF;">$320</div>
-          <div class="bc-c-sub" id="bc-sys-sub">Plan $70 + Patient $250</div>
+          <div class="bc-c-val" id="bc-sys" style="color:#FFFFFF;">$250</div>
+          <div class="bc-c-sub" id="bc-sys-sub">Plan $0 + Patient $250</div>
         </div>
       </div>
       <div class="bc-sliders">
         <div class="bc-sl-row">
-          <label>STICKER PRICE (WAC) <span id="bc-sl-list-val">$1,000</span></label>
+          <label><span id="bc-sl-list-lbl" style="color:#E2E8F0;font-size:22px;">STICKER PRICE (WAC)</span> <span id="bc-sl-list-val">$1,000</span></label>
           <div class="bc-bar-track"><div class="bc-bar-fill" id="bc-sl-list-fill" style="width:44%;"></div><div class="bc-bar-thumb" id="bc-sl-list-thumb" style="left:44%;"></div></div>
         </div>
         <div class="bc-sl-row">
-          <label>GPO RETAINED FEE (% OF LIST) <span id="bc-sl-fee-val">12%</span></label>
-          <div class="bc-bar-track"><div class="bc-bar-fill" id="bc-sl-fee-fill" style="width:48%;"></div><div class="bc-bar-thumb" id="bc-sl-fee-thumb" style="left:48%;"></div></div>
+          <label><span id="bc-sl-fee-lbl" style="color:#E2E8F0;font-size:22px;">GPO RETAINED FEE (% OF LIST)</span> <span id="bc-sl-fee-val">5%</span></label>
+          <div class="bc-bar-track"><div class="bc-bar-fill" id="bc-sl-fee-fill" style="width:20%;"></div><div class="bc-bar-thumb" id="bc-sl-fee-thumb" style="left:20%;"></div></div>
         </div>
       </div>
     </div>
@@ -423,7 +423,7 @@
 </div>
 
 <script>
-const STATE = { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' };
+const STATE = { net: 200, list: 1000, feePct: 5, coins: 25, flatFee: 5, mode: 'A', visList: null, visFee: null };
 
 const QUOTES = [
   { id: 'Q07', cite: 'U.S. House Oversight Committee Report (July 9, 2024) · 45 words', text: 'The Committee found that these PBMs have created group purchasing organizations (GPOs) to centralize the negotiation of rebates and fees in Switzerland and Ireland. They have also created companies in Ireland and the Cayman Islands to manufacture and market certain highly profitable generics and biosimilars.' },
@@ -474,10 +474,14 @@ function computeModel(st) {
   const oopSavePct = aOop > 0 ? (oopSave / aOop) * 100 : 0;
   const sysSave = aSys - bSys;
   const sysSavePct = aSys > 0 ? (sysSave / aSys) * 100 : 0;
-  return { list, net, gap, gpoFee, rebateReturned, aOop, aPlan, aSys, bOop, bPlan, bSys, oopSave, oopSavePct, sysSave, sysSavePct };
+  const planShift = bPlan - aPlan;
+  return { list, net, gap, gpoFee, rebateReturned, aOop, aPlan, aSys, bOop, bPlan, bSys, oopSave, oopSavePct, sysSave, sysSavePct, planShift };
 }
 
-function fmtUsd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+function fmtUsd(v) {
+  const r = Math.round(v);
+  return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US');
+}
 
 function renderSimBarSvg(svgEl, m, mode, isBroadcast) {
   const W = isBroadcast ? 920 : 760;
@@ -537,7 +541,7 @@ function updateUI() {
   document.getElementById('out-net').textContent = fmtUsd(m.net);
   document.getElementById('out-gpo').textContent = fmtUsd(gpo);
   document.getElementById('out-gpo').className = 'sk-num ' + (isA ? 'red' : 'green');
-  document.getElementById('out-gpo-sub').textContent = isA ? `${STATE.feePct}% of list retained ($${Math.round(m.rebateReturned)} rebated)` : `Flat transparent per-claim fee`;
+  document.getElementById('out-gpo-sub').textContent = isA ? `${STATE.feePct}% of list retained (${fmtUsd(m.rebateReturned)} rebated)` : `Flat transparent per-claim fee`;
   document.getElementById('out-sys').textContent = fmtUsd(sys);
   document.getElementById('out-sys-sub').textContent = `Plan ${fmtUsd(plan)} + Patient ${fmtUsd(oop)}`;
 
@@ -546,15 +550,15 @@ function updateUI() {
     const diff = m.aOop - m.net;
     al.className = 'alert-banner';
     al.textContent = diff > 0
-      ? `COUNTER PARADOX: Patient pays ${fmtUsd(m.aOop)} (${fmtUsd(diff)} MORE than the ${fmtUsd(m.net)} drugmaker net!) while GPO fees keep ${fmtUsd(m.gpoFee)}. Switching to Transparent Net cuts patient OOP by ${m.oopSavePct.toFixed(0)}% and total system cost by ${m.sysSavePct.toFixed(1)}%.`
-      : `HIGH-LIST GAP: Sticker price is ${fmtUsd(m.list)} vs ${fmtUsd(m.net)} net. Switching to Transparent Net cuts patient OOP from ${fmtUsd(m.aOop)} to ${fmtUsd(m.bOop)} (-${m.oopSavePct.toFixed(0)}%) and trims system cost by ${fmtUsd(m.sysSave)}.`;
+      ? `COUNTER PARADOX: Patient pays ${fmtUsd(m.aOop)} (${fmtUsd(diff)} MORE than the ${fmtUsd(m.net)} drugmaker net!) leaving employer net at ${fmtUsd(m.aPlan)}. Switching to Transparent Net cuts patient OOP ${m.oopSavePct.toFixed(0)}% and total system cost ${m.sysSavePct.toFixed(1)}%—while employer net shifts +${fmtUsd(m.planShift)} (ending patient cross-subsidy).`
+      : `HIGH-LIST GAP: Sticker price is ${fmtUsd(m.list)} vs ${fmtUsd(m.net)} net. Switching to Transparent Net cuts patient OOP from ${fmtUsd(m.aOop)} to ${fmtUsd(m.bOop)} (-${m.oopSavePct.toFixed(0)}%) and trims total system cost by ${fmtUsd(m.sysSave)} (plan net shifts +${fmtUsd(m.planShift)}).`;
   } else {
     al.className = 'alert-banner good';
-    al.textContent = `TRANSPARENT NET PRICING: Drugmaker still receives the exact same ${fmtUsd(m.net)}. Patient OOP drops ${m.oopSavePct.toFixed(0)}% (${fmtUsd(m.aOop)} → ${fmtUsd(m.bOop)}) and total system cost falls ${m.sysSavePct.toFixed(1)}% (${fmtUsd(m.aSys)} → ${fmtUsd(m.bSys)}).`;
+    al.textContent = `TRANSPARENT NET PRICING: Drugmaker still keeps ${fmtUsd(m.net)}. Patient OOP plunges ${m.oopSavePct.toFixed(0)}% (${fmtUsd(m.aOop)} → ${fmtUsd(m.bOop)}) and total system cost drops ${m.sysSavePct.toFixed(1)}% (${fmtUsd(m.aSys)} → ${fmtUsd(m.bSys)}). Employer Tradeoff: plan net rises ${fmtUsd(m.aPlan)} → ${fmtUsd(m.bPlan)} because sick patients stop subsidizing premiums.`;
   }
   renderSimBarSvg(document.getElementById('sim-svg'), m, STATE.mode, false);
 
-  // Broadcast stage sync
+  // Broadcast stage sync (Mode B synchronizes lower sliders to $200 / 0%!)
   const pill = document.getElementById('bc-mode-pill');
   pill.textContent = isA ? 'HIGH-LIST GPO MODEL' : 'TRANSPARENT NET + $5 FLAT';
   pill.className = 'bc-mode-pill ' + (isA ? 'mode-a' : 'mode-b');
@@ -566,30 +570,35 @@ function updateUI() {
   document.getElementById('bc-net').textContent = fmtUsd(m.net);
   document.getElementById('bc-gpo').textContent = fmtUsd(gpo);
   document.getElementById('bc-gpo').style.color = isA ? '#FB923C' : '#34D399';
-  document.getElementById('bc-gpo-sub').textContent = isA ? `${STATE.feePct}% of list carved out` : `Flat admin fee (-${fmtUsd(m.gpoFee - STATE.flatFee)})`;
+  document.getElementById('bc-gpo-sub').textContent = isA ? `${STATE.feePct}% of list carved out` : `Flat admin fee (-${fmtUsd(Math.max(0, m.gpoFee - STATE.flatFee))})`;
   document.getElementById('bc-sys').textContent = fmtUsd(sys);
-  document.getElementById('bc-sys-sub').textContent = isA ? `Plan ${fmtUsd(plan)} + Patient ${fmtUsd(oop)}` : `Down ${m.sysSavePct.toFixed(1)}% vs High-List`;
+  document.getElementById('bc-sys-sub').textContent = isA ? `Plan ${fmtUsd(plan)} + Patient ${fmtUsd(oop)}` : `Plan ${fmtUsd(plan)} (+${fmtUsd(m.planShift)}) · Total -${m.sysSavePct.toFixed(1)}%`;
 
-  const listPct = Math.max(0, Math.min(100, ((m.list - 200) / 1800) * 100));
-  const feePctPos = Math.max(0, Math.min(100, (STATE.feePct / 25) * 100));
-  document.getElementById('bc-sl-list-val').textContent = fmtUsd(m.list);
+  const shownList = (STATE.visList !== null && STATE.visList !== undefined) ? STATE.visList : (isA ? m.list : m.net);
+  const shownFee  = (STATE.visFee  !== null && STATE.visFee  !== undefined) ? STATE.visFee  : (isA ? STATE.feePct : 0);
+  const listPct = Math.max(0, Math.min(100, ((shownList - 200) / 1800) * 100));
+  const feePctPos = Math.max(0, Math.min(100, (shownFee / 25) * 100));
+  document.getElementById('bc-sl-list-lbl').textContent = isA ? 'STICKER PRICE (WAC)' : 'TRANSPARENT BASIS (NET)';
+  document.getElementById('bc-sl-fee-lbl').textContent = isA ? 'GPO RETAINED FEE (% OF LIST)' : 'GPO % FEE (DELINKED TO $5 FLAT)';
+  document.getElementById('bc-sl-list-val').textContent = fmtUsd(shownList);
   document.getElementById('bc-sl-list-fill').style.width = listPct + '%';
   document.getElementById('bc-sl-list-thumb').style.left = listPct + '%';
-  document.getElementById('bc-sl-fee-val').textContent = STATE.feePct + '%';
+  document.getElementById('bc-sl-fee-val').textContent = Math.round(shownFee) + '%';
   document.getElementById('bc-sl-fee-fill').style.width = feePctPos + '%';
   document.getElementById('bc-sl-fee-thumb').style.left = feePctPos + '%';
   renderSimBarSvg(document.getElementById('bc-svg'), m, STATE.mode, true);
 }
 
-function setMode(m) { STATE.mode = m; updateUI(); }
+function setMode(m) { STATE.mode = m; STATE.visList = null; STATE.visFee = null; updateUI(); }
 function applyPreset(name, btn) {
   document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  if (name === 'norm') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
-  if (name === 'humalog') Object.assign(STATE, { net: 160, list: 1100, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
-  if (name === 'hdhp') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 100, flatFee: 5, mode: 'A' });
-  if (name === 'glp1') Object.assign(STATE, { net: 350, list: 1000, feePct: 10, coins: 25, flatFee: 5, mode: 'A' });
-  if (name === 'biologic') Object.assign(STATE, { net: 500, list: 2000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
+  STATE.visList = null; STATE.visFee = null;
+  if (name === 'norm') Object.assign(STATE, { net: 200, list: 1000, feePct: 5, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'stress12') Object.assign(STATE, { net: 200, list: 1000, feePct: 12, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'humalog') Object.assign(STATE, { net: 160, list: 1100, feePct: 5, coins: 25, flatFee: 5, mode: 'A' });
+  if (name === 'hdhp') Object.assign(STATE, { net: 200, list: 1000, feePct: 5, coins: 100, flatFee: 5, mode: 'A' });
+  if (name === 'glp1') Object.assign(STATE, { net: 350, list: 1000, feePct: 5, coins: 25, flatFee: 5, mode: 'A' });
   document.getElementById('sl-net').value = STATE.net;
   document.getElementById('sl-list').value = STATE.list;
   document.getElementById('sl-fee').value = STATE.feePct;
